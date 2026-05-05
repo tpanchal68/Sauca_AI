@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">User Settings & Persona Configuration</h2>
+        <p class="text-secondary mt-1">Configure your default data access preferences, roles, and quick links.</p>
+    </header>
+    <section class="p-4 rounded-3 bg-secondary bg-opacity-25">
+         <h3 class="h5 fw-semibold mb-4 text-white">Data Persona Presets</h3>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card bg-dark border-secondary h-100">
+                    <div class="card-body">
+                        <h4 class="card-title h6 mb-3 text-info"><i class="bi bi-person-badge me-2"></i> Current Persona / Role</h4>
+                        <div class="mb-3">
+                            <label for="personaRole" class="form-label small text-secondary">Your Role Title</label>
+                            <input type="text" class="form-control bg-secondary text-white border-secondary" id="personaRole" value="Marketing Analyst" placeholder="e.g., Data Engineer">
+                        </div>
+                        <div class="mb-3">
+                            <label for="defaultProject" class="form-label small text-secondary">Default Project on Login</label>
+                            <select class="form-select bg-secondary text-white border-secondary" id="defaultProject">
+                                <option>DataFlow 2025</option>
+                                <option selected>Marketing Analysis Q3</option>
+                                <option>ML Sandbox</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card bg-dark border-secondary h-100">
+                    <div class="card-body">
+                        <h4 class="card-title h6 mb-3 text-info"><i class="bi bi-snow me-2"></i> Snowflake Connection Defaults</h4>
+                        <div class="mb-3">
+                            <label for="defaultDB" class="form-label small text-secondary">Default Database</label>
+                            <input type="text" class="form-control bg-secondary text-white border-secondary" id="defaultDB" value="MARKETING_DB" placeholder="Database Name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="defaultSchema" class="form-label small text-secondary">Default Schema</label>
+                            <input type="text" class="form-control bg-secondary text-white border-secondary" id="defaultSchema" value="Q3_REPORTS" placeholder="Schema Name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="defaultWH" class="form-label small text-secondary">Default Warehouse</label>
+                            <input type="text" class="form-control bg-secondary text-white border-secondary" id="defaultWH" value="ANALYST_WH" placeholder="Warehouse Name">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card bg-dark border-secondary">
+                    <div class="card-body">
+                        <h4 class="card-title h6 mb-3 text-info"><i class="bi bi-table me-2"></i> Favorite Tables (Quick Access)</h4>
+                        <textarea class="form-control bg-secondary text-white border-secondary" id="favoriteTables" rows="3" placeholder="Enter table names, one per line.">USER_SESSIONS
+CAMPAIGN_PERFORMANCE
+ADS_CONVERSION_LOG</textarea>
+                        <small class="text-muted">These tables will be shown first when you start a new analysis.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-outline-secondary me-2">Reset to Global Defaults</button>
+            <button class="btn btn-success">Save Persona Configuration</button>
+        </div>
+    </section>
+{% endblock content %}

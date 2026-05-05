@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold text-white"><i class="bi bi-trophy me-2 text-warning"></i>Model Leaderboard</h2>
+                <p class="text-secondary">Track performance, version history, and release status across all experiments.</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2">
+                    <i class="bi bi-database-check me-1"></i> Registry: SQL Optimized
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark text-white border-secondary mb-5 shadow-lg">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center bg-opacity-10 bg-success">
+            <h5 class="mb-0 text-success fw-bold"><i class="bi bi-list-check me-2"></i> Classification Experiments</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0 small">
+                    <thead class="text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                            <th class="ps-4">Run / Version</th>
+                            <th>Engine</th>
+                            <th>Accuracy</th>
+                            <th>F1 Score</th>
+                            <th>Status</th>
+                            <th>Split (T/V/T)</th>
+                            <th>Features</th>
+                            <th class="pe-4 text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model in classification %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="text-white fw-bold">{{ model.model_run_id.split('_')[-1] }}</div>
+                                <div class="text-secondary" style="font-size: 0.7rem;">v{{ model.version }} • {{ model.timestamp }}</div>
+                            </td>
+                            <td><span class="badge border border-info text-info text-uppercase">{{ model.engine.replace('_', ' ') }}</span></td>
+                            <td class="text-success fw-bold">{{ "%.2f"|format(model.metrics.accuracy * 100) if model.metrics.accuracy else "0.00" }}%</td>
+                            <td class="text-white">{{ "%.4f"|format(model.metrics.f1_score) if model.metrics.f1_score else "-" }}</td>
+                            <td>
+                                {% if model.status == 'released' %}
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-patch-check-fill me-1"></i>Released</span>
+                                {% else %}
+                                    <span class="badge border border-secondary text-secondary">Candidate</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-secondary">
+                                {{ model.config.split_settings.train }}/{{ model.config.split_settings.val }}/{{ model.config.split_settings.test }}
+                            </td>
+                            <td><span class="badge bg-secondary opacity-50">{{ model.feature_names|length }}</span></td>
+                            <td class="pe-4 text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="#" class="btn btn-outline-info" title="View Details"><i class="bi bi-eye"></i></a>
+                                    <a href="{{ url_for('data_science_bp.serve_artifact', model_run_id=model.model_run_id, filename='model_bundle.joblib') }}"
+                                       class="btn btn-outline-secondary" title="Download Weights"><i class="bi bi-download"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark text-white border-secondary mb-5 shadow-lg">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center bg-opacity-10 bg-info">
+            <h5 class="mb-0 text-info fw-bold"><i class="bi bi-graph-up me-2"></i> Regression Experiments</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0 small">
+                    <thead class="text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                            <th class="ps-4">Run / Version</th>
+                            <th>Engine</th>
+                            <th>R² Score</th>
+                            <th>RMSE</th>
+                            <th>Status</th>
+                            <th>Split (T/V/T)</th>
+                            <th class="pe-4 text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model in regression %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="text-white fw-bold">{{ model.model_run_id.split('_')[-1] }}</div>
+                                <div class="text-secondary" style="font-size: 0.7rem;">v{{ model.version }} • {{ model.timestamp }}</div>
+                            </td>
+                            <td><span class="badge border border-info text-info text-uppercase">{{ model.engine.replace('_', ' ') }}</span></td>
+                            <td class="text-info fw-bold">{{ "%.4f"|format(model.metrics.r2) if model.metrics.r2 else "0.0000" }}</td>
+                            <td class="text-warning">{{ "%.2f"|format(model.metrics.rmse) if model.metrics.rmse else "0.00" }}</td>
+                            <td>
+                                {% if model.status == 'released' %}
+                                    <span class="badge bg-warning text-dark">Released</span>
+                                {% else %}
+                                    <span class="badge border border-secondary text-secondary">Candidate</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-secondary">
+                                {{ model.config.split_settings.train }}/{{ model.config.split_settings.val }}/{{ model.config.split_settings.test }}
+                            </td>
+                            <td class="pe-4 text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="#" class="btn btn-outline-info"><i class="bi bi-eye"></i></a>
+                                    <a href="{{ url_for('data_science_bp.serve_artifact', model_run_id=model.model_run_id, filename='model_bundle.joblib') }}" class="btn btn-outline-secondary"><i class="bi bi-download"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+<style>
+    .table th { border-top: none !important; padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+    .table td { vertical-align: middle !important; padding-top: 1rem !important; padding-bottom: 1rem !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
+    .badge { font-weight: 600; letter-spacing: 0.5px; }
+    .btn-group-sm .btn { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+</style>
+
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}User Guide - Śauca.AI{% endblock %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">Platform User Guide</h2>
+        <p class="text-secondary mt-1">A comprehensive manual for the Śauca.AI end-to-end data ecosystem.</p>
+    </header>
+
+    <!-- Section 0: System Health & Environment -->
+    <section class="p-4 rounded-3 bg-dark border border-info mb-5">
+        <h3 class="h5 fw-semibold text-info mb-3"><i class="bi bi-cpu me-2"></i>System Health & Requirements</h3>
+        <p class="text-secondary small">
+            To ensure stability and prevent dependency conflicts, this platform is strictly validated for:
+        </p>
+        <ul class="text-light small">
+            <li><strong>Verified Runtime:</strong> Python 3.12.10.</li>
+            <li><strong>Critical Install Order:</strong> Core Requirements &rarr; SHAP &rarr; NumPy 1.26.4 (Downgrade).</li>
+            <li><strong>Architecture:</strong> Modular <code>src</code> directory standard[cite: 1, 2].</li>
+        </ul>
+    </section>
+
+    <!-- Section 1: DataPipe -->
+    <section class="mb-5">
+        <h3 class="h4 fw-semibold text-white mb-3">1. DataPipe (Purification Engine)</h3>
+        <p class="text-secondary small">
+            The intent of this module is to allow users to perform data cleansing and transformation without writing code[cite: 1].
+        </p>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Iterative Cleansing</h4>
+                    <p class="small text-secondary mb-0">Perform 1 to $n$ rounds of cleansing. The application provides initial analysis and suggests rules, allowing you to preview the sample data after each round[cite: 1].</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Persistent Pipelines</h4>
+                    <p class="small text-secondary mb-0">Save rules for subsequent use. When linked to ML or Visualization modules, all rules are applied automatically in real-time[cite: 1].</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Data Science -->
+    <section class="mb-5">
+        <h3 class="h4 fw-semibold text-white mb-3">2. Data Science (Model Lifecycle)</h3>
+        <p class="text-secondary small">Build, manage, and deploy machine learning models through a governed, no-code interface[cite: 1].</p>
+
+        <div class="accordion accordion-flush border border-secondary rounded" id="dsAccordion">
+            <!-- Step 1: Ingestion -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepIngest">
+                        Step 1: Ingestion & Real-Time Transformation
+                    </button>
+                </h2>
+                <div id="stepIngest" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Select "Start Ingestion" and choose a DataPipe. The system pulls raw data and applies all stored transformation rules instantly for a real-time preview[cite: 1].
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Configuration -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepBuild">
+                        Step 2: Model Build & Intelligence
+                    </button>
+                </h2>
+                <div id="stepBuild" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Choose your learning type (e.g., Supervised) and algorithm. Review the <strong>Memory Intensity</strong> and <strong>Correlation Probability</strong> indicators to guide your feature selection and partitioning[cite: 1].
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Analysis -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepResult">
+                        Step 3: Training & Performance Scorecard
+                    </button>
+                </h2>
+                <div id="stepResult" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Track progress via the live status bar. Upon completion, review the performance scorecard, model health drivers, and prediction snapshots. Results can be exported as a formal report[cite: 1].
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Management & Release -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepRelease">
+                        Step 4: Model Management & Release Center
+                    </button>
+                </h2>
+                <div id="stepRelease" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <p>Before a model can be used for live insights, it must be promoted to Production through the governance workflow:</p>
+                        <ol class="ps-3">
+                            <li><strong>Open Release Center:</strong> Click the "Open Release Center" button on the **Model Release** card.</li>
+                            <li><strong>Review Metrics:</strong> Audit the detailed analysis and performance scores for your specific dataset to ensure model stability[cite: 1].</li>
+                            <li><strong>Production Promotion:</strong> Select the target <code>model_id</code> and click <strong>Apply Production Changes</strong>[cite: 1].</li>
+                        </ol>
+                        <p class="mt-2"><i class="bi bi-info-circle me-2"></i> Only models promoted via this process will be available for inference or scheduling[cite: 1].</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Operations & Manual Inference -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepOps">
+                        Step 5: Manual & Scheduled Inference
+                    </button>
+                </h2>
+                <div id="stepOps" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <p>Once a model is released, navigate to the <strong>Infer/Predict</strong> card to generate insights[cite: 1]:</p>
+                        <ul class="ps-3">
+                            <li><strong>Manual Execution:</strong> Choose your released model from the dropdown list next to <strong>Run Inference</strong>[cite: 1].</li>
+                            <li><strong>Processing:</strong> Upon clicking "Run Inference," the status will change to <code>PROCESSING</code>. Ensure the system is not interrupted during this stage[cite: 1].</li>
+                            <li><strong>Results:</strong> Once complete, the platform displays record-level predictions and supplementary data for analysis[cite: 1].</li>
+                            <li><strong>Automation:</strong> For ongoing monitoring, use the <strong>Inference Scheduler</strong> to trigger these processes automatically at specified intervals[cite: 1].</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Data Visualization -->
+    <section class="mb-4">
+        <h3 class="h4 fw-semibold text-white mb-3">3. Data Visualization (Unified Lens)</h3>
+        <p class="text-secondary small">
+            Visualize raw data and ML output in a single pane of glass to identify design marginality and performance trends[cite: 1].
+        </p>
+        <div class="p-3 rounded-3 bg-secondary bg-opacity-10 border border-secondary">
+            <p class="text-info small mb-0"><em>Detailed documentation for visualization widgets and Bokeh interaction is currently being updated.</em></p>
+        </div>
+    </section>
+
+    <footer class="mt-5 pt-3 border-top border-secondary text-center">
+        <p class="text-secondary small">© 2026 Śauca.AI — Developed by Tejash Panchal[cite: 1].</p>
+    </footer>
+{% endblock content %}

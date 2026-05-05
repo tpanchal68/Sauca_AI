@@ -1,0 +1,138 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import io
+import base64
+import shap
+from scipy import stats
+
+try:
+    import lime
+    import lime.lime_tabular
+except ImportError:
+    lime = None
+
+
+class ModelExplainer:
+    """
+    Standardized Diagnostic tool for model interpretability (XAI).
+    Refactored from util_model_explainer_wrapper.py.
+    """
+
+    def __init__(self, model_wrapper=None):
+        self.model_wrapper = model_wrapper
+        self.model = None
+
+        # Only check for fitting if a model wrapper was actually provided
+        if self.model_wrapper is not None:
+            if not getattr(self.model_wrapper, 'is_fitted', False):
+                raise ValueError("The provided model wrapper must be fitted before explanation.")
+            self.model = model_wrapper.model
+
+    def perform_hypothesis_testing(self, df: pd.DataFrame, target_col: str) -> list:
+        """
+        Calculates p-values to determine feature significance.
+        Updated to handle categorical features (Chi-Square) and standard float conversion.
+        """
+        stats_validation = []
+
+        if target_col not in df.columns or target_col is None:
+            return []
+
+        # Identify if target is numeric (Regression) or categorical (Classification)
+        target_is_numeric = pd.api.types.is_numeric_dtype(df[target_col])
+        features = [col for col in df.columns if col != target_col]
+
+        for col in features:
+            try:
+                p_val = 1.0
+                feature_is_numeric = pd.api.types.is_numeric_dtype(df[col])
+
+                # CASE 1: Numeric Feature vs Numeric Target (Pearson Correlation)
+                if target_is_numeric and feature_is_numeric:
+                    clean_df = df[[col, target_col]].dropna()
+                    if len(clean_df) > 1:
+                        _, p_val = stats.pearsonr(clean_df[col], clean_df[target_col])
+
+                # CASE 2: Categorical Feature (or Target) vs any (Chi-Square Contingency)
+                else:
+                    # Best for identifying relationship between categories (e.g., Country vs Target)
+                    contingency_table = pd.crosstab(df[col], df[target_col])
+                    # Only run if table isn't empty or single-dimension
+                    if contingency_table.size > 1:
+                        chi2, p_val, dof, ex = stats.chi2_contingency(contingency_table)
+
+                # THE UI FIX: Ensure standard float for Jinja2/JSON compatibility
+                stats_validation.append({
+                    'feature': col,
+                    'p_value': float(p_val) if not np.isnan(p_val) else 1.0
+                })
+            except Exception as e:
+                print(f"Stats Error for {col}: {e}")
+                stats_validation.append({'feature': col, 'p_value': 1.0})
+
+        return stats_validation
+
+    def explain_global(self, X: pd.DataFrame):
+        """
+        Generates global feature importance via SHAP with high-contrast
+        tick labels for dark-themed UI.
+        """
+        try:
+            explainer = shap.Explainer(self.model, X)
+            shap_values = explainer(X)
+
+            # 1. Set the figure and axis style before plotting
+            plt.figure(figsize=(10, 6))
+
+            # Use a dark theme base and explicitly color the ticks/labels
+            plt.style.use('dark_background')
+            plt.rcParams.update({
+                "figure.facecolor": "#111827",  # Matches var(--color-main-content-bg)
+                "axes.facecolor": "#111827",
+                "text.color": "#cbd5e1",  # Light grey text
+                "axes.labelcolor": "#94a3b8",  # Slate grey labels
+                "xtick.color": "#94a3b8",  # Explicitly set X-axis tick color
+                "ytick.color": "#94a3b8",  # Explicitly set Y-axis tick color
+                "font.size": 10
+            })
+
+            # 2. Generate the SHAP plot
+            # we set show=False to allow further customization or saving
+            shap.summary_plot(shap_values, X, show=False)
+
+            # 3. Save with the explicit facecolor (don't use transparent=True)
+            # Using transparent=True can cause some browsers to revert text to black
+            buf = io.BytesIO()
+            plt.savefig(
+                buf,
+                format='png',
+                bbox_inches='tight',
+                facecolor="#111827"
+            )
+            buf.seek(0)
+            img_base64 = base64.b64encode(buf.getvalue()).decode('utf-8')
+            plt.close()
+
+            return {"values": shap_values, "plot": img_base64}
+        except Exception as e:
+            return {"status": "Error", "message": str(e)}
+
+    def explain_local(self, instance: pd.Series, X_train: pd.DataFrame):
+        """
+        Generates local instance explanation via LIME.
+        """
+        if lime is None:
+            return {"status": "Error", "message": "LIME not installed"}
+
+        explainer = lime.lime_tabular.LimeTabularExplainer(
+            training_data=np.array(X_train),
+            feature_names=X_train.columns.tolist(),
+            mode=getattr(self.model_wrapper, 'task', 'classification')
+        )
+
+        # LIME requires a prediction probability function for classification
+        predict_fn = self.model.predict_proba if hasattr(self.model, 'predict_proba') else self.model.predict
+
+        exp = explainer.explain_instance(instance.values, predict_fn)
+        return {"plot": exp.as_html()}

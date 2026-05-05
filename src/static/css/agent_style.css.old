@@ -1,0 +1,78 @@
+/* src/static/style.css */
+
+/* Custom styles to override or supplement utility classes */
+body {
+    font-family: 'Inter', sans-serif;
+}
+/* Re-defining base styles for chat window */
+.chat-window {
+    border: none; /* Already handled by the container shadow */
+    overflow-y: scroll;
+    padding: 10px;
+    background-color: #f8f9fa; /* Light gray background */
+}
+.user-message {
+    text-align: right;
+    margin-bottom: 15px;
+}
+.agent-message {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+/* User Bubble Styling */
+.user-bubble {
+    /* Using Tailwind colors as inspiration */
+    background-color: #4f46e5; /* Indigo-600 */
+    color: white;
+    border-radius: 18px 18px 0 18px;
+    padding: 10px 14px;
+    display: inline-block;
+    max-width: 70%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* Agent Bubble Styling */
+.agent-bubble {
+    background-color: #ffffff; /* White background */
+    color: #1f2937; /* Dark gray text */
+    border: 1px solid #e5e7eb;
+    border-radius: 18px 18px 18px 0;
+    padding: 10px 14px;
+    display: inline-block;
+    max-width: 80%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    /* Ensures preformatted content (like summary table) is readable */
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: pre-wrap; /* Preserve formatting for messages containing code/markdown */
+}
+
+/* Styling for the Rule Review Container */
+#review-container {
+    border: 2px solid #fcd34d; /* Yellow-400 */
+    background-color: #fffbeb; /* Yellow-50 */
+}
+#review-rules {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    background-color: #f9fafb; /* Gray-50 */
+    border: 1px solid #fde68a; /* Yellow-200 */
+    color: #4b5563; /* Gray-600 */
+    max-height: 200px; /* Limit height for long rule lists */
+}
+
+/* Style for the Execute Button */
+#execute-pipeline {
+    background-image: linear-gradient(to right, #10b981, #059669); /* Green-500 to Green-700 */
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+}
+
+/* Scrollbar for pre/code blocks inside bubbles (optional, for aesthetics) */
+.agent-bubble pre, .agent-bubble code {
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-size: 0.85rem;
+}

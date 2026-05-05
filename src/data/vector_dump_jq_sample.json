@@ -1,0 +1,2261 @@
+[
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:07:56.702369239Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:07:56.702369239Z"
+  },
+  "tst_id": "2025-12-08T13:07:56.702369239Z",
+  "data_group": "DEVICE_INFO",
+  "data":
+    {
+        "device_type":"NPU_SO",
+        "device_inst":0,
+        "device_name":"",
+        "device_vendor":"Cisco",
+        "ASIC Extension":"",
+        "ASIC Revision":"",
+        "ASIC Part Number":"",
+        "SDK Version":"",
+        "Firmware Version":"",
+        "Core Frequency":"1093750 KHz",
+        "MAC Frequency":"976562 KHz",
+        "Chiplet Frequency":"",
+        "EFUSE Valid":"0x00000000",
+        "EFUSE registers":[]
+    }
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:08:06.912Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:08:07.256687503Z"
+  },
+  "tst_id": "2025-12-08T13:08:06.912Z",
+  "data_group": "FAN",
+  "data": [
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 0,
+      "speed": 9630,
+      "timestamp": "2025-12-08T13:08:06.912Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 0,
+      "speed": 9570,
+      "timestamp": "2025-12-08T13:08:06.913Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 1,
+      "speed": 9630,
+      "timestamp": "2025-12-08T13:08:06.913Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 1,
+      "speed": 9570,
+      "timestamp": "2025-12-08T13:08:06.914Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 2,
+      "speed": 9600,
+      "timestamp": "2025-12-08T13:08:06.914Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 2,
+      "speed": 9600,
+      "timestamp": "2025-12-08T13:08:06.915Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 3,
+      "speed": 9570,
+      "timestamp": "2025-12-08T13:08:06.915Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 60,
+      "fan_no": 3,
+      "speed": 9600,
+      "timestamp": "2025-12-08T13:08:06.916Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 20,
+      "fan_no": 8,
+      "speed": 6544,
+      "timestamp": "2025-12-08T13:08:07.014Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 20,
+      "fan_no": 9,
+      "speed": 6000,
+      "timestamp": "2025-12-08T13:08:07.126Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 20,
+      "fan_no": 10,
+      "speed": 6544,
+      "timestamp": "2025-12-08T13:08:07.210Z"
+    },
+    {
+      "activity": " ST.1",
+      "duty_cycle": 20,
+      "fan_no": 11,
+      "speed": 5944,
+      "timestamp": "2025-12-08T13:08:07.256Z"
+    }
+    ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "now",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:08:16.703638104Z"
+  },
+  "tst_id": "now",
+  "data_group": "TEMPERATURE",
+  "data": [
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K0INT_BB",
+      "rail_no": 0,
+      "timestamp": "2025-12-08T13:08:11.887Z",
+      "value": 41500
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K0EXT_BB",
+      "rail_no": 1,
+      "timestamp": "2025-12-08T13:08:11.966Z",
+      "value": 35063
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_FVDDI_K1INT_BB",
+      "rail_no": 2,
+      "timestamp": "2025-12-08T13:08:12.062Z",
+      "value": 41500
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_FVDDI_K1EXT_BB",
+      "rail_no": 3,
+      "timestamp": "2025-12-08T13:08:12.142Z",
+      "value": 33313
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K1INT_BB",
+      "rail_no": 4,
+      "timestamp": "2025-12-08T13:08:12.206Z",
+      "value": 38375
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K1EXT_BB",
+      "rail_no": 5,
+      "timestamp": "2025-12-08T13:08:12.259Z",
+      "value": 35125
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDM_K0INT_BB",
+      "rail_no": 6,
+      "timestamp": "2025-12-08T13:08:12.339Z",
+      "value": 38500
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDM_K0EXT_BB",
+      "rail_no": 7,
+      "timestamp": "2025-12-08T13:08:12.435Z",
+      "value": 33313
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K2INT_BB",
+      "rail_no": 8,
+      "timestamp": "2025-12-08T13:08:12.488Z",
+      "value": 39313
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_CVDDC_K2EXT_BB",
+      "rail_no": 9,
+      "timestamp": "2025-12-08T13:08:12.553Z",
+      "value": 34938
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDA_K0INT_BB",
+      "rail_no": 10,
+      "timestamp": "2025-12-08T13:08:12.606Z",
+      "value": 39188
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDA_K0EXT_BB",
+      "rail_no": 11,
+      "timestamp": "2025-12-08T13:08:12.659Z",
+      "value": 32563
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDI_K0INT_BB",
+      "rail_no": 12,
+      "timestamp": "2025-12-08T13:08:12.728Z",
+      "value": 41063
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDI_K0EXT_BB",
+      "rail_no": 13,
+      "timestamp": "2025-12-08T13:08:12.781Z",
+      "value": 33188
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_FVDDA_K0INT_BB",
+      "rail_no": 14,
+      "timestamp": "2025-12-08T13:08:12.834Z",
+      "value": 41063
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_FVDDA_K0EXT_BB",
+      "rail_no": 15,
+      "timestamp": "2025-12-08T13:08:12.898Z",
+      "value": 33188
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDS_K0INT_BB",
+      "rail_no": 16,
+      "timestamp": "2025-12-08T13:08:12.952Z",
+      "value": 40063
+    },
+    {
+      "activity": " ST.1",
+      "name": "NP_VDDS_K0EXT_BB",
+      "rail_no": 17,
+      "timestamp": "2025-12-08T13:08:13.005Z",
+      "value": 32188
+    },
+    {
+      "activity": " ST.1",
+      "name": "P3V3_L_K0INT_BB",
+      "rail_no": 18,
+      "timestamp": "2025-12-08T13:08:13.085Z",
+      "value": 38875
+    },
+    {
+      "activity": " ST.1",
+      "name": "P3V3_L_K0EXT_BB",
+      "rail_no": 19,
+      "timestamp": "2025-12-08T13:08:13.165Z",
+      "value": 33688
+    },
+    {
+      "activity": " ST.1",
+      "name": "P3V3_R_K0INT_BB",
+      "rail_no": 20,
+      "timestamp": "2025-12-08T13:08:13.246Z",
+      "value": 37438
+    },
+    {
+      "activity": " ST.1",
+      "name": "P3V3_R_K0EXT_BB",
+      "rail_no": 21,
+      "timestamp": "2025-12-08T13:08:13.311Z",
+      "value": 32938
+    },
+    {
+      "activity": " ST.1",
+      "name": "U1_ADC0_A_DIE_BB",
+      "rail_no": 22,
+      "timestamp": "2025-12-08T13:08:13.349Z",
+      "value": 29000
+    },
+    {
+      "activity": " ST.1",
+      "name": "U1_ADC0_B_DIE_BB",
+      "rail_no": 23,
+      "timestamp": "2025-12-08T13:08:13.410Z",
+      "value": 29719
+    },
+    {
+      "activity": " ST.1",
+      "name": "U1_ADC1_A_DIE_BB",
+      "rail_no": 24,
+      "timestamp": "2025-12-08T13:08:13.448Z",
+      "value": 28344
+    },
+    {
+      "activity": " ST.1",
+      "name": "U1_ADC1_B_DIE_BB",
+      "rail_no": 25,
+      "timestamp": "2025-12-08T13:08:13.529Z",
+      "value": 28719
+    },
+    {
+      "activity": " ST.1",
+      "name": "CHAS_INLET_T_INT_BB",
+      "rail_no": 90,
+      "timestamp": "2025-12-08T13:08:13.769Z",
+      "value": 28812
+    },
+    {
+      "activity": " ST.1",
+      "name": "CHAS_INLET_T_EXT_BB",
+      "rail_no": 91,
+      "timestamp": "2025-12-08T13:08:13.868Z",
+      "value": 22250
+    },
+    {
+      "activity": " ST.1",
+      "name": "CHAS_HOT_T_INT_BB",
+      "rail_no": 92,
+      "timestamp": "2025-12-08T13:08:14.085Z",
+      "value": 29437
+    },
+    {
+      "activity": " ST.1",
+      "name": "CHAS_HOT_T_EXT_BB",
+      "rail_no": 93,
+      "timestamp": "2025-12-08T13:08:14.130Z",
+      "value": 27750
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_TMP1_MN_BB",
+      "rail_no": 94,
+      "timestamp": "2025-12-08T13:08:14.153Z",
+      "value": 27000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_TMP2_MN_BB",
+      "rail_no": 95,
+      "timestamp": "2025-12-08T13:08:14.176Z",
+      "value": 43000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_TMP3_MN_BB",
+      "rail_no": 96,
+      "timestamp": "2025-12-08T13:08:14.199Z",
+      "value": 27000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_TMP1_MN_BB",
+      "rail_no": 97,
+      "timestamp": "2025-12-08T13:08:14.222Z",
+      "value": 29000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_TMP2_MN_BB",
+      "rail_no": 98,
+      "timestamp": "2025-12-08T13:08:14.260Z",
+      "value": 43000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_TMP3_MN_BB",
+      "rail_no": 99,
+      "timestamp": "2025-12-08T13:08:14.283Z",
+      "value": 28000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT0_BB",
+      "rail_no": 100,
+      "timestamp": "2025-12-08T13:08:14.287Z",
+      "value": 25000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT1_BB",
+      "rail_no": 101,
+      "timestamp": "2025-12-08T13:08:14.291Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT2_BB",
+      "rail_no": 102,
+      "timestamp": "2025-12-08T13:08:14.865Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT3_BB",
+      "rail_no": 103,
+      "timestamp": "2025-12-08T13:08:14.867Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT4_BB",
+      "rail_no": 104,
+      "timestamp": "2025-12-08T13:08:14.870Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT5_BB",
+      "rail_no": 105,
+      "timestamp": "2025-12-08T13:08:14.872Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT6_BB",
+      "rail_no": 106,
+      "timestamp": "2025-12-08T13:08:14.875Z",
+      "value": 24375
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT7_BB",
+      "rail_no": 107,
+      "timestamp": "2025-12-08T13:08:14.877Z",
+      "value": 24000
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT8_BB",
+      "rail_no": 108,
+      "timestamp": "2025-12-08T13:08:14.882Z",
+      "value": 24500
+    },
+    {
+      "activity": " ST.1",
+      "name": "PORT9_BB",
+      "rail_no": 109,
+      "timestamp": "2025-12-08T13:08:14.886Z",
+      "value": 24500
+    }
+  ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:08:12.330Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:08:16.704111659Z"
+  },
+  "tst_id": "2025-12-08T13:08:12.330Z",
+  "data_group": "CURRENT",
+  "data": [
+    {
+      "activity": " ST.1",
+      "name": "P12_GEN_BB",
+      "rail_no": 61,
+      "timestamp": "2025-12-08T13:08:12.330Z",
+      "value": 1761
+    },
+    {
+      "activity": " ST.1",
+      "name": "P12_CPU_BB",
+      "rail_no": 62,
+      "timestamp": "2025-12-08T13:08:13.022Z",
+      "value": 18738
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_IIN_BB",
+      "rail_no": 67,
+      "timestamp": "2025-12-08T13:08:13.139Z",
+      "value": 1238
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_IOUT_MN_BB",
+      "rail_no": 68,
+      "timestamp": "2025-12-08T13:08:13.360Z",
+      "value": 17968
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU0_IOUT_SB_BB",
+      "rail_no": 69,
+      "timestamp": "2025-12-08T13:08:13.518Z",
+      "value": 513
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_IIN_BB",
+      "rail_no": 70,
+      "timestamp": "2025-12-08T13:08:13.719Z",
+      "value": 1318
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_IOUT_MN_BB",
+      "rail_no": 71,
+      "timestamp": "2025-12-08T13:08:13.834Z",
+      "value": 18968
+    },
+    {
+      "activity": " ST.1",
+      "name": "PSU1_IOUT_SB_BB",
+      "rail_no": 72,
+      "timestamp": "2025-12-08T13:08:13.998Z",
+      "value": 482
+    },
+    {
+      "activity": " ST.1",
+      "name": "CPU_CPU_CORE_CURRENT_CC",
+      "rail_no": 73,
+      "timestamp": "2025-12-08T13:08:14.042Z",
+      "value": 9094
+    },
+    {
+      "activity": " ST.1",
+      "name": "CPU_P1V05_SUS_CURR_CC",
+      "rail_no": 74,
+      "timestamp": "2025-12-08T13:08:14.085Z",
+      "value": 290
+    },
+    {
+      "activity": " ST.1",
+      "name": "CPU_DDR4_CURRENT_CC",
+      "rail_no": 75,
+      "timestamp": "2025-12-08T13:08:14.129Z",
+      "value": 1113
+    },
+    {
+      "activity": " ST.1",
+      "name": "CPU_P1V05_IO_CURR_CC",
+      "rail_no": 76,
+      "timestamp": "2025-12-08T13:08:14.172Z",
+      "value": 2137
+    },
+    {
+      "activity": " ST.1",
+      "name": "FAN0_FC",
+      "rail_no": 77,
+      "timestamp": "2025-12-08T13:08:14.476Z",
+      "value": 4280
+    },
+    {
+      "activity": " ST.1",
+      "name": "FAN1_FC",
+      "rail_no": 78,
+      "timestamp": "2025-12-08T13:08:14.779Z",
+      "value": 4320
+    },
+    {
+      "activity": " ST.1",
+      "name": "FAN2_FC",
+      "rail_no": 79,
+      "timestamp": "2025-12-08T13:08:15.082Z",
+      "value": 4287
+    }
+  ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:08:12.036Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:08:16.704853488Z"
+  },
+  "tst_id": "2025-12-08T13:08:12.036Z",
+  "data_group": "VOLTAGE",
+  "data": [
+    {
+      "name": "NP_CVDDC_BB",
+      "rail_no": 1,
+      "timestamp": "2025-12-08T13:08:12.036Z",
+      "value": 765
+    },
+    {
+      "name": "NP_FVDDI_2_BB",
+      "rail_no": 2,
+      "timestamp": "2025-12-08T13:08:12.233Z",
+      "value": 700
+    },
+    {
+      "name": "NP_CVDDC_1_BB",
+      "rail_no": 4,
+      "timestamp": "2025-12-08T13:08:12.408Z",
+      "value": 765
+    },
+    {
+      "name": "NP_FVDDM_BB",
+      "rail_no": 5,
+      "timestamp": "2025-12-08T13:08:12.632Z",
+      "value": 1250
+    },
+    {
+      "name": "NP_DDVDDA_BB",
+      "rail_no": 8,
+      "timestamp": "2025-12-08T13:08:12.860Z",
+      "value": 580
+    },
+    {
+      "name": "NP_FVDDI_BB",
+      "rail_no": 10,
+      "timestamp": "2025-12-08T13:08:13.127Z",
+      "value": 699
+    },
+    {
+      "name": "NP_FVDDA_BB",
+      "rail_no": 11,
+      "timestamp": "2025-12-08T13:08:13.387Z",
+      "value": 750
+    },
+    {
+      "name": "NP_FVDDS_BB",
+      "rail_no": 13,
+      "timestamp": "2025-12-08T13:08:13.582Z",
+      "value": 620
+    },
+    {
+      "name": "P3V3_L_BB",
+      "rail_no": 15,
+      "timestamp": "2025-12-08T13:08:13.795Z",
+      "value": 3335
+    },
+    {
+      "name": "P3V3_R_BB",
+      "rail_no": 17,
+      "timestamp": "2025-12-08T13:08:14.062Z",
+      "value": 3333
+    },
+    {
+      "name": "P12_GEN_BB",
+      "rail_no": 18,
+      "timestamp": "2025-12-08T13:08:15.222Z",
+      "value": 12042
+    },
+    {
+      "name": "P12_CPU_BB",
+      "rail_no": 19,
+      "timestamp": "2025-12-08T13:08:15.932Z",
+      "value": 12061
+    }
+  ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:08:16.055Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:08:17.577444557Z"
+  },
+  "tst_id": "2025-12-08T13:08:16.055Z",
+  "activity": " ST.1",
+  "data_group": "POWER",
+  "data": [
+    {
+      "name": "BOARD_POWER_BB",
+      "rail_no": 0,
+      "timestamp": "NA",
+      "value": 447372
+    },
+    {
+      "name": "BOARD_POWER_BB_0",
+      "rail_no": 1,
+      "timestamp": "NA",
+      "value": 21205
+    },
+    {
+      "name": "BOARD_POWER_BB_1",
+      "rail_no": 2,
+      "timestamp": "NA",
+      "value": 225757
+    },
+    {
+      "name": "BOARD_POWER_BB_2",
+      "rail_no": 3,
+      "timestamp": "NA",
+      "value": 9951
+    },
+    {
+      "name": "BOARD_POWER_BB_3",
+      "rail_no": 4,
+      "timestamp": "NA",
+      "value": 9813
+    },
+    {
+      "name": "BOARD_POWER_BB_4",
+      "rail_no": 5,
+      "timestamp": "NA",
+      "value": 119639
+    },
+    {
+      "name": "BOARD_POWER_BB_5",
+      "rail_no": 6,
+      "timestamp": "NA",
+      "value": 61004
+    },
+    {
+      "name": "BOARDPINPOWER_BB",
+      "rail_no": 7,
+      "timestamp": "NA",
+      "value": 537628
+    },
+    {
+      "name": "BOARDPINPOWER_BB_0",
+      "rail_no": 8,
+      "timestamp": "NA",
+      "value": 261218
+    },
+    {
+      "name": "BOARDPINPOWER_BB_1",
+      "rail_no": 9,
+      "timestamp": "NA",
+      "value": 276409
+    },
+    {
+      "name": "BOARDPOTPOWER_BB",
+      "rail_no": 10,
+      "timestamp": "NA",
+      "value": 440305
+    },
+    {
+      "name": "BOARDPOTPOWER_BB_0",
+      "rail_no": 11,
+      "timestamp": "NA",
+      "value": 214839
+    },
+    {
+      "name": "BOARDPOTPOWER_BB_1",
+      "rail_no": 12,
+      "timestamp": "NA",
+      "value": 225465
+    },
+    {
+      "name": "NPU0_TOT_BB",
+      "rail_no": 13,
+      "timestamp": "NA",
+      "value": 159448
+    },
+    {
+      "name": "NPU0_TOT_BB_0",
+      "rail_no": 14,
+      "timestamp": "NA",
+      "value": 35381
+    },
+    {
+      "name": "NPU0_TOT_BB_1",
+      "rail_no": 15,
+      "timestamp": "NA",
+      "value": 36290
+    },
+    {
+      "name": "NPU0_TOT_BB_2",
+      "rail_no": 16,
+      "timestamp": "NA",
+      "value": 35288
+    },
+    {
+      "name": "NPU0_TOT_BB_3",
+      "rail_no": 17,
+      "timestamp": "NA",
+      "value": 1112
+    },
+    {
+      "name": "NPU0_TOT_BB_4",
+      "rail_no": 18,
+      "timestamp": "NA",
+      "value": 13620
+    },
+    {
+      "name": "NPU0_TOT_BB_5",
+      "rail_no": 19,
+      "timestamp": "NA",
+      "value": 2114
+    },
+    {
+      "name": "NPU0_TOT_BB_6",
+      "rail_no": 20,
+      "timestamp": "NA",
+      "value": 2253
+    },
+    {
+      "name": "NPU0_TOT_BB_7",
+      "rail_no": 21,
+      "timestamp": "NA",
+      "value": 22455
+    },
+    {
+      "name": "NPU0_TOT_BB_8",
+      "rail_no": 22,
+      "timestamp": "NA",
+      "value": 10933
+    },
+    {
+      "name": "Excelsior_pwr_CC",
+      "rail_no": 29,
+      "timestamp": "NA",
+      "value": 24401
+    },
+    {
+      "name": "P12V_POWER_CC",
+      "rail_no": 30,
+      "timestamp": "2025-12-08T13:08:16.055Z",
+      "value": 24401
+    },
+    {
+      "name": "Fan_board_FC",
+      "rail_no": 31,
+      "timestamp": "2025-12-08T13:08:16.055Z",
+      "value": 205452
+    },
+    {
+      "name": "Fan0_FC",
+      "rail_no": 32,
+      "timestamp": "2025-12-08T13:08:16.055Z",
+      "value": 51354
+    },
+    {
+      "name": "Fan1_FC",
+      "rail_no": 33,
+      "timestamp": "2025-12-08T13:08:16.055Z",
+      "value": 51918
+    },
+    {
+      "name": "Fan2_FC",
+      "rail_no": 34,
+      "timestamp": "2025-12-08T13:08:16.055Z",
+      "value": 51438
+    }
+  ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:14:45.976152067Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:14:45.976152067Z"
+  },
+  "tst_id": "2025-12-08T13:14:45.976152067Z",
+  "data_group": "TEST_INFO",
+  "activity": " ST.1",
+  "data": [
+    {
+      "run_count": 1,
+      "test_id": "ST.1",
+      "test_state": "Complete"
+    }
+  ]
+},
+{
+  "area": "Lab",
+  "uutype": "8122-64EH-O",
+  "sernum": "FLM282106WD",
+  "chassis_pid": "8122-64EH-O",
+  "chassis_sn": "FLM282106WD",
+  "env": "NTNV",
+  "location": "Rack",
+  "machine": "LIGHTNING-1",
+  "mode": "PROD0",
+  "power_cycle": 1,
+  "purpose": "test",
+  "rec_time": "2025-12-08T13:10:46.257Z",
+  "slot": "0",
+  "source": "USER",
+  "step_id": "1",
+  "attribute":
+  {
+    "stream_timestamp": "2025-12-08T13:10:46.265287135Z"
+  },
+  "tst_id": "2025-12-08T13:10:46.257Z",
+  "activity": " ST.1",
+  "data_group": "ASIC_SNAPSHOT",
+  "data": {
+    "asic_instance": 0,
+    "name": "",
+    "port_data": {
+      "mac_port_6_0_0": {
+        "beagle_devices_state": {
+          "beagle_device_48_state": [
+            {
+              "BEAGLE_SDK_DATA": {
+                "RPFO": {
+                  "RPFO": "N/A"
+                },
+                "arc_status": {
+                  "ARC_DCCM_CFG_REG": "0xe302",
+                  "ARC_ICCM_CFG_REG": "0xe302",
+                  "ARC_RESET_REG": "0x1",
+                  "ARC_RUN_HALT_REG": "0x0",
+                  "ARC_STATUS": "resumed",
+                  "ARC_STATUS_REG": "0x0",
+                  "SUSPENSION_CNT": 0
+                },
+                "arc_uptime": {
+                  "ARC_UPTIME": "N/A"
+                },
+                "beagle_id": {
+                  "BEAGLE_ID": 48
+                },
+                "beagle_logs": {
+                  "BEAGLE_LOGS": "N/A"
+                },
+                "chip_id": {
+                  "CHIP_ID": "N/A"
+                },
+                "completion_map": {
+                  "COMPLETION_MAP": ""
+                },
+                "configured_bcss_clk_frequency_hz": {
+                  "CONFIGURED_BCSS_CLK_FREQUENCY_HZ": 218750000
+                },
+                "ops_history": {
+                  "LAST_OPS_COMPLETIONS": "opcode: 64, op_index: 0, start_time: 683003941, end_time: 683005070,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 85, op_index: 0, start_time: 683005141, end_time: 683006269,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 80, op_index: 0, start_time: 683006347, end_time: 683007475,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 81, op_index: 0, start_time: 683007548, end_time: 683008677,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 72, op_index: 0, start_time: 683008753, end_time: 683009882,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 65, op_index: 0, start_time: 683009957, end_time: 683011091,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 62, op_index: 0, start_time: 683011166, end_time: 683012295,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 73, op_index: 0, start_time: 683012367, end_time: 683013498,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 61, op_index: 0, start_time: 683013590, end_time: 683014718,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 70, op_index: 0, start_time: 683014802, end_time: 683016029,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 71, op_index: 3, start_time: 683014901, end_time: 683017162,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 74, op_index: 0, start_time: 683017234, end_time: 683018364,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 69, op_index: 0, start_time: 683018441, end_time: 683019569,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 21, op_index: 3, start_time: 683020085, end_time: 683021210,  bitmap_lanes: 0, completed: 1, response_status: 0\\nopcode: 6, op_index: 0, start_time: 683019637, end_time: 683161870,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 21, op_index: 0, start_time: 683162304, end_time: 683163436,  bitmap_lanes: 1, completed: 1, response_status: 0\\nopcode: 7, op_index: 1, start_time: 682784981, end_time: 683421682,  bitmap_lanes: 3, completed: 1, response_status: 0\\nopcode: 7, op_index: 3, start_time: 683021289, end_time: 683666667,  bitmap_lanes: 0, completed: 1, response_status: 0\\nopcode: 7, op_index: 2, start_time: 682919142, end_time: 683666707,  bitmap_lanes: 2, completed: 1, response_status: 0\\nopcode: 7, op_index: 0, start_time: 683163508, end_time: 683767849,  bitmap_lanes: 1, completed: 1, response_status: 0\\n",
+                  "LAST_SUBMITTED_OPS": "opcode: 49, op_index: 3, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 66, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 64, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 85, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 80, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 81, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 72, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 65, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 62, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 73, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 61, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 70, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 71, op_index: 3, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 74, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 69, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 6, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 21, op_index: 3, start_time: N/A, end_time: N/A,  bitmap_lanes: 0\\nopcode: 7, op_index: 3, start_time: N/A, end_time: N/A,  bitmap_lanes: 0\\nopcode: 21, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\nopcode: 7, op_index: 0, start_time: N/A, end_time: N/A,  bitmap_lanes: 1\\n",
+                  "MAX_SIZE": 20,
+                  "NUM_OF_LAST_OPS_COMPLETIONS": 20,
+                  "NUM_OF_LAST_SUBMITTED_OPS": 20,
+                  "NUM_OF_OPS_COMPLETIONS_SO_FAR": 123,
+                  "NUM_OF_SUBMITTED_OPS_SO_FAR": 123
+                },
+                "shadow_globals_table": {
+                  "SHADOW_GLOBALS_TABLE": "GLOBALS TABLE ADDRESS:80013fd0 \\nGLOBALS TABLE SIZE:00000010 \\nINVALID_VALUE - not supported:00000000 \\nSHMEM:80000000 \\nEXCEPTION_STATS:80001d64 \\nFWIF_REGS_EMUL - not supported:00000000 \\nANA_REG_SHADOW_MEM:80000600 \\nMAILBOX:80012014 \\nCOMMON_DB:80014098 \\nLANE_DB_0:800040cc \\nLANE_DB_1:800078a0 \\nLOGGER:80001a20 \\nLSM_REQUEST_MEM - not supported:00000000 \\nSNSD - not supported:00000000 \\nRANGED_IDX_PERSIST_MEM:80001d90 \\nFW_VERSION:80001de4 \\nSTACK_USAGE_INFO:80014244 \\nHOST_TO_FW_INTERRUPTS_QUEUE:80014258 \\n"
+                },
+                "sw_version": {
+                  "DEVICE_TYPE": "MESSINA_2 MESSINA_P3 MESSINA_GM",
+                  "SW_VERSION": "BGL_25.5.2.4"
+                },
+                "temperature": {
+                  "TEMPERATURE": 26
+                }
+              },
+              "FW_DATA": {
+                "bcss_clk_frequency_hz": {
+                  "BCSS_CLK_FREQUENCY_HZ": 218750000
+                },
+                "beagle_revision": {
+                  "BEAGLE_REVISION": "A0"
+                },
+                "beagle_state": {
+                  "COMMON_BIAS_PERCENTAGE_VALUES": {
+                    "CP_BIAS_NMOS": 100.0,
+                    "CP_BIAS_PMOS": 100.0,
+                    "CP_REF_RESISTOR": 100.0,
+                    "GP_ADC": 100.0,
+                    "LPFGM_OTA": 100.0,
+                    "OPAMP_BIAS_FOLDED": 100.0,
+                    "OPAMP_BIAS_TAIL": 100.0,
+                    "OPAMP_BUFFER_FOLDED": 100.0,
+                    "OPAMP_BUFFER_TAIL": 100.0,
+                    "REF_CLK_BUFFER": 100.0,
+                    "UNUSED_0": 100.0,
+                    "UNUSED_1": 100.0,
+                    "VCO_AMP_DET": 100.0
+                  },
+                  "PLL_BIAS_PERCENTAGE_VALUES": {
+                    "PLL_BIAS_VALS": "N/A"
+                  },
+                  "PLL_STATE": {
+                    "COUNTER_VAL": 131073,
+                    "IS_COUNTER_FINISH": "TRUE",
+                    "IS_PLL_LOCKED": "TRUE",
+                    "LOW_SPEED_DIVIDER": 34,
+                    "PLL_CP_ISEL": 12,
+                    "PLL_FREQ_MHZ": 13281.25,
+                    "PLL_LOCK": 1,
+                    "PLL_LOCK_PERIODIC_COUNT": 70,
+                    "PLL_LOCK_PERIODIC_FAIL_COUNT": 0,
+                    "PLL_LPF_RPROP": 12,
+                    "PLL_TOP_STATE": "DONE",
+                    "PLL_VCO_FREQ": 23,
+                    "REFCLOCK_FREQUENCY_MHZ": 390.625,
+                    "VCO_LOWFREQ_MODE": 0,
+                    "VCTRL_CODEWORD": 0
+                  },
+                  "lanes_state": {
+                    "lane_3_state": {
+                      "RX_STATE": {
+                        "RX_ADC": {
+                          "ADC_DC_MISMATCH_CALIB_VAL": [
+                            -5,
+                            4,
+                            12,
+                            2,
+                            16,
+                            -4,
+                            -3,
+                            4,
+                            10,
+                            -11,
+                            -3,
+                            2,
+                            -16,
+                            -4,
+                            -7,
+                            7,
+                            -5,
+                            5,
+                            13,
+                            1,
+                            16,
+                            -4,
+                            0,
+                            3,
+                            8,
+                            -12,
+                            -3,
+                            1,
+                            -14,
+                            -3,
+                            -6,
+                            7,
+                            -3,
+                            4,
+                            14,
+                            3,
+                            17,
+                            -3,
+                            -1,
+                            3,
+                            14,
+                            -12,
+                            -2,
+                            1,
+                            -19,
+                            -4,
+                            -7,
+                            6,
+                            -6,
+                            2,
+                            14,
+                            2,
+                            17,
+                            -4,
+                            -2,
+                            3,
+                            9,
+                            -11,
+                            0,
+                            2,
+                            -16,
+                            -5,
+                            -8,
+                            7
+                          ],
+                          "ADC_GAIN_DAC_CODE": [
+                            8,
+                            7,
+                            15,
+                            15,
+                            15,
+                            12,
+                            20,
+                            11,
+                            17,
+                            23,
+                            17,
+                            16,
+                            25,
+                            16,
+                            28,
+                            17,
+                            11,
+                            9,
+                            14,
+                            16,
+                            19,
+                            16,
+                            18,
+                            8,
+                            9,
+                            20,
+                            12,
+                            15,
+                            17,
+                            23,
+                            26,
+                            12,
+                            14,
+                            3,
+                            22,
+                            21,
+                            17,
+                            22,
+                            26,
+                            10,
+                            13,
+                            25,
+                            15,
+                            9,
+                            25,
+                            10,
+                            26,
+                            22,
+                            20,
+                            20,
+                            16,
+                            18,
+                            12,
+                            22,
+                            19,
+                            9,
+                            9,
+                            17,
+                            4,
+                            4,
+                            23,
+                            12,
+                            18,
+                            10
+                          ],
+                          "ADC_VREF_CODE": [
+                            97,
+                            100,
+                            104,
+                            105,
+                            99,
+                            101,
+                            102,
+                            100,
+                            98,
+                            104,
+                            96,
+                            100,
+                            96,
+                            103,
+                            97,
+                            97
+                          ],
+                          "SKIP_LSB": "N/A",
+                          "SKIP_REDUNDANCY": "N/A"
+                        },
+                        "RX_AN": {
+                          "AN_RX_STATE": 0,
+                          "CDR_STATUS": 0,
+                          "LAST_ILM_MSG": "0x0",
+                          "LAST_LOCAL_PAGE": "0x0",
+                          "LAST_REMOTE_PAGE": "0x0",
+                          "LOCK": 0,
+                          "LOSS_LOCK": 0,
+                          "NUM_RECIEVED_NP": 0,
+                          "PAGE_BUFFER_COUNTER": 0,
+                          "PREV_REMOTE_PAGE": "0x0",
+                          "RECEIVED_TECH_ABILITY_BITMAP": "0x0",
+                          "SENT_TECH_ABILITY_BITMAP": "0x40000"
+                        },
+                        "RX_BIAS": {
+                          "RX_ADC_INTRLV_SF": 100.0,
+                          "RX_ADC_SAR_VREF_BUFF": 100.0,
+                          "RX_BU_CURRENT_CTLE_LDO": 0.0,
+                          "RX_LDO_CLKGEN_DRIVERS": 100.0,
+                          "RX_LDO_PI_RING": 100.0,
+                          "RX_VGA": 80.0,
+                          "RX_VGA_OFST": 100.0
+                        },
+                        "RX_CLKGEN": {
+                          "CALIB_CLK16_SKEW_CONTROL": [
+                            18,
+                            38,
+                            23,
+                            20,
+                            20,
+                            45,
+                            33,
+                            32,
+                            32,
+                            25,
+                            31,
+                            26,
+                            28,
+                            37,
+                            24,
+                            28
+                          ],
+                          "CALIB_DCC_RESULTS": "N/A",
+                          "LDO_BYPASS": "FALSE",
+                          "LDO_TUNE_CODE": 128,
+                          "LDO__TUNE_CODE": 0,
+                          "NOF__CODE_WORD": 74,
+                          "NOF__CODE_WORD_RING_0_COARSE": 0,
+                          "NOF__CODE_WORD_RING_0_FINE": 0,
+                          "NOF__CODE_WORD_RING_1": 0,
+                          "NOF__CODE_WORD_RING_2": 0,
+                          "NOF__CODE_WORD_RING_MULT": 0,
+                          "RX_16PHASE_GEN_NOF_CODE": "N/A",
+                          "RX_PHASEGEN_DUTY_CYCLE": "N/A"
+                        },
+                        "RX_EQUALIZER": {
+                          "CDR16_METRICS": [
+                            -2739160,
+                            -7928200,
+                            1859232,
+                            -2109192,
+                            -1248656,
+                            -442392,
+                            1561064,
+                            2998088,
+                            -11027712,
+                            2392720,
+                            -3206808,
+                            -2481296,
+                            3509264,
+                            3746520,
+                            -3437512,
+                            3531992
+                          ],
+                          "CDR4_METRICS": [
+                            -8155544,
+                            -1499912,
+                            -5941216,
+                            546552
+                          ],
+                          "DCW_DELAY": 1,
+                          "DCW_EN": "TRUE",
+                          "DCW_STEP_COARSE": 1,
+                          "DCW_STEP_FINE": 3,
+                          "DIGITAL_GAIN": 0.890625,
+                          "DIGITAL_GAIN_SHORT": 0.453125,
+                          "EWC_DELAY": 1,
+                          "EWC_EN": "FALSE",
+                          "EWC_MA_LENGTH": 64,
+                          "FFE_FLOATING_TAPS0_SEL": 3,
+                          "FFE_FLOATING_TAPS1_SEL": 6,
+                          "FINE_STEP": 2,
+                          "FIRST_ORDER_STEP": 3,
+                          "PPM_DECIMATION_SCALE_SELECT": 0,
+                          "RX_DFE_SYM0": -0.75,
+                          "RX_DFE_SYM1": -0.25,
+                          "RX_DFE_SYM2": 0.25,
+                          "RX_DFE_SYM3": 0.75,
+                          "RX_DFE_TH01": -0.5,
+                          "RX_DFE_TH12": 0.0,
+                          "RX_DFE_TH23": 0.5,
+                          "RX_DFE_VAL": -0.34375,
+                          "RX_FFE_ACTIVE_TAPS_BITMAP": "0x0000000001ffffff",
+                          "RX_FFE_LEADTAP_SELECT": "MORE_PRE_TAPS",
+                          "RX_FFE_PARAMS": [
+                            0.046875,
+                            0.015625,
+                            0.21875,
+                            -0.015625,
+                            1.0,
+                            0.28125,
+                            -0.015625,
+                            -0.328125,
+                            -0.109375,
+                            -0.09375,
+                            -0.015625,
+                            -0.03125,
+                            -0.015625,
+                            -0.015625,
+                            -0.015625,
+                            0.0,
+                            0.0,
+                            -0.015625,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            -0.015625,
+                            -0.015625,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "RX_FFE_SHORT_ACTIVE_TAPS_BITMAP": "0x3d",
+                          "RX_FFE_SHORT_PARAMS": [
+                            0.203125,
+                            -0.09375,
+                            1.0,
+                            -0.0703125,
+                            -0.0234375,
+                            -0.3203125,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "RX_MLSE_COSET_A": "N/A",
+                          "RX_MLSE_COSET_B": "N/A",
+                          "RX_NLC_LUT_CONTENT": "N/A",
+                          "SECOND_ORDER_STEP": 3
+                        },
+                        "RX_INSTG": {
+                          "INSTG_COARSE_LDO": 16383,
+                          "INSTG_CTLE1_OFFSET_N_N": 7,
+                          "INSTG_CTLE1_OFFSET_N_P": 0,
+                          "INSTG_CTLE1_OFFSET_P_N": 7,
+                          "INSTG_CTLE1_OFFSET_P_P": 0,
+                          "INSTG_CTLE2_OFFSET_N_N": 7,
+                          "INSTG_CTLE2_OFFSET_N_P": 0,
+                          "INSTG_CTLE2_OFFSET_P_N": 7,
+                          "INSTG_CTLE2_OFFSET_P_P": 0,
+                          "INSTG_FINE_LDO": 17,
+                          "INSTG_ROW_B2B_EN": 0,
+                          "INSTG_ROW_CHOKE": 3,
+                          "INSTG_ROW_FREN": "TRUE",
+                          "INSTG_ROW_HREN": "FALSE",
+                          "INSTG_ROW_MNW_ATTEN_CAP": 0,
+                          "INSTG_ROW_MNW_ATTEN_RES": 0,
+                          "INSTG_ROW_MNW_BW_CAP_EN": 0,
+                          "INSTG_ROW_ST1_ATTEN": 2,
+                          "INSTG_ROW_ST1_BOOST": 7,
+                          "INSTG_ROW_ST1_DEGEN": 0,
+                          "INSTG_ROW_ST1_DUMP": "FALSE",
+                          "INSTG_ROW_ST2_ATTEN": 1,
+                          "INSTG_ROW_ST2_BOOST": 7,
+                          "INSTG_ROW_ST2_BOOSTHR": 0,
+                          "INSTG_ROW_ST2_DEGEN": 0,
+                          "INSTG_ROW_ST2_DUMP": "FALSE",
+                          "INSTG_ROW_ST2_DUMPHR": 7,
+                          "INSTG_SELECTED_IDX": 0,
+                          "INSTG_VGA_OFFSET": 1
+                        },
+                        "RX_STATUS": {
+                          "ADC_DC_MAX_MISMATCH_LSB": 0.171875,
+                          "ADC_DC_MAX_MISMATCH_PERCENT": 0.269,
+                          "ADC_DC_MIN_MISMATCH_LSB": -0.2265625,
+                          "ADC_DC_MIN_MISMATCH_PERCENT": -0.354,
+                          "ADC_DC_PTP_MISMATCH_LSB": 0.3984375,
+                          "ADC_DC_PTP_MISMATCH_PERCENT": 0.311,
+                          "BER": "N/A",
+                          "CDR_METRIC_16_MAX": 4826864,
+                          "CDR_METRIC_16_MIN": -7796984,
+                          "CDR_METRIC_16_P2P": 12623848.0,
+                          "CDR_METRIC_4_MAX": 0,
+                          "CDR_METRIC_4_MIN": 0,
+                          "CDR_METRIC_4_P2P": 0.0,
+                          "ERROR_BURST_CNT": "N/A",
+                          "FREQUENCY_OFFSET": -0.02734375,
+                          "LOSS_OF_LOCK": "FALSE",
+                          "LOSS_OF_SIGNAL": "FALSE",
+                          "SIGNAL_MEAN_RMS": 17.45703125,
+                          "SIGNAL_MEAN_RMS_PERCENTAGE_(%)": 27,
+                          "SIGNAL_MLSE_MSE_DB": -4.0,
+                          "SIGNAL_MSE_DB": -22.27,
+                          "SIGNAL_NLC_MSE_DB": -4.0,
+                          "SIGNAL_OK": "TRUE",
+                          "SIGNAL_SHORT_MSE_DB": -17.26,
+                          "SUBADC_GAIN_MM_(%)": 1.85546875,
+                          "TOTAL_BITS_SENT": "N/A"
+                        }
+                      },
+                      "TX_STATE": {
+                        "TX_AN": {
+                          "AN_TX_STATE": 0,
+                          "ILM_BUFFER_COUNTER": 0,
+                          "LAST_ILM_MSG": "0x0",
+                          "LAST_SENT_PAGE": "0x0"
+                        },
+                        "TX_BIAS": {
+                          "TX_LDO_CLKGEN_DRIVERS": 100.0,
+                          "TX_LDO_PI_RING": 100.0,
+                          "TX_LDO_REPLICA_RING_CLK_GEN": 50.0,
+                          "TX_OPAMP_MAIN_DAC_BIAS": 50.0,
+                          "TX_PROCESS_MONITOR_DIODE": 100.0,
+                          "UNUSED": 100.0
+                        },
+                        "TX_CLKGEN": {
+                          "DUTY_CYCLE__CORR_IDX_0_180": "0x7",
+                          "DUTY_CYCLE__CORR_IDX_135_315": "0x0",
+                          "DUTY_CYCLE__CORR_IDX_45_225": "0x0",
+                          "DUTY_CYCLE__CORR_IDX_90_270": "0xb",
+                          "FANUP__LDO__BYPASS_EN": "FALSE",
+                          "FANUP__LDO__TUNE_CODE": 151,
+                          "FANUP__NOF__CODE_WORD_RING_1": 130,
+                          "FANUP__NOF__CODE_WORD_RING_2": 136,
+                          "PI__LDO__TUNE_CODE": 0,
+                          "PI__NOF__CODE_WORD": 71,
+                          "PI__NOF__CODE_WORD_RING_0_COARSE": 0,
+                          "PI__NOF__CODE_WORD_RING_0_FINE": 0,
+                          "PI__NOF__CODE_WORD_RING_1": 0,
+                          "PI__NOF__CODE_WORD_RING_2": 0,
+                          "PI__NOF__CODE_WORD_RING_MULT": 0,
+                          "SKEW__CORR_WORD_0_180": "0x7fffffff",
+                          "SKEW__CORR_WORD_90_270": "0x3ffffff",
+                          "SKEW__EVEN_PHASES_QUAD_COARSE_INDEX": 5,
+                          "SKEW__OCT_COARSE_INDEX": 0,
+                          "SKEW__ODD_PHASES_QUAD_COARSE_INDEX": 0,
+                          "SKEW__QUAD_FINE_INDEX": 0,
+                          "SKEW__QUAD_FINE_RESOLUTION_INDEX": 0,
+                          "SKEW__RAW_DATA_TYPE": "DIRECT_PHASE_SKEW_CTRL"
+                        },
+                        "TX_CORE_IF": {
+                          "AFIFO_OVERFLOW": 0,
+                          "AFIFO_STATUS_MAX_WMK": 0,
+                          "AFIFO_STATUS_MIN_WMK": 0,
+                          "AFIFO_UNDERFLOW": 0,
+                          "SFIFO_STATUS_MAX_WMK": 0,
+                          "SFIFO_STATUS_MIN_WMK": 0
+                        },
+                        "TX_DRIVER": {
+                          "TX_MSB_16_DRVCAL": 4,
+                          "TX_MSB_32_DRVCAL": 8,
+                          "TX_MSB_64_1_DRVCAL": 24,
+                          "TX_MSB_64_2_DRVCAL": 0,
+                          "TX_MSB_64_3_DRVCAL": 16
+                        },
+                        "TX_FFE": {
+                          "INNER_EYE_LEVEL_SCALING_NEG_(%)": 3.125,
+                          "INNER_EYE_LEVEL_SCALING_POS_(%)": 3.125,
+                          "TX_FFE_PARAMS": [
+                            -0.0200042724609375,
+                            -0.279998779296875,
+                            0.639984130859375,
+                            -0.05999755859375,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "TX_FFE_RAW_PARAMS__FFE_BYPASS": "FALSE",
+                          "TX_FFE_RAW_PARAMS__FFE_COEFFS": [
+                            -3,
+                            -47,
+                            108,
+                            -10,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "TX_FFE_RAW_PARAMS__FFE_LUT_COEFFS": [
+                            -126,
+                            -42,
+                            42,
+                            126
+                          ],
+                          "TX_INNER_EYE_LEVEL_SCALING_NEG": [
+                            -24,
+                            -376,
+                            864,
+                            -80,
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "TX_INNER_EYE_LEVEL_SCALING_POS": [
+                            24,
+                            376,
+                            -864,
+                            80,
+                            0,
+                            0,
+                            0,
+                            0
+                          ]
+                        },
+                        "TX_RETIMER": {
+                          "MEASURED_PPM_MAX_WMK": 0.0,
+                          "MEASURED_PPM_MIN_WMK": 0.0,
+                          "MEASURED_PPM_STATUS": 0.0,
+                          "PPM_DET_SP_OVERFLOW": "FALSE",
+                          "PPM_DET_SP_UNDERFLOW": "FALSE",
+                          "PPM_MON_NUM_STEP_DN_WMK": 0,
+                          "PPM_MON_NUM_STEP_UP_WMK": 0,
+                          "TX_READY_OVERRIDE_EN": "FALSE",
+                          "TX_READY_STATUS": "FALSE"
+                        }
+                      },
+                      "general_lane_state": {
+                        "COMMON_LANE_RESULTS": {
+                          "BGAP_RDAC_CTRL": 51,
+                          "DIFF_VTH_REF_CTRL": 0,
+                          "LADDER_VDAC_LSB_MV_RATIO": 0.6875,
+                          "LANE_LDO_CTRL": 91,
+                          "VDAC_CTRL": 275
+                        },
+                        "INIT_DONE": 1,
+                        "PERIODIC_CALIBRATION": 0,
+                        "RX_DIG_CLK_EN": 1,
+                        "RX_INIT_DONE": 1,
+                        "RX_RECOVERY": 0,
+                        "RX_TOP_STATE": "DONE",
+                        "SIG_OK_POLL": 1,
+                        "TX_DIG_CLK_EN": 1,
+                        "TX_INIT_DONE": 1,
+                        "TX_RETIMER_CLK_LOCK": 0,
+                        "TX_RETIMER_ON": 0,
+                        "TX_SQUELCH_ON": 0,
+                        "TX_TOP_STATE": "DONE"
+                      },
+                      "lt_rx_lane_status": {
+                        "ber_remeasure_count_max": 0,
+                        "frame_lock_state_on_failure": "FALSE",
+                        "ilm_index": 0,
+                        "ilm_num_of_messages": 0,
+                        "is_local_tf_locked": "FALSE",
+                        "local_lock_time_us": 0,
+                        "local_train_phase": "COARSE",
+                        "local_train_state": "NOT_STARTED",
+                        "local_train_time_us": 0,
+                        "local_trainer_sm": "NOT_STARTED",
+                        "measure_performance_state": "NOT_STARTED",
+                        "measure_performance_time_us_max": 0,
+                        "preset_id": 0,
+                        "protocol_type": "CLAUSE162",
+                        "read_ber_status_state": "NOT_STARTED",
+                        "remote_lock_time_us": 0,
+                        "remote_train_state": "NOT_STARTED",
+                        "remote_train_time_us": 0,
+                        "request_time_us_max": 0,
+                        "rx_last_local_frame": "0x0",
+                        "rx_last_remote_frame": "0x0",
+                        "set_request_state": 0,
+                        "spare1": "0x0",
+                        "spare2": "0x1",
+                        "spare3": 2,
+                        "spare4": 3,
+                        "spare5": "0x4",
+                        "spare6": "0x5",
+                        "tf_lock_state": "NOT_STARTED",
+                        "top_state": "NOT_STARTED",
+                        "total_time_us": 0
+                      },
+                      "lt_tx_lane_status": {
+                        "ilm_index": 0,
+                        "ilm_num_of_messages_stored": 0,
+                        "last_init_cond_req_preset_id": 0,
+                        "runner_return_status": 0,
+                        "runner_state": "CONFIG",
+                        "spare1": "0x0",
+                        "spare2": "0x1",
+                        "spare3": "0x2",
+                        "train_top_state": "NOT_STARTED",
+                        "tx_chmode_time_us": 0,
+                        "tx_last_local_frame": "0x0",
+                        "tx_last_remote_frame": "0x0"
+                      },
+                      "rx_lane_enhanced_status": {
+                        "DEGRADED_TUNE_AND_CAL_AFTER_CHMODE_PHASE": 0,
+                        "ENERGY_STABILITY_NUMBER_OF_RESTARTS": 0,
+                        "LAST_ACQ_RETRIES": 0,
+                        "LAST_ACQ_TIME_US": 28,
+                        "MAINTENANCEL_WORST_HISTOGRAM_READING": 0,
+                        "MAINTENANCE_COUNTER": 0,
+                        "MAINTENANCE_INITIAL_ATTEN1": 0,
+                        "MAINTENANCE_INITIAL_ATTEN2": 0,
+                        "MAINTENANCE_NEGATIVE_BIN": 0,
+                        "MAINTENANCE_POSITIVE_BIN": 0,
+                        "PRE_SCAN_PRE_ACQ_MIN_ATT_MEAN_ABS_PERCENT": 43,
+                        "RX_CALIB_MANAGER_EN": "TRUE",
+                        "RX_CALIB_NO_SIG_STATE": 7,
+                        "RX_CAL_CMPLT_BITMAP_LSB": "0x0000000000000000",
+                        "RX_CAL_CMPLT_BITMAP_MSB": "0x0000000000000000",
+                        "RX_LINK_ESTABLISH_STATE": 6,
+                        "RX_MODE_CHANGE_AFTER_LT_STATE": 0,
+                        "RX_ON_RETURN_TO_ENERGY_DETECT_FROM_STATE": 0,
+                        "RX_ON_RETURN_TO_ENERGY_SEARCH_CNT": 0,
+                        "RX_POST_ACQ_CALIB_STATE": 5,
+                        "RX_PRE_ACQ_CALIB_STATE": 6,
+                        "RX_SEQUENCER_STATE": 10,
+                        "RX_SIGNAL_QUALITY_HISTOGRAM": [
+                          0,
+                          1,
+                          0
+                        ]
+                      },
+                      "rx_lane_status": {
+                        "MSB_LSB_swap": "FALSE",
+                        "baud_rate_Gbd": 53.125,
+                        "bit_rate_Gbps": 106.25,
+                        "bit_wise_not": "FALSE",
+                        "inv": "TRUE",
+                        "rx_dig_path_mode": "SPLIT_DEFAULT",
+                        "rx_periodic_status_counter": 59096,
+                        "status": 0,
+                        "symbol_coding": "0xb4",
+                        "symbol_map_result": "0xb4",
+                        "wakeup_mode": "MISSION"
+                      },
+                      "rx_maintenance_status": {
+                        "RX_PERIODIC_CALIBRATION_COUNTER": 69,
+                        "RX_SIG_OK_AVG_POLL_INTERVAL_MS": 2,
+                        "RX_SIG_OK_MAX_POLL_INTERVAL_MS": 9,
+                        "RX_SIG_OK_MIN_POLL_INTERVAL_MS": 1,
+                        "RX_SIG_OK_POLL_CNT": 59099,
+                        "SIGNAL_OK_ENERGY_FAILING_CNT": 0,
+                        "SIGNAL_OK_INDICATOR_BITMAP": 0,
+                        "SIGNAL_OK_MSE_FAILING_CNT": 0,
+                        "SIGNAL_OK_PRBS_LOCK_FAILING_CNT": 0
+                      },
+                      "rx_top_states_timestamps": {
+                        "rx_top_states_timestamps": [
+                          2112427628,
+                          2112618468,
+                          2121615455,
+                          2121660591,
+                          2187373025,
+                          2201798755,
+                          2211650629,
+                          2225180035,
+                          2225275791,
+                          2225334986,
+                          2228683764,
+                          0
+                        ]
+                      },
+                      "tx_lane_enhanced_status": {
+                        "TX_CALIB_MANAGER_EN": "TRUE"
+                      },
+                      "tx_lane_status": {
+                        "MSB_LSB_swap": "FALSE",
+                        "analog_clk_div_factor_en": "FALSE",
+                        "baud_rate_Gbd": 53.125,
+                        "bit_rate_Gbps": 106.25,
+                        "bit_wise_not": "FALSE",
+                        "decimation": "DECIMATION_BY_1",
+                        "inv": "FALSE",
+                        "pi_arst": "FALSE",
+                        "pi_override_en": "TRUE",
+                        "pi_override_val": 0,
+                        "pr_clkgen_en": "TRUE",
+                        "status": 0,
+                        "swing_level": 130,
+                        "symbol_coding": "0xb4",
+                        "symbol_coding_val": 0,
+                        "symbol_map_result": "0xb4",
+                        "tx_dig_gain": 1.0,
+                        "tx_periodic_status_counter": 59356,
+                        "wakeup_mode": "MISSION"
+                      }
+                    }
+                  }
+                },
+                "fw_status_params": {
+                  "spare0": 0,
+                  "spare1": 0,
+                  "spare2": 0,
+                  "spare3": 0,
+                  "spare4": 0,
+                  "spare5": 0,
+                  "spare6": 0,
+                  "spare7": 0,
+                  "stack_size_in_bytes": 10560,
+                  "stack_used_in_bytes": 1264
+                },
+                "fw_version": {
+                  "FW_BUILT_DEVICE": "MESSINA_2",
+                  "FW_HOST_ARCH": "x64",
+                  "FW_VERSION": "BGL_25.5.2.4",
+                  "FW_VERSION_DATE": "2025-07-16",
+                  "FW_VERSION_HASH": "8bedd569bb"
+                },
+                "is_fw_alive": {
+                  "FW_HEARTBEAT": 3913304,
+                  "IS_FW_ALIVE": 1,
+                  "IS_SYNTHESIZED_RESPONSES": 0
+                },
+                "memory_sizes": {
+                  "DCCM_REAL_SIZE_DWORDS": 32768,
+                  "ICCM_REAL_SIZE_DWORDS": 32768
+                }
+              }
+            }
+          ]
+        },
+        "device_info": {
+          "SDK_VERSION": "25.8.1000.0"
+        },
+        "fec_status": {
+          "Accumulated RS-FEC Counters Since last Link UP": {
+            "codeword": [
+              1338687297,
+              182,
+              11860,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "extrapolated_ber": "3.28e-09",
+            "frame_loss_rate": "3.8e-41",
+            "frame_loss_rate_accuracy": "100%",
+            "max_fec_bin": 2,
+            "symbol_burst": [
+              8055,
+              0,
+              0,
+              0,
+              0
+            ],
+            "symbol_errors_per_lane": {
+              "index_0": {
+                "SER": "3.28e-08",
+                "symbol_err_counter": 23902
+              }
+            },
+            "uncorrectable_codewords": 0
+          },
+          "Actual RS-FEC Counters": {
+            "codeword": [
+              1338685402,
+              182,
+              11860,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "extrapolated_ber": "3.28e-09",
+            "frame_loss_rate": "3.8e-41",
+            "frame_loss_rate_accuracy": "100%",
+            "max_fec_bin": 2,
+            "symbol_burst": [
+              8055,
+              0,
+              0,
+              0,
+              0
+            ],
+            "symbol_errors_per_lane": {
+              "index_0": {
+                "SER": "3.28e-08",
+                "symbol_err_counter": 23902
+              }
+            },
+            "uncorrectable_codewords": 0
+          },
+          "fec_debug_enabled": true,
+          "is_rs_fec": true
+        },
+        "m_an_retry_count": 0,
+        "m_lt_retry_count": 0,
+        "mac_port_config": {
+          "Ifg": 0,
+          "Slice": 6,
+          "fec_mode": "RS_KP4",
+          "num_of_serdes": 1,
+          "serdes_info_0": {
+            "anlt_order": 3,
+            "rx_polarity_inversion": 1,
+            "rx_source": 3,
+            "tx_polarity_inversion": 0
+          },
+          "serdes_speed": "E_100G"
+        },
+        "mac_port_rate_histogram_config": {
+          "counter_idx_0": {
+            "counter": "Unknown",
+            "enabled": false,
+            "histogram_thresholds": [],
+            "interval": "E_16_US",
+            "max_num_of_snapshots": 0,
+            "snapshot_window_size": 1000
+          },
+          "counter_idx_1": {
+            "counter": "Unknown",
+            "enabled": false,
+            "histogram_thresholds": [],
+            "interval": "E_16_US",
+            "max_num_of_snapshots": 0,
+            "snapshot_window_size": 1000
+          }
+        },
+        "mac_port_soft_state": {
+          "an_enabled": false,
+          "anlt_mode": "NONE",
+          "bad_tunes": 0,
+          "check_ser_ber": false,
+          "continuous_tuning": true,
+          "dfe_eid": false,
+          "enable_eid": false,
+          "fec_bypass": "INDICATION",
+          "fec_mode": "RS_KP4",
+          "ignore_long_tune": false,
+          "link_management": true,
+          "loopback_mode": "NONE",
+          "m_is_stop_at_state": false,
+          "m_state_to_stop": "ACTIVE",
+          "pcal_stop_rx_disabled": false,
+          "pcs_test_mode": "NONE",
+          "pma_rx_test_mode": "NONE",
+          "pma_tx_test_mode": "NONE",
+          "port_slice_mode": "NETWORK",
+          "port_state": "LINK_UP",
+          "remote_update_notification_count": 0,
+          "rx_fc_mode": "NONE",
+          "rx_fc_term_mode": true,
+          "serdes_post_anlt_tune_disable": false,
+          "serdes_speed_gbps": 106,
+          "tune_and_pcs_lock_iter": 1,
+          "tune_timeout_inform": false,
+          "tune_with_pcs_lock": 0,
+          "tx_fc_mode": "NONE"
+        },
+        "mac_port_status": {
+          "am_lock": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "bip_err": 0,
+          "high_ber": false,
+          "link_fault_status": "NO_FAULT",
+          "link_state": true,
+          "link_state_change_time": "08-12-2025 13:09:08.160 ",
+          "mac_pcs_lane_mapping": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pcs_ber": 0,
+          "pcs_block_err": 0,
+          "pcs_status": true,
+          "tune_status": true
+        },
+        "mac_state_histogram": {
+          "ACTIVE": 2,
+          "AN37_POLL": 0,
+          "AN_BASE_PAGE": 0,
+          "AN_COMPLETE": 0,
+          "AN_NEXT_PAGE": 0,
+          "AN_POLL": 0,
+          "INACTIVE": 0,
+          "LINK_TRAINING": 0,
+          "LINK_UP": 1,
+          "PCAL_STOP": 0,
+          "PCS_LOCK": 1,
+          "PCS_STABLE": 1,
+          "PCS_UNSTABLE": 0,
+          "PRE_INIT": 0,
+          "RESET": 0,
+          "TEST_MODE": 0,
+          "TUNED": 1,
+          "TUNING": 1,
+          "WAITING_FOR_PEER": 1,
+          "bad_eye_retry": 0,
+          "serdes_0": {
+            "CHECK_TUNED": 0,
+            "INACTIVE": 0,
+            "LOCKED": 0,
+            "RX_INIT": 0,
+            "START_TUNING": 0
+          }
+        },
+        "mib_counters": {
+          "rx_1024to1518b_frames": 0,
+          "rx_128to255b_frames": 0,
+          "rx_1519to2500b_frames": 0,
+          "rx_2501to9000b_frames": 0,
+          "rx_256to511b_frames": 0,
+          "rx_512to1023b_frames": 196613691,
+          "rx_64b_frames": 0,
+          "rx_65to127b_frames": 0,
+          "rx_bytes_ok": 145100903958,
+          "rx_crc_errors": 0,
+          "rx_frames_ok": 196613691,
+          "rx_mac_code_err": 0,
+          "rx_mac_fc_frames_ok": 0,
+          "rx_mac_invert": 0,
+          "rx_mac_tc_fc_frames_ok": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rx_mac_unicast_ok": 0,
+          "rx_oob_mac_code_err": 0,
+          "rx_oob_mac_crc_err": 0,
+          "rx_oob_mac_frames_ok": 0,
+          "rx_oob_mac_invert_crc": 0,
+          "rx_oversize_err": 0,
+          "rx_undersize_err": 0,
+          "rx_xoff_state_duration": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tx_1024to1518b_frames": 0,
+          "tx_128to255b_frames": 0,
+          "tx_1519to2500b_frames": 0,
+          "tx_2501to9000b_frames": 0,
+          "tx_256to511b_frames": 0,
+          "tx_512to1023b_frames": 196613692,
+          "tx_64b_frames": 0,
+          "tx_65to127b_frames": 0,
+          "tx_bytes_ok": 145100904696,
+          "tx_crc_errors": 0,
+          "tx_drained_packets": 0,
+          "tx_frames_ok": 196613692,
+          "tx_mac_fc_frames_ok": 0,
+          "tx_mac_missing_eop_err": 0,
+          "tx_mac_tc_fc_frames_ok": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tx_mac_underrun_err": 0,
+          "tx_mac_unicast_ok": 0,
+          "tx_oob_mac_crc_err": 0,
+          "tx_oob_mac_frames_ok": 0,
+          "tx_xoff_state_duration": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "save_state_timestamp": "08-12-2025 13:10:16.701 ",
+        "serdes_parameters": {
+          "index_0": {
+            "FLAT_GAIN_PERIODIC_ADAPTATION": 0,
+            "RX_CDR_CFG_OV_EN": 2,
+            "RX_CDR_TDET_1ST_ORD_STEP_OV_VAL": 3,
+            "RX_CDR_TDET_2ND_ORD_STEP_OV_VAL": 3,
+            "RX_CDR_TDET_FINE_STEP_OV_VAL": 2,
+            "RX_DCW_EN": 1,
+            "RX_DCW_OV_EN": 1,
+            "RX_DCW_STEP_COARSE_OV_VAL": 1,
+            "RX_DCW_STEP_FINE_OV_VAL": 3,
+            "RX_DIFF_ENCODER_EN": 1,
+            "RX_INSTG_BOOST1_START": 7,
+            "RX_INSTG_BOOST1_STEP": 2,
+            "RX_INSTG_BOOST1_STOP": 13,
+            "RX_INSTG_BOOST2_OR_HR_START": 7,
+            "RX_INSTG_BOOST2_OR_HR_STEP": 1,
+            "RX_INSTG_BOOST2_OR_HR_STOP": 9,
+            "RX_INSTG_C1_START_1P7": -40,
+            "RX_INSTG_C1_STEP_1P7": 4,
+            "RX_INSTG_C1_STOP_1P7": -12,
+            "RX_INSTG_DFE_START_1P7": -80,
+            "RX_INSTG_DFE_STEP_1P7": 4,
+            "RX_INSTG_DFE_STOP_1P7": -40,
+            "RX_INSTG_ENABLE_DUMP_SCAN": 0,
+            "RX_INSTG_ENABLE_SCAN": 1,
+            "RX_INSTG_SCAN_USE_SR_SETTINGS": 0,
+            "TX_DIFF_ENCODER_EN": 1,
+            "TX_DIG_GAIN": 16,
+            "TX_DRIVER_SWING": 7,
+            "TX_FFE_COEFF_0": -1311,
+            "TX_FFE_COEFF_1": -18350,
+            "TX_FFE_COEFF_2": 41942,
+            "TX_FFE_COEFF_3": -3932,
+            "TX_FFE_COEFF_4": 0,
+            "TX_INNER_EYE_NEG": 0,
+            "TX_INNER_EYE_POS": 0
+          }
+        },
+        "snapshots": [],
+        "state_transition_history": [
+          {
+            "new_state": "ACTIVE",
+            "timestamp": "08-12-2025 13:09:06.207 "
+          },
+          {
+            "new_state": "WAITING_FOR_PEER",
+            "timestamp": "08-12-2025 13:09:06.282 "
+          },
+          {
+            "new_state": "ACTIVE",
+            "timestamp": "08-12-2025 13:09:06.918 "
+          },
+          {
+            "new_state": "TUNING",
+            "timestamp": "08-12-2025 13:09:06.918 "
+          },
+          {
+            "new_state": "TUNED",
+            "timestamp": "08-12-2025 13:09:06.918 "
+          },
+          {
+            "new_state": "PCS_LOCK",
+            "timestamp": "08-12-2025 13:09:07.045 "
+          },
+          {
+            "new_state": "PCS_STABLE",
+            "timestamp": "08-12-2025 13:09:08.160 "
+          },
+          {
+            "new_state": "LINK_UP",
+            "timestamp": "08-12-2025 13:09:08.160 "
+          }
+        ],
+        "test_mode": {
+          "index_0": {}
+        }
+      },
+      "mac_port_6_0_0.debug_port_info": {
+        "m_debug_port_link_flap_usage_counter": 0,
+        "m_debug_port_tx_ber_usage_counter": 0
+      },
+      "mac_port_6_0_0.link_debounce_state": {
+        "MAC_PORT_LINK_DOWN_DEBOUNCE_PERIOD_MILLISECONDS": 0,
+        "MAC_PORT_LINK_UP_DEBOUNCE_PERIOD_MILLISECONDS": 0,
+        "m_debounce_committed_desc link type": "UP",
+        "m_debounce_pending_desc link type": "UP",
+        "m_link_down_debounce_timer_start": "08-12-2025 12:57:43.000 ",
+        "m_link_down_debounce_timer_state": "NONE",
+        "m_link_up_debounce_timer_start": "08-12-2025 12:57:43.000 ",
+        "m_link_up_debounce_timer_state": "NONE"
+      },
+      "mac_port_6_0_0.link_down_histogram": {
+        "bad_rx_link_reset_count": 0,
+        "bad_rx_pcs_reset_count": 0,
+        "rsf_rx_high_ser_interrupt_register_count": 0,
+        "rx_deskew_fifo_overflow_count": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx_link_status_down_count": 0,
+        "rx_local_link_status_down_count": 0,
+        "rx_pcs_align_status_down_count": 0,
+        "rx_pcs_hi_ber_up_count": 0,
+        "rx_pcs_link_status_down_count": 0,
+        "rx_pma_sig_ok_loss_interrupt_register_count": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx_remote_link_status_down_count": 0
+      },
+      "mac_port_6_0_0.link_error_histogram": {
+        "bad_rx_pcs_reset_count": 0,
+        "buffer_error_count": 0,
+        "device_time_fifo_not_empty_count": 0,
+        "device_time_override_count": 0,
+        "info_rx_input_buf_count": 0,
+        "info_tx_input_buf_count": 0,
+        "ptp_time_stamp_error_count": 0,
+        "rsf_rx_degraded_ser_count": 0,
+        "rsf_rx_remote_degraded_ser_count": 0,
+        "rx_code_error_count": 0,
+        "rx_crc_error_count": 0,
+        "rx_invert_crc_error_count": 0,
+        "rx_oversize_error_count": 0,
+        "rx_undersize_error_count": 0,
+        "tx_crc_error_count": 0,
+        "tx_missing_eop_error_count": 0,
+        "tx_underrun_error_count": 0
+      }
+    },
+    "port_number": 0,
+    "timestamp": "2025-12-08T13:10:46.257Z"
+  }
+}
+]

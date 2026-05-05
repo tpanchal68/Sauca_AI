@@ -1,0 +1,163 @@
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+from datetime import datetime
+from looseversion import LooseVersion
+from tensorflow.keras.layers import Input, Dense, Dropout
+from tensorflow.keras.models import Sequential
+from tensorflow.keras import regularizers, optimizers
+from tensorflow.keras import backend as K
+
+from src.app_datascience.library.wrappers.base_ae_wrapper import BaseAutoencoderWrapper
+
+
+class DeepAutoencoderWrapper(BaseAutoencoderWrapper):
+    def __init__(self, model_type='standard', **kwargs):
+        super().__init__()
+        self.task = 'unsupervised'
+        self.engine = f"ae_{model_type.lower()}"
+
+        # Proven configuration from your vetted code
+        self.activation_function = kwargs.get('activation_function', 'silu')
+        self.machine_type = kwargs.get('machine_type', 'mac')
+        self.early_stopping_min_delta = kwargs.get('early_stopping_min_delta', 0.0001)
+        self.early_stopping_patience = kwargs.get('early_stopping_patience', 25)
+
+        self.model = None
+
+    def _get_registry(self, payload=None):
+        """
+        Satisfies the abstract requirement from BaseUnsupervisedWrapper.
+        Since this wrapper uses a custom Sequential builder, we return
+        an empty registry.
+        """
+        return {}
+
+    def predict(self, X: pd.DataFrame):
+        """Anomaly detection using reconstruction error."""
+        if not self.is_fitted: raise ValueError("Model not fitted.")
+        X_scaled = self.scaler.transform(X[self.feature_names]) if self.scaler else X[self.feature_names]
+        X_reconstructed = self.model.predict(X_scaled, verbose=0)
+        mse = np.mean(np.square(X_scaled - X_reconstructed), axis=1)
+        # Using 95th percentile as anomaly threshold
+        threshold = np.percentile(mse, 95)
+        return np.where(mse > threshold, -1, 1)
+
+    def _build_model(self, input_dim):
+        """Your vetted buildAutoEncoder logic."""
+        print(f"Autoencoder build_model (input_dim: {input_dim})")
+
+        K.clear_session()
+        autoencoder = Sequential()
+        encoder_neuron = list(range(self.latent_dim, input_dim + 1))
+        encoder_neuron.sort(reverse=True)
+
+        # --- ENCODER PATH ---
+        print("Selected encoder neurons...")
+        for n in encoder_neuron:
+            if n == input_dim:
+                autoencoder.add(Input(shape=(n,)))
+                autoencoder.add(Dense(
+                    n, activation=self.activation_function,
+                    kernel_initializer=tf.keras.initializers.GlorotUniform(),
+                    kernel_regularizer=regularizers.L1L2(l1=1e-5, l2=1e-5),
+                    bias_regularizer=regularizers.L2(1e-5),
+                    activity_regularizer=regularizers.L2(1e-5)
+                ))
+            elif n == self.latent_dim:
+                autoencoder.add(Dropout(self.dropout_percentage))
+                autoencoder.add(Dense(
+                    n, activation=self.activation_function,
+                    kernel_initializer=tf.keras.initializers.GlorotUniform(),
+                    kernel_regularizer=regularizers.L1L2(l1=1e-5, l2=1e-5),
+                    bias_regularizer=regularizers.L2(1e-5),
+                    activity_regularizer=regularizers.L2(1e-5)
+                ))
+            elif n % self.reduction_modulo == 0:
+                autoencoder.add(Dropout(self.dropout_percentage))
+                autoencoder.add(Dense(
+                    n, activation=self.activation_function,
+                    kernel_initializer=tf.keras.initializers.GlorotUniform(),
+                    kernel_regularizer=regularizers.L1L2(l1=1e-5, l2=1e-5),
+                    bias_regularizer=regularizers.L2(1e-5),
+                    activity_regularizer=regularizers.L2(1e-5)
+                ))
+
+        # --- DECODER PATH ---
+        print("Setting up decoder...")
+        decoder_neurons = encoder_neuron[:-1]
+        decoder_neurons.sort()
+        for n in decoder_neurons:
+            if n == input_dim:
+                autoencoder.add(Dropout(self.dropout_percentage))
+                autoencoder.add(Dense(
+                    n, activation='linear',
+                    kernel_initializer=tf.keras.initializers.GlorotUniform(),
+                    kernel_regularizer=regularizers.L1L2(l1=1e-5, l2=1e-5),
+                    bias_regularizer=regularizers.L2(1e-5),
+                    activity_regularizer=regularizers.L2(1e-5)
+                ))
+            elif n % self.reduction_modulo == 0:
+                autoencoder.add(Dropout(self.dropout_percentage))
+                autoencoder.add(Dense(
+                    n, activation=self.activation_function,
+                    kernel_initializer=tf.keras.initializers.GlorotUniform(),
+                    kernel_regularizer=regularizers.L1L2(l1=1e-5, l2=1e-5),
+                    bias_regularizer=regularizers.L2(1e-5),
+                    activity_regularizer=regularizers.L2(1e-5)
+                ))
+
+        # Optimizer Logic (Mac version sensitive)
+        print("Let's check the os and tensorflow versions...")
+        if self.machine_type == 'mac' and LooseVersion(tf.__version__) <= LooseVersion("2.14.0"):
+            opt = optimizers.legacy.Adam(learning_rate=self.learning_rate)
+        else:
+            opt = optimizers.Adam(learning_rate=self.learning_rate)
+
+        print("Setup loss function...")
+        autoencoder.compile(optimizer=opt, loss="mse", metrics=["acc"])
+        self.model = autoencoder
+
+        print("Done building ae model")
+        return
+
+    def get_latent_representation(self, X_scaled):
+        """Extracts the bottleneck layer values for visualization."""
+        # Find the middle layer (the bottleneck)
+        latent_layer_idx = int(len(self.model.layers) / 2)
+        encoder = tf.keras.Model(inputs=self.model.input,
+                                 outputs=self.model.layers[latent_layer_idx].output)
+
+        latent_values = encoder.predict(X_scaled, verbose=0)
+        cols = [f'LATENT_{i + 1}' for i in range(latent_values.shape[1])]
+        return pd.DataFrame(latent_values, columns=cols)
+
+    def compute_detailed_errors(self, X_scaled):
+        """Calculates global and per-feature reconstruction errors."""
+        reconstructed = self.model.predict(X_scaled, verbose=0)
+
+        # 1. Per-feature absolute error (Residuals)
+        # Useful for heatmaps: which feature caused the anomaly?
+        residuals = np.abs(X_scaled - reconstructed)
+        residual_df = pd.DataFrame(residuals, columns=self.feature_names)
+
+        # 2. Global Reconstruction Error (MSE)
+        mse = np.mean(np.power(X_scaled - reconstructed, 2), axis=1)
+
+        # 3. Log-scaled error for better distribution visualization
+        # We add a tiny epsilon to avoid log(0)
+        log_mse = np.log10(mse + 1e-12)
+
+        return log_mse, residual_df, pd.DataFrame(reconstructed, columns=self.feature_names)
+
+    def _prepare_inference_extras(self, X_eval):
+        # Use the logic we refactored earlier
+        print("Preparing inference extras...")
+        latent_df = self.get_latent_representation(X_eval.values)
+        _, residual_df, _ = self.compute_detailed_errors(X_eval.values)
+
+        # Bundle them so the DB Batcher knows what to do
+        return pd.DataFrame({
+            'latent': [row.to_dict() for _, row in latent_df.iterrows()],
+            'residuals': [row.to_dict() for _, row in residual_df.iterrows()]
+        })

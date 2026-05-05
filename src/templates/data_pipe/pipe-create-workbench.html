@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-info">Data Pipeline Create Workbench</h2>
+        <p class="text-secondary mt-1">Design, monitor, and manage the flow of data from source to destination.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-pipe">
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-pipe-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-pipe">Step 1: Ingest Data</h3>
+                    <p class="card-text text-secondary small mb-4">Connect to data sources and fetch data.</p>
+                    <a href="{{ url_for('data_pipe_bp.data_pipe_ingest_data') }}" class="btn btn-pipe shadow-sm">New Ingestion</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-pipe-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-pipe">Step 2: Transform Data</h3>
+                    <p class="card-text text-secondary small mb-4">Select pre-defined rules for cleaning and enriching data in transit.</p>
+                    <a href="#" class="btn btn-pipe shadow-sm">Start Transformation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-pipe-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-pipe">Step 3: Release Pipeline</h3>
+                    <p class="card-text text-secondary small mb-4">Release data pipe for application to use or keep it private.</p>
+                    <a href="#" class="btn btn-pipe shadow-sm">Release</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="dynamic-content-container">
+        {% block dynamic_content %}
+        {% endblock dynamic_content %}
+    </div>
+{% endblock content %}

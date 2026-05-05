@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold" style="color: var(--color-dashboard);">Dashboard & Visualization</h2>
+        <p class="text-secondary mt-1">Access, create, and share key performance indicator dashboards.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-dashboard">
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">View Dashboards</h3>
+                    <p class="card-text text-secondary small mb-4">Quickly access a list of all existing dashboards, reports, and team visualizations.</p>
+                    <button class="btn btn-dashboard shadow-sm">Browse Reports</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">Create New Report</h3>
+                    <p class="card-text text-secondary small mb-4">Start from scratch or use templates to build visualizations from data sources.</p>
+                    <button class="btn btn-dashboard shadow-sm">New Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">Share & Export</h3>
+                    <p class="card-text text-secondary small mb-4">Set up schedules for reports, export PDFs, and manage user access permissions.</p>
+                    <button class="btn btn-dashboard shadow-sm">Manage Sharing</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mt-5 p-4 rounded-3 main-content-placeholder">
+        <h3 class="h4 fw-semibold" style="color: var(--color-dashboard);">Simulated Live Dashboard: Q4 Marketing Summary</h3>
+
+        <div class="row g-3 mt-3">
+            <div class="col-md-3">
+                <div class="card dashboard-viz-card text-center p-3">
+                    <p class="small text-light mb-1">Total Conversions</p>
+                    <h4 class="fw-bold mb-0" style="color: var(--color-dashboard);">12,345</h4>
+                    <span class="small text-success"><i class="bi bi-arrow-up"></i> 18% MoM</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-viz-card text-center p-3">
+                    <p class="small text-light mb-1">Pipeline Health</p>
+                    <h4 class="fw-bold mb-0 text-warning">$1.2M</h4>
+                    <span class="small text-danger"><i class="bi bi-arrow-down"></i> 5% QoQ</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-viz-card text-center p-3">
+                    <p class="small text-light mb-1">Active Users</p>
+                    <h4 class="fw-bold mb-0 text-info">8,102</h4>
+                    <span class="small text-success"><i class="bi bi-arrow-up"></i> 3% YoY</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-viz-card text-center p-3">
+                    <p class="small text-light mb-1">Data Freshness</p>
+                    <h4 class="fw-bold mb-0 text-success">99.8%</h4>
+                    <span class="small text-secondary">Real-time</span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card dashboard-viz-card p-3">
+                    <h6 class="text-white mb-2">Conversion Trend (Last 6 Months)</h6>
+                    <p class="text-light small">
+                        <i class="bi bi-graph-up-arrow text-success me-2"></i>
+                        [Simulated Line Chart showing growth]
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card dashboard-viz-card p-3">
+                    <h6 class="text-white mb-2">Campaign Performance (By Channel)</h6>
+                    <p class="text-light small">
+                        <i class="bi bi-bar-chart-fill" style="color: var(--color-dashboard);"></i>
+                        [Simulated Bar Chart showing channel contribution]
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-3 small text-white border border-secondary simulated-alert">
+            <i class="bi bi-info-circle-fill me-2" style="color: var(--color-dashboard);"></i>
+            Simulated Content Loaded: Viewing the **Dashboard** landing page in project **DataFlow 2025**.
+        </div>
+    </div>
+{% endblock content %}

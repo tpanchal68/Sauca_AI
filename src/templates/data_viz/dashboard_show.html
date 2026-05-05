@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% import 'data_viz/_forms_macros.html' as forms %}
+
+{% block content %}
+
+    <div class="bg-primary py-2 mb-4 shadow-sm">
+        <h2 class="text-center text-white m-0">Dynamic Dashboard Creator</h2>
+    </div>
+
+    <div class="row g-0">
+        {# CONDENSED COLUMN SIZE: col-lg-3 col-md-5 -> col-lg-3 col-md-4 #}
+        <div class="col-lg-3 col-md-4">
+            <div class="p-3 bg-white border rounded shadow"> {# Reduced padding from p-4 to p-3 #}
+                <h4 class="mb-3 text-primary">Dashboard Controls Wizard</h4>
+
+                {% set error_step = 0 %}
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            {% if category == 'error_step_id' %}
+                                {% set error_step = message|int %}
+                            {% elif category != 'error_step_id' %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <ul class="nav nav-pills nav-justified mb-4" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        {# RENAMED: '1. Layout/Data' to '1. Layout' #}
+                        <a class="nav-link {% if error_step == 1 or error_step == 0 %}active{% endif %}" id="step-1-tab" data-bs-toggle="pill" href="#step-1" role="tab" aria-controls="step-1" aria-selected="{% if error_step == 1 or error_step == 0 %}true{% else %}false{% endif %}" data-step="1">1. Layout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if error_step == 2 %}active{% endif %}" id="step-2-tab" data-bs-toggle="pill" href="#step-2" role="tab" aria-controls="step-2" aria-selected="{% if error_step == 2 %}true{% else %}false{% endif %}" data-step="2">2. Plots</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if error_step == 3 %}active{% endif %}" id="step-3-tab" data-bs-toggle="pill" href="#step-3" role="tab" aria-controls="step-3" aria-selected="{% if error_step == 3 %}true{% else %}false{% endif %}" data-step="3">3. Widgets</a>
+                    </li>
+                </ul>
+
+                <form method="POST" id="dashboard-form">
+                    {{ forms.render_field(form.csrf_token) }}
+
+                    {# STEP 1: Layout and Shared Controls #}
+                    <div class="step-content" data-step="1" style="display: {% if error_step == 1 or error_step == 0 %}block{% else %}none{% endif %};">
+                        <h5 class="mb-3 text-success">Configure Layout</h5>
+                        {{ forms.render_field(form.layout_template) }}
+
+                        {# ADDED: Render Summary Selections #}
+                        <div class="mt-3">
+                             {{ forms.render_field(form.summary_selections) }}
+                        </div>
+
+                        {# GROUPED BUTTONS #}
+                        <div class="d-grid mt-3">
+                             <button type="button" class="btn btn-primary next-step" data-next="2">Next: Plots »</button>
+                        </div>
+                    </div>
+
+                    {# STEP 2: Plots Configuration #}
+                    <div class="step-content" data-step="2" style="display: {% if error_step == 2 %}block{% else %}none{% endif %};">
+                        <h5 class="mb-3 text-success">Configure Plots</h5>
+
+                        <div id="plots-container" class="mb-2"> {# Reduced margin from mb-4 to mb-2 #}
+                            {# Render existing plots. Pass the loop.index0 as the second argument. #}
+                            {% for plot in form.plots %}
+                                {{ forms.render_plot_canvas(plot, loop.index0) }}
+                            {% endfor %}
+                        </div>
+                        {# Smaller button for adding plots #}
+                        <button type="button" class="btn btn-sm btn-success add-plot mb-4">
+                            + Add Plot Canvas
+                        </button>
+
+                        {# GROUPED BUTTONS #}
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-sm btn-secondary prev-step" data-prev="1">« Previous: Layout</button>
+                            <button type="button" class="btn btn-sm btn-primary next-step" data-next="3">Next: Widgets »</button>
+                        </div>
+                    </div>
+
+                    {# STEP 3: Widgets Configuration #}
+                    <div class="step-content" data-step="3" style="display: {% if error_step == 3 %}block{% else %}none{% endif %};">
+                        <h5 class="mb-3 text-info">Configure Interactive Widgets</h5>
+                        <p class="text-muted small fst-italic">Widgets will filter the data used by all plots.</p>
+
+                        <div id="widgets-container" class="mb-2"> {# Reduced margin from mb-4 to mb-2 #}
+                            {% for widget in form.widgets %}
+                                {{ forms.render_widget(widget.form, column_type_map) }}
+                            {% endfor %}
+                        </div>
+                        {# Smaller button for adding widgets #}
+                        <button type="button" class="btn btn-sm btn-info add-widget mb-4">
+                            + Add Filter Widget
+                        </button>
+
+                        {# GROUPED BUTTONS: Submit button is now rendered cleanly without a wrapper #}
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button type="button" class="btn btn-sm btn-secondary prev-step" data-prev="2">« Previous: Plots</button>
+                            {{ forms.render_field(form.submit) }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {# Plot canvas column now takes more space: col-lg-9 col-md-7 -> col-lg-9 col-md-8 #}
+        <div class="col-lg-9 col-md-8">
+            <div class="p-4">
+                <h4 class="mb-3 text-primary">{{ plot_title }}</h4>
+                <div class="bokeh-plot-container">
+                    {{ script|safe }}
+                    {{ div|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+        // --- DATA FOR JAVASCRIPT ---
+        const xMetricChoices = {{ x_metric_choices | tojson | safe }};
+        const yMetricChoices = {{ y_metric_choices | tojson | safe }};
+        const widgetOptions = {{ widget_template_options | tojson | safe }};
+        const columnTypeMap = {{ column_type_map | tojson | safe }};
+        const allHoverChoices = {{ all_hover_choices | tojson | safe }};
+        const overlayChoices = {{ overlay_choices | tojson | safe }};
+        const plotTypeChoices = {{ plot_type_choices | tojson | safe }};
+
+        // --- TEMPLATES FOR DYNAMIC FIELDS ---
+
+        // 1. Trace template: Template will contain 'plots-0-traces-1-'
+        {% set _ = form.plots.entries[0].traces.append_entry() %}
+        {% set trace_template_form = form.plots.entries[0].traces.entries[-1] %}
+        const TRACE_TEMPLATE = `
+            {# MODIFICATION: Pass a non-zero index (e.g., 99) to exclude the overlay field from the template #}
+            {{ forms.render_trace(trace_template_form.form, 99) }}
+        `.trim();
+        {% set _ = form.plots.entries[0].traces.pop_entry() %}
+
+        // 2. Plot Canvas template: Template will contain 'plots-1-'
+        {% set _ = form.plots.append_entry() %}
+        {% set plot_template_form = form.plots.entries[-1] %}
+        const PLOT_TEMPLATE = `
+            {# Pass a placeholder index (-1) since the macro now requires two arguments #}
+            {{ forms.render_plot_canvas(plot_template_form, -1) }}
+        `.trim();
+        {% set _ = form.plots.pop_entry() %}
+
+        // 3. Widget template: Template will contain 'widgets-0-'
+        {% set _ = form.widgets.append_entry() %}
+        {% set widget_template_form = form.widgets.entries[-1] %}
+        const WIDGET_TEMPLATE = `
+            {{ forms.render_widget(widget_template_form.form, column_type_map) }}
+        `.trim();
+        {% set _ = form.widgets.pop_entry() %}
+
+    </script>
+    <script src="{{ url_for('static', filename='js/app_viz.js') }}"></script>
+{% endblock %}

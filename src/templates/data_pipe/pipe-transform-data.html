@@ -1,0 +1,304 @@
+{% extends "data_pipe/pipe-create-workbench.html" %}
+
+{% block title %}Transformation Rules Selection{% endblock %}
+
+{% block dynamic_content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-info">Data Pipe Transformation</h2>
+        <p class="text-secondary mt-1">
+            Select and apply rules to transform the dataset.
+            You are currently in <span class="badge bg-primary">Round {{ current_round }}</span>.
+        </p>
+    </header>
+
+    <div class="mt-5 p-4 rounded-3 main-content-placeholder">
+        <h3 class="h4 fw-semibold">Current Data Preview</h3>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card shadow-lg bg-dark border-secondary">
+                    <div class="card-body p-0">
+                        <table id="resultDf" class="table table-dark table-striped table-hover nowrap" style="width:100%">
+                            <thead></thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-pipe">
+        <div class="mt-5 p-4 rounded-3 main-content-placeholder">
+            <h3 class="h4 fw-semibold">Data Transformation Process</h3>
+            <div class="mt-4 p-3 rounded-3 small text-muted border border-secondary simulated-alert">
+                <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                Data transformation rules selection.
+            </div>
+            <div class="d-flex justify-content-end mb-4">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    {{ release_form.csrf_token }}
+                </form>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <form method="POST" id="rulesForm">
+                        {{ form.hidden_tag() }}
+                        <div id="rules-container" style="max-height: 800px; overflow-y: auto; padding-right: 10px;">
+                            {% include 'data_pipe/data_transformation_rules_form_content.html' %}
+                        </div>
+                        <div class="container d-flex justify-content-end gap-3">
+                            {# Release Pipeline Button #}
+                            {{ release_form.release_pipeline(class="btn btn-outline-success btn-lg px-4 fw-bold") }}
+
+                            {# Apply Rules Button #}
+                            <button type="submit" class="btn btn-info btn-lg px-5 fw-bold shadow">
+                                Apply Round {{ current_round }} Rules
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock dynamic_content %}
+
+{% block scripts %}
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/5.0.3/js/dataTables.fixedColumns.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            /**
+             * 1. DATA & METADATA BRIDGE
+             */
+            const rawData = {{ current_df_json | safe }};
+            const choicesMap = {
+                'all': {{ all_choices | default([]) | tojson | safe }},
+                'numeric': {{ num_choices | default([]) | tojson | safe }},
+                'categorical': {{ cat_choices | default([]) | tojson | safe }},
+                'datetime': {{ dt_choices | default([]) | tojson | safe }}
+            };
+            const colMeta = {{ (column_metadata or {}) | tojson | safe }};
+
+            /**
+             * 2. DATATABLE INITIALIZATION
+             */
+            let dynamicColumns = [];
+            if (rawData.length > 0) {
+                dynamicColumns = Object.keys(rawData[0]).map(name => ({
+                    data: name,
+                    title: name.replace(/_/g, ' '),
+                    render: function(data, type, row) {
+                        // Formatting timestamps (> 10^12 is likely milliseconds)
+                        if (type === 'display' && typeof data === 'number' && data > 1000000000000) {
+                            const date = new Date(data);
+                            return date.toISOString().split('T')[0] + ' ' + date.toLocaleTimeString();
+                        }
+                        return data;
+                    }
+                }));
+            } else {
+                dynamicColumns = [{ data: null, title: "No Data Loaded" }];
+            }
+
+            const table = $('#resultDf').DataTable({
+                data: rawData,
+                columns: dynamicColumns,
+                destroy: true,
+                autoWidth: false,
+                scrollX: true,
+                scrollY: "500px",
+                scrollCollapse: true,
+                paging: true,
+                // layout: { topStart: null }, // Optional: hides default search/length if needed
+                initComplete: function() {
+                    // FIX DOUBLE HEADER:
+                    // 1. Hide the phantom header generated by scrollBody
+                    $('.dataTables_scrollBody thead tr').css({ visibility: 'collapse' });
+                    // 2. Recalculate widths
+                    this.api().columns.adjust().draw();
+                }
+            });
+
+            /**
+             * 3. UI CONTROLS (Switches & AI Suggestions)
+             */
+            const ruleSwitches = document.querySelectorAll('.form-check-input[role="switch"]');
+            ruleSwitches.forEach(sw => {
+                const targetId = sw.getAttribute('data-bs-target');
+                const collapseEl = document.querySelector(targetId);
+
+                if (collapseEl) {
+                    // Force show AI suggested rules
+                    if (sw.checked) {
+                        collapseEl.classList.add('show');
+                    }
+
+                    sw.addEventListener('change', function() {
+                        const instance = bootstrap.Collapse.getOrCreateInstance(collapseEl);
+                        this.checked ? instance.show() : instance.hide();
+                    });
+                }
+            });
+
+            /**
+             * 4. TRANSFORMATION ROW LOGIC
+             */
+            window.applySmartDefaults = function(selectElement) {
+                const row = selectElement.closest('.mapping-row');
+                if (!row) return;
+                const type = colMeta[selectElement.value];
+                const actionSelect = row.querySelector('select[name*="-action"]');
+                if (actionSelect) {
+                    actionSelect.value = (type === 'numeric') ? 'Mean' : '0';
+                }
+            };
+
+            window.addRow = function(containerId, typeFilter = 'all') {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const index = container.querySelectorAll('.mapping-row').length;
+                const ruleKey = containerId.replace('-list', '').replace(/-/g, '_');
+                const fieldPrefix = `${ruleKey}-mappings-${index}`;
+                const choices = choicesMap[typeFilter] || choicesMap['all'];
+                const optionsHtml = choices.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+
+                let innerHtml = '';
+
+                // Template Selection Logic
+                if (containerId === 'fill-missing-values-list') {
+                    innerHtml = `<div class="col-5"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                                 <div class="col-5"><select name="${fieldPrefix}-action" class="form-select form-select-sm">
+                                    <option value="0">Fixed Value (Auto)</option><option value="Mean">Mean</option>
+                                    <option value="Interpolate">Interpolate</option><option value="Previous">Forward Fill</option>
+                                    <option value="Next">Backward Fill</option></select></div>`;
+                }
+                else if (containerId === 'rename-column-list') {
+                    innerHtml = `<div class="col-5"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                                 <div class="col-5"><input name="${fieldPrefix}-new_name" class="form-control form-control-sm" placeholder="New Column Name"></div>`;
+                }
+                else if (containerId === 'fill-missing-with-agg-list') {
+                     innerHtml = `
+                        <div class="col-5"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                        <div class="col-5">
+                            <select name="${fieldPrefix}-agg_function" class="form-select form-select-sm">
+                                <option value="mean">Mean</option><option value="median">Median</option><option value="mode">Mode</option>
+                            </select>
+                        </div>`;
+                }
+                else if (containerId === 'clip-outliers-list') {
+                    innerHtml = `
+                        <div class="col-4"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                        <div class="col-3"><input name="${fieldPrefix}-lower_percentile" class="form-control form-control-sm" placeholder="Lower %" value="5.0"></div>
+                        <div class="col-3"><input name="${fieldPrefix}-upper_percentile" class="form-control form-control-sm" placeholder="Upper %" value="95.0"></div>`;
+                }
+                else if (containerId === 'convert-column-dtype-list') {
+                    innerHtml = `
+                        <div class="col-5"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                        <div class="col-5">
+                            <select name="${fieldPrefix}-target_dtype" class="form-select form-select-sm">
+                                <option value="string">String</option><option value="int64">Integer</option><option value="float64">Float</option><option value="bool">Boolean</option>
+                            </select>
+                        </div>`;
+                }
+                else if (containerId === 'replace-value-list') {
+                    innerHtml = `
+                        <div class="col-4"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                        <div class="col-3"><input name="${fieldPrefix}-old_value" class="form-control form-control-sm" placeholder="Value to find"></div>
+                        <div class="col-3"><input name="${fieldPrefix}-new_value" class="form-control form-control-sm" placeholder="Replacement"></div>`;
+                }
+                else if (containerId === 'convert-datetime-format-list') {
+                    innerHtml = `
+                        <div class="col-4"><select name="${fieldPrefix}-column" class="form-select form-select-sm">${optionsHtml}</select></div>
+                        <div class="col-6">
+                            <select name="${fieldPrefix}-format" class="form-select form-select-sm datetime-format-select">
+                                <option value="%Y-%m-%d">Date Only (YYYY-MM-DD)</option>
+                                <option value="%Y-%m-%d %H:%M:%S">DateTime (No TZ)</option>
+                                <option value="%Y-%m-%d %H:%M:%S %Z%z">DateTime + TZ</option>
+                                <option value="custom">-- Custom Pandas Format --</option>
+                            </select>
+                            <input name="${fieldPrefix}-custom_format" class="form-control form-control-sm mt-1 d-none" placeholder="e.g. %m/%d/%Y %I:%M %p">
+                        </div>`;
+                }
+                else if (containerId === 'create-new-column-list') {
+                    innerHtml = `
+                        <div class="col-5"><input name="${fieldPrefix}-new_column" class="form-control form-control-sm" placeholder="New Column Name"></div>
+                        <div class="col-5"><input name="${fieldPrefix}-default_value" class="form-control form-control-sm" placeholder="Initial Value"></div>`;
+                }
+                else if (containerId === 'split-date-column-list' || containerId === 'filter-data-list') {
+                    innerHtml = `
+                        <div class="col-10">
+                            <select name="${fieldPrefix}-column" class="form-select form-select-sm">
+                                <option value="" disabled selected>Select Column...</option>
+                                ${optionsHtml}
+                            </select>
+                        </div>`;
+                }
+                else if (containerId === 'pivot-data-list') {
+                    innerHtml = `
+                        <div class="col-6">
+                            <select name="${fieldPrefix}-column" class="form-select form-select-sm">
+                                <option value="" disabled selected>Value Column...</option>
+                                ${optionsHtml}
+                            </select>
+                        </div>
+                        <div class="col-5">
+                            <select name="${fieldPrefix}-function" class="form-select form-select-sm">
+                                <option value="sum">Sum</option>
+                                <option value="mean">Average</option>
+                                <option value="median">Median</option>
+                                <option value="count">Count (Rows)</option>
+                                <option value="nunique">Count (Unique)</option>
+                                <option value="min">Minimum</option>
+                                <option value="max">Maximum</option>
+                                <option value="std">Std Dev</option>
+                                <option value="first">First</option>
+                                <option value="last">Last</option>
+                            </select>
+                        </div>`;
+                }
+                else {
+                    // Default fallback for split-date or simple column selection
+                    innerHtml = `<div class="col-10"><select name="${fieldPrefix}-column" class="form-select form-select-sm">
+                                 <option value="" disabled selected>Select Column...</option>${optionsHtml}</select></div>`;
+                }
+
+                const newRow = document.createElement('div');
+                newRow.className = 'row g-2 mb-2 mapping-row align-items-center';
+                newRow.innerHTML = `${innerHtml}<div class="col-1 text-end">
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button>
+                </div>`;
+
+                container.appendChild(newRow);
+                const newSelect = newRow.querySelector('select');
+                if (newSelect) applySmartDefaults(newSelect);
+            };
+
+            /**
+             * 5. GLOBAL EVENT DELEGATION
+             */
+            $(document).on('click', '.remove-row', function() {
+                $(this).closest('.mapping-row').remove();
+            });
+
+            $(document).on('change', 'select', function() {
+                // Handle Smart Defaults
+                if (this.name && this.name.includes('-column')) {
+                    applySmartDefaults(this);
+                }
+                // Handle Custom DateTime Toggle
+                if (this.classList.contains('datetime-format-select')) {
+                    const customInput = this.nextElementSibling;
+                    if (this.value === 'custom') {
+                        $(customInput).removeClass('d-none').focus();
+                    } else {
+                        $(customInput).addClass('d-none');
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-header bg-transparent border-secondary py-3">
+                    <h4 class="card-title mb-0 text-success">
+                        <i class="bi bi-clock-history me-2"></i>Configure Automated Prediction
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{{ url_for('data_science_bp.add_scheduled_job') }}" method="POST" id="scheduleForm">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label text-secondary small text-uppercase">Schedule Name</label>
+                                <input type="text" name="NAME" id="scheduleName"
+                                       class="form-control bg-dark text-white border-secondary"
+                                       value="{{ request.args.get('suggested_name', '') }}"
+                                       placeholder="e.g., INF_PIPELINE_V1" required>
+                                <div class="form-text text-muted small">Unique identifier for the scheduler dashboard.</div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label text-secondary small text-uppercase">Target Released Model</label>
+                                <select id="modelSelect" class="form-select bg-dark text-white border-secondary" required
+                                        {% if request.args.get('model_run_id') %} disabled {% endif %}>
+
+                                    {% if not available_models and not request.args.get('model_run_id') %}
+                                        <option value="" selected disabled>No released models available...</option>
+                                    {% else %}
+                                        <option value="" selected disabled>Choose a champion model...</option>
+                                        {% for m in available_models %}
+                                            <option value="{{ m.model_run_id }}"
+                                                    data-job="{{ m.job_id }}"
+                                                    {% if request.args.get('model_run_id') == m.model_run_id %} selected {% endif %}>
+                                                {{ m.model_run_id }} (Pipeline: {{ m.job_id }})
+                                            </option>
+                                        {% endfor %}
+                                    {% endif %}
+                                </select>
+
+                                <input type="hidden" name="JOB_ID" id="hidden_job_id" value="{{ request.args.get('job_id', '') }}">
+                                <input type="hidden" name="MODEL_RUN_ID" id="hidden_model_id" value="{{ request.args.get('model_run_id', '') }}">
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary opacity-25">
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small text-uppercase">Repeat Every</label>
+                                <input type="number" name="FREQUENCY" class="form-control bg-dark text-white border-secondary" placeholder="1" min="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small text-uppercase">Time Units</label>
+                                <select name="UNITS" class="form-select bg-dark text-white border-secondary">
+                                    <option value="Seconds">Seconds</option>
+                                    <option value="Minutes">Minutes</option>
+                                    <option value="Hours" selected>Hours</option>
+                                    <option value="Days">Days</option>
+                                    <option value="Weeks">Weeks</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small text-uppercase">Alert Threshold</label>
+                                <input type="number" step="0.0001" name="THRESHOLD" class="form-control bg-dark text-white border-secondary" placeholder="0.0">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small text-uppercase">Contact Email</label>
+                                <input type="email" name="EMAIL" class="form-control bg-dark text-white border-secondary" placeholder="user@company.com">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-3">
+                            <a href="{{ url_for('data_science_bp.scheduler_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="bi bi-play-circle me-1"></i> Activate Schedule
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modelSelect = document.getElementById('modelSelect');
+    const scheduleNameInput = document.getElementById('scheduleName');
+    const hiddenJob = document.getElementById('hidden_job_id');
+    const hiddenModel = document.getElementById('hidden_model_id');
+
+    function updateLogic() {
+        const selected = modelSelect.options[modelSelect.selectedIndex];
+        if (selected && selected.value !== "") {
+            const jobId = selected.getAttribute('data-job');
+            const modelId = selected.value;
+
+            // 1. Update Hidden Form Fields
+            hiddenJob.value = jobId;
+            hiddenModel.value = modelId;
+
+            // 2. Update Schedule Name if empty or auto-generated
+            if (!scheduleNameInput.value || scheduleNameInput.value.startsWith('INF_')) {
+                scheduleNameInput.value = `INF_${jobId}_${modelId}`;
+            }
+        }
+    }
+
+    modelSelect.addEventListener('change', updateLogic);
+    // Initial sync for pre-filled forms
+    window.addEventListener('load', updateLogic);
+</script>
+{% endblock %}

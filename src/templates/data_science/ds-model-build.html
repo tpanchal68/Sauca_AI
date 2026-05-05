@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Mode Label Styling */
+    .mode-label { transition: all 0.3s ease; font-size: 0.85rem; letter-spacing: 1px; font-weight: 900 !important; }
+    .text-active-auto { color: var(--color-analyze) !important; }
+    .text-active-expert { color: var(--color-build) !important; }
+    .text-inactive { color: #4a5568 !important; opacity: 0.6; }
+
+    /* Auto Mode Card - Restored */
+    .card-suggestion {
+        background-color: #2d3748 !important;
+        border: 1px solid #4a5568 !important;
+        transition: all 0.3s ease;
+    }
+    .card-suggestion:hover {
+        border-color: var(--color-analyze) !important;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Compact Expert Card */
+    .card-expert {
+        background-color: var(--color-main-content-bg) !important;
+        border: 1px solid #4a5568 !important;
+        border-top: 4px solid var(--color-build) !important;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Professional Intent Colors */
+    .drawer-btn { border-color: rgba(255,255,255,0.1); color: #94a3b8; background: transparent; transition: all 0.3s ease; }
+    .btn-sup.active { background-color: #10b981 !important; border-color: #10b981 !important; color: white !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); }
+    .btn-unsup.active { background-color: #3b82f6 !important; border-color: #3b82f6 !important; color: white !important; box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
+    .btn-ts.active { background-color: #7348D9 !important; border-color: #7348D9 !important; color: white !important; box-shadow: 0 0 15px rgba(115, 72, 217, 0.3); }
+    .btn-dl.active { background-color: #0A2DCC !important; border-color: #0A2DCC !important; color: white !important; box-shadow: 0 0 15px rgba(10, 45, 204, 0.3); }
+    .btn-ci.active { background-color: #A89183 !important; border-color: #A89183 !important; color: white !important; box-shadow: 0 0 15px rgba(168, 145, 131, 0.3); }
+    .btn-nlp.active { background-color: #f59e0b !important; border-color: #f59e0b !important; color: white !important; box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
+    .btn-rl.active { background-color: #B34E14 !important; border-color: #B34E14 !important; color: white !important; box-shadow: 0 0 15px rgba(179, 78, 20, 0.3); }
+
+    /* Feature List Optimization */
+    .feature-scroll { max-height: 220px !important; }
+    .feature-scroll::-webkit-scrollbar { width: 6px; }
+    .feature-scroll::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 10px; }
+    .feature-group-header { font-size: 0.7rem; letter-spacing: 0.5px; border-bottom: 1px solid #334155; padding-bottom: 2px; margin-bottom: 8px; margin-top: 10px; }
+
+    /* Restored Partitioning Labels Styling */
+    .partition-label { font-size: 0.65rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.5px; }
+    .partition-value { font-size: 0.75rem; font-weight: bold; color: white; }
+
+    /* Slider UI */
+    .custom-range-train::-webkit-slider-thumb { background: var(--color-build) !important; }
+    .custom-range-val::-webkit-slider-thumb { background: var(--color-pipe) !important; }
+    .form-range::-webkit-slider-runnable-track { background-color: #1a202c; height: 6px; border-radius: 4px; }
+
+    .model-type-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.1); color: #94a3b8; }
+
+    /* New Vector Multi-Target Alert Style */
+    .vector-info-box { border-left: 4px solid #7348D9; background: rgba(115, 72, 217, 0.05); display: none; }
+</style>
+
+<div class="container py-3">
+    <header class="mb-3 border-bottom border-secondary pb-2 d-flex justify-content-between align-items-center">
+        <div>
+            <h3 class="fw-bold mb-0"><i class="bi bi-cpu-fill me-2"></i>Analysis Workbench</h3>
+        </div>
+        <div class="d-flex align-items-center bg-dark p-2 rounded-pill border border-secondary shadow-sm px-4">
+            <span id="labelAuto" class="mode-label me-3 text-inactive">AUTO MODE</span>
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="modeToggle" checked style="width: 2.8em; height: 1.4em; cursor: pointer;">
+            </div>
+            <span id="labelExpert" class="mode-label ms-3 text-active-expert">EXPERT MODE</span>
+        </div>
+    </header>
+
+    <div id="autoSection" class="mode-content d-none">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-suggestion h-100 text-white rounded-4 border-0 shadow">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-3 text-success"><i class="bi bi-graph-up-arrow fs-1"></i></div>
+                        <h4 class="fw-bold mb-2">Predict Value</h4>
+                        <p class="text-secondary small flex-grow-1">Automated regression for continuous numerical results.</p>
+                        <form action="{{ url_for('data_science_bp.launch_analysis') }}" method="POST">
+                            <input type="hidden" name="mode" value="auto">
+                            <input type="hidden" name="task_type" value="regression">
+                            <button type="submit" class="btn btn-outline-success w-100 rounded-pill fw-bold mt-3">Start Auto-Regression</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-suggestion h-100 text-white rounded-4 border-0 shadow">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-3 text-info"><i class="bi bi-diagram-3 fs-1"></i></div>
+                        <h4 class="fw-bold mb-2">Classify Data</h4>
+                        <p class="text-secondary small flex-grow-1">Automated categorical grouping and identification.</p>
+                        <form action="{{ url_for('data_science_bp.launch_analysis') }}" method="POST">
+                            <input type="hidden" name="mode" value="auto">
+                            <input type="hidden" name="task_type" value="classification">
+                            <button type="submit" class="btn btn-outline-info w-100 rounded-pill fw-bold mt-3">Start Auto-Classify</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-suggestion h-100 text-white rounded-4 border-0 shadow">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-3 text-warning"><i class="bi bi-chat-left-text fs-1"></i></div>
+                        <h4 class="fw-bold mb-2">Text Insights</h4>
+                        <p class="text-secondary small flex-grow-1">Automated NLP for sentiment, entities, and summaries.</p>
+                        <form action="{{ url_for('data_science_bp.launch_analysis') }}" method="POST">
+                            <input type="hidden" name="mode" value="auto">
+                            <input type="hidden" name="task_type" value="nlp">
+                            <button type="submit" class="btn btn-outline-warning w-100 rounded-pill fw-bold mt-3">Start NLP Pipeline</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="expertSection" class="mode-content">
+        <div class="card card-expert shadow-lg text-white rounded-4">
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <div class="d-flex gap-2 p-1 bg-dark rounded-3 border border-secondary">
+                            <button type="button" class="btn drawer-btn btn-sup active flex-grow-1 py-2" data-drawer="SUPERVISED LEARNING">
+                                <i class="bi bi-graph-up d-block mb-0 fs-5"></i>
+                                <span class="x-small fw-bold text-uppercase">Supervised</span>
+                            </button>
+                            <button type="button" class="btn drawer-btn btn-unsup flex-grow-1 py-2" data-drawer="UNSUPERVISED LEARNING">
+                                <i class="bi bi-diagram-3 d-block mb-0 fs-5"></i>
+                                <span class="x-small fw-bold text-uppercase">Unsupervised</span>
+                            </button>
+                            <button type="button" class="btn drawer-btn btn-ts flex-grow-1 py-2" data-drawer="TIME SERIES">
+                                <i class="bi bi-clock-history d-block mb-0 fs-5"></i>
+                                <span class="x-small fw-bold text-uppercase">Time Series</span>
+                            </button>
+                            <button type="button" class="btn drawer-btn btn-dl flex-grow-1 py-2" data-drawer="DEEP LEARNING">
+                                <i class="bi bi-layers-half d-block mb-0 fs-5"></i>
+                                <span class="x-small fw-bold text-uppercase">Deep Learning</span>
+                            </button>
+                            <button type="button" class="btn drawer-btn btn-ci flex-grow-1 py-2" data-drawer="CAUSAL INFERENCE">
+                                <i class="bi bi-node-plus d-block mb-0 fs-5"></i>
+                                <span class="x-small fw-bold text-uppercase">Causal Inference</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('data_science_bp.launch_analysis') }}" method="POST">
+                    {{ expert_form.hidden_tag() }}
+                    <input type="hidden" name="task_type" id="task_type_hidden" value="regression">
+                    <input type="hidden" name="drawer_type" id="selectedDrawer" value="SUPERVISED LEARNING">
+
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold x-small text-uppercase text-secondary">1. Algorithm</label>
+                            <select name="model_class" class="form-select form-select-sm bg-dark text-white border-secondary" id="expertModelSelect">
+                                {% for model in expert_models %}
+                                    <option value="{{ model.class_name }}" data-drawer="{{ model.category_label }}">{{ model.friendly_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="mt-2 p-2 rounded bg-black-50 x-small border border-secondary">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span id="memBadge" class="badge"></span>
+                                    <span id="taskTypeBadge" class="model-type-badge"></span>
+                                </div>
+                                <p id="modelDesc" class="text-secondary mb-0 italic"></p>
+
+                                <div id="vectorInfo" class="vector-info-box mt-2 p-2 rounded">
+                                    <div class="d-flex align-items-center text-info">
+                                        <i class="bi bi-cpu-fill me-2 fs-6"></i>
+                                        <span class="fw-bold">Vector Forecasting Active</span>
+                                    </div>
+                                    <p class="mb-0 text-secondary x-small mt-1">This model will predict future values for all selected features as a unified sequence.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="row" id="targetContainer">
+                                    <label class="form-label fw-bold x-small text-uppercase text-secondary">2. Target (Y)</label>
+                                    {{ expert_form.target_col(class="form-select form-select-sm bg-dark text-white border-secondary", id="targetSelect") }}
+                            </div>
+                            <div class="row d-none mt-2" id="treatmentContainer">
+                                    <label class="form-label fw-bold x-small text-uppercase text-secondary">3. Treatment Column (T)</label>
+                                    {{ expert_form.treatment_col(class="form-select form-select-sm bg-dark text-white border-secondary", id="treatmentSelect") }}
+                            </div>
+                            <div class="row d-none mt-2" id="dateContainer">
+                                    <label class="form-label fw-bold x-small text-uppercase text-secondary">3. Datetime Column</label>
+                                    {{ expert_form.date_col(class="form-select form-select-sm bg-dark text-white border-secondary", id="dateSelect") }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold x-small text-uppercase text-secondary">3. Features (X)</label>
+                        <div class="bg-dark p-2 border border-secondary rounded-3 feature-scroll" style="overflow-y: auto;">
+                            {% for group_name, cols in column_groups.items() if group_name != 'all_cols' %}
+                                {% if cols %}
+                                <div class="feature-group-header text-info fw-bold x-small text-uppercase">{{ group_name }}</div>
+                                <div class="row g-1">
+                                    {% for col in cols %}
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input feature-checkbox" type="checkbox" name="features" value="{{ col }}" id="feat-{{ col }}" {% if group_name == 'numerical' %}checked{% endif %}>
+                                            <label class="form-check-label text-light x-small text-truncate w-100" for="feat-{{ col }}">
+                                                {{ col }}
+                                                {% if feature_stats_map and col in feature_stats_map %}
+                                                    {% set pval = feature_stats_map[col] %}
+                                                    <span class="ms-1 fw-bold"
+                                                          style="color: {{ 'var(--color-analyze)' if pval < 0.05 else '#ef4444' }};"
+                                                          title="P-Value: {{ pval }}">
+                                                        ({% if pval < 0.001 %}<0.001{% else %}{{ "%.3f"|format(pval) }}{% endif %})
+                                                    </span>
+                                                {% endif %}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="row mb-4 g-3 align-items-start">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold x-small text-uppercase text-secondary">4. Scaling</label>
+                            {{ expert_form.scaler_type(class="form-select form-select-sm bg-dark text-white border-secondary") }}
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold x-small text-uppercase text-secondary d-flex justify-content-between">
+                                5. Partitioning <span class="text-info" id="split-summary">70/15/15</span>
+                            </label>
+                            <div class="progress mb-2" style="height: 6px; background-color: #1a202c;">
+                                <div id="bar-train" class="progress-bar" style="width: 70%; background-color: var(--color-build);"></div>
+                                <div id="bar-val" class="progress-bar" style="width: 15%; background-color: var(--color-pipe);"></div>
+                                <div id="bar-test" class="progress-bar" style="width: 15%; background-color: var(--color-analyze);"></div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="partition-label">Train</span>
+                                        <span id="valTrain" class="partition-value">70%</span>
+                                    </div>
+                                    {{ expert_form.split_train(class="form-range custom-range-train", id="rangeTrain") }}
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="partition-label">Val/Test</span>
+                                        <span id="valVal" class="partition-value">15%</span>
+                                    </div>
+                                    {{ expert_form.split_val(class="form-range custom-range-val", id="rangeVal") }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{ expert_form.submit(class="btn btn-pipe w-100 py-2 fw-bold text-white rounded-3 shadow") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const modeToggle = document.getElementById('modeToggle');
+        const autoSection = document.getElementById('autoSection');
+        const expertSection = document.getElementById('expertSection');
+        const labelAuto = document.getElementById('labelAuto');
+        const labelExpert = document.getElementById('labelExpert');
+
+        modeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                autoSection.classList.add('d-none');
+                expertSection.classList.remove('d-none');
+                labelExpert.classList.replace('text-inactive', 'text-active-expert');
+                labelAuto.classList.replace('text-active-auto', 'text-inactive');
+            } else {
+                expertSection.classList.add('d-none');
+                autoSection.classList.remove('d-none');
+                labelAuto.classList.replace('text-inactive', 'text-active-auto');
+                labelExpert.classList.replace('text-active-expert', 'text-inactive');
+            }
+        });
+
+        const drawerBtns = document.querySelectorAll('.drawer-btn');
+        const modelSelect = document.getElementById('expertModelSelect');
+        const selectedDrawerHidden = document.getElementById('selectedDrawer');
+        const taskTypeHidden = document.getElementById('task_type_hidden');
+        const vectorInfo = document.getElementById('vectorInfo');
+
+        const modelMetadata = {
+            {% for model in expert_models %}
+            "{{ model.class_name }}": {
+                "desc": "{{ model.metadata.description }}",
+                "mem": "{{ model.metadata.resource_profile.memory_intensity }}",
+                "category": "{{ model.category_label }}"
+            },
+            {% endfor %}
+        };
+
+        function filterAlgorithms(category) {
+            let firstVisible = null;
+            selectedDrawerHidden.value = category;
+
+            const catUpper = category.toUpperCase();
+            if (catUpper.includes('UNSUPERVISED') || catUpper.includes('ANOMALY')) {
+                taskTypeHidden.value = 'unsupervised';
+            } else if (catUpper.includes('CAUSAL')) {
+                taskTypeHidden.value = 'causal_inference';
+            } else {
+                taskTypeHidden.value = 'regression';
+            }
+
+            Array.from(modelSelect.options).forEach(opt => {
+                const match = opt.getAttribute('data-drawer').toUpperCase() === category.toUpperCase();
+                opt.style.display = match ? 'block' : 'none';
+                if (match && !firstVisible) firstVisible = opt;
+            });
+            if (firstVisible) { modelSelect.value = firstVisible.value; updateExpertUI(); }
+        }
+
+        drawerBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                drawerBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                filterAlgorithms(this.getAttribute('data-drawer'));
+            });
+        });
+
+        function updateExpertUI() {
+            const modelName = modelSelect.value;
+            const meta = modelMetadata[modelName];
+            if (meta) {
+                document.getElementById('modelDesc').innerText = meta.desc;
+                document.getElementById('taskTypeBadge').innerText = meta.category;
+
+                const targetContainer = document.getElementById('targetContainer');
+                const dateContainer = document.getElementById('dateContainer');
+                const treatmentContainer = document.getElementById('treatmentContainer');
+                const catUpper = meta.category.toUpperCase();
+
+                // 1. Logic for Standard vs Vector models
+                const isVectorModel = modelName.includes('Vector') || modelName.includes('LSTM');
+
+                // Hide Target Y if it's a Vector model, because all features are targets
+                if (isVectorModel) {
+                    targetContainer.classList.add('d-none');
+                    vectorInfo.style.display = 'block';
+                } else {
+                    // Unsupervised models also hide the target
+                    targetContainer.classList.toggle('d-none', catUpper.includes('UNSUPERVISED'));
+                    vectorInfo.style.display = 'none';
+                }
+
+                // 2. Other logical visibility toggles
+                dateContainer.classList.toggle('d-none', !catUpper.includes('TIME SERIES'));
+                treatmentContainer.classList.toggle('d-none', !catUpper.includes('CAUSAL'));
+
+                // Handle Multi-Target Vector UI feedback
+                if (modelName.includes('Vector') || modelName.includes('LSTM')) {
+                    vectorInfo.style.display = 'block';
+                } else {
+                    vectorInfo.style.display = 'none';
+                }
+
+                const mb = document.getElementById('memBadge');
+                mb.innerText = `${meta.mem} RAM`;
+                mb.className = meta.mem === 'High' ? 'badge bg-danger' : 'badge bg-success';
+            }
+        }
+        modelSelect.addEventListener('change', updateExpertUI);
+
+        const rangeTrain = document.getElementById('rangeTrain');
+        const rangeVal = document.getElementById('rangeVal');
+        const barTrain = document.getElementById('bar-train');
+        const barVal = document.getElementById('bar-val');
+        const barTest = document.getElementById('bar-test');
+        const splitSummary = document.getElementById('split-summary');
+        const valTrainLabel = document.getElementById('valTrain');
+        const valValLabel = document.getElementById('valVal');
+
+        function updateSplits() {
+            let train = parseInt(rangeTrain.value);
+            let val = parseInt(rangeVal.value);
+            if (train + val > 95) { val = 95 - train; rangeVal.value = val; }
+            let test = 100 - (train + val);
+            barTrain.style.width = train + "%";
+            barVal.style.width = val + "%";
+            barTest.style.width = test + "%";
+            valTrainLabel.innerText = train + "%";
+            valValLabel.innerText = val + "%";
+            splitSummary.innerText = `${train}/${val}/${test}`;
+        }
+        rangeTrain.addEventListener('input', updateSplits);
+        rangeVal.addEventListener('input', updateSplits);
+
+        filterAlgorithms('SUPERVISED LEARNING');
+    });
+</script>
+{% endblock %}

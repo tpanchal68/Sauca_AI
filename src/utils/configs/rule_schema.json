@@ -1,0 +1,424 @@
+{
+  "drop_missing_values": {
+    "keywords": [
+      "remove rows with missing",
+      "drop nulls",
+      "delete rows where data is missing"
+    ],
+    "endpoint": "CLEAN: drop_missing_values",
+    "description": "Drop rows with missing data.",
+    "example": "Drop rows where data is missing in the 'Age' and 'Salary' columns.",
+    "params": [
+      {
+        "name": "subset_columns",
+        "type": "list",
+        "default": null,
+        "value": null
+      },
+      {
+        "name": "axis",
+        "type": "int",
+        "default": 0,
+        "value": 0
+      }
+    ]
+  },
+  "fill_missing_values": {
+    "keywords": [
+      "fill missing",
+      "replace nulls with value"
+    ],
+    "endpoint": "CLEAN: fill_missing_values",
+    "description": "Fill missing value with 0.",
+    "example": "Fill missing values in 'Customer_Name' with 'Unknown'",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "ColumnName",
+        "value": "ColumnName"
+      },
+      {
+        "name": "fill_value",
+        "type": "any",
+        "default": 0,
+        "value": 0
+      }
+    ]
+  },
+  "fill_missing_with_agg": {
+    "keywords": [
+      "fill missing",
+      "sale_prices",
+      "mean",
+      "median",
+      "mode",
+      "average"
+    ],
+    "endpoint": "CLEAN: fill_missing_with_agg",
+    "description": "Fill missing value of column using aggregated methods such as mean, mode, average, median.",
+    "example": "Fill missing in 'Sale_Price' with the mean price",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "Sale_Price",
+        "value": "Sale_Price"
+      },
+      {
+        "name": "agg_function",
+        "type": "string",
+        "default": "mean",
+        "value": "mean"
+      }
+    ]
+  },
+  "clip_outliers": {
+    "keywords": [
+      "clip outliers",
+      "trim values",
+      "set bounds",
+      "limit values"
+    ],
+    "endpoint": "CLEAN: clip_outliers",
+    "description": "Clip outliers.",
+    "example": "Trim any Quantity value above 100 to 100, and any Sale_Price above 500 to 500.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "ColumnName",
+        "value": "ColumnName"
+      },
+      {
+        "name": "lower_bound",
+        "type": "any",
+        "default": null,
+        "value": null
+      },
+      {
+        "name": "upper_bound",
+        "type": "any",
+        "default": null,
+        "value": null
+      }
+    ]
+  },
+  "strip_whitespace": {
+    "keywords": [
+      "strip whitespace",
+      "remove spaces",
+      "trim string"
+    ],
+    "endpoint": "CLEAN: strip_whitespace",
+    "description": "Remove leading and trailing whitespace for provided use case.",
+    "example": "Remove leading and trailing whitespace from the Customer_Name column.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "ColumnName",
+        "value": "Customer_Name"
+      }
+    ]
+  },
+  "rename_column": {
+    "keywords": [
+      "rename column",
+      "change column name",
+      "change field name"
+    ],
+    "endpoint": "TRANSFORM: rename_column",
+    "description": "Rename column with new value provided.",
+    "example": "Rename the column SKU to Product_ID.",
+    "params": [
+      {
+        "name": "old_name",
+        "type": "string",
+        "default": "SKU",
+        "value": "SKU"
+      },
+      {
+        "name": "new_name",
+        "type": "string",
+        "default": "Product_ID",
+        "value": "Product_ID"
+      }
+    ]
+  },
+  "convert_to_datetime": {
+    "keywords": [
+      "convert to date",
+      "change to datetime",
+      "parse date string"
+    ],
+    "endpoint": "TRANSFORM: convert_to_datetime",
+    "description": "Convert given string column into datetime column.",
+    "example": "Convert the Date_String column to the datetime type.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "Date_String",
+        "value": "Date_String"
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "default": null,
+        "value": null
+      }
+    ]
+  },
+  "apply_string_case": {
+    "keywords": [
+      "to lowercase",
+      "to uppercase",
+      "title case",
+      "change case"
+    ],
+    "endpoint": "TRANSFORM: apply_string_case",
+    "description": "Change string case based on condition provided.",
+    "example": "Convert the Region column to lowercase.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "Region",
+        "value": "Region"
+      },
+      {
+        "name": "case_type",
+        "type": "string",
+        "default": "lower",
+        "value": "lower"
+      }
+    ]
+  },
+  "replace_value": {
+    "keywords": [
+      "replace value",
+      "fix typo",
+      "change string"
+    ],
+    "endpoint": "TRANSFORM: replace_value",
+    "description": "Replace based on condition / value provided.",
+    "example": "Replace all instances of 'PENDIING' with 'PENDING' in the Status column.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "Status",
+        "value": "Status"
+      },
+      {
+        "name": "old_value",
+        "type": "any",
+        "default": "PENDIING",
+        "value": "PENDIING"
+      },
+      {
+        "name": "new_value",
+        "type": "any",
+        "default": "PENDING",
+        "value": "PENDING"
+      },
+      {
+        "name": "regex",
+        "type": "boolean",
+        "default": false,
+        "value": false
+      }
+    ]
+  },
+  "create_new_column": {
+    "keywords": [
+      "create new column",
+      "calculate profit",
+      "arithmetic operation"
+    ],
+    "endpoint": "TRANSFORM: create_new_column",
+    "description": "Calculate and add new column in dataframe.",
+    "example": "Create a new column called Net_Profit by calculating Sale_Price minus Cost.",
+    "params": [
+      {
+        "name": "new_column_name",
+        "type": "string",
+        "default": "Net_Profit",
+        "value": "Net_Profit"
+      },
+      {
+        "name": "operation_type",
+        "type": "string",
+        "default": "subtract",
+        "value": "subtract"
+      },
+      {
+        "name": "column_a",
+        "type": "string",
+        "default": "Sale_Price",
+        "value": "Sale_Price"
+      },
+      {
+        "name": "column_b",
+        "type": "string",
+        "default": "Cost",
+        "value": "Cost"
+      }
+    ]
+  },
+  "filter_data": {
+    "keywords": [
+      "filter rows",
+      "subset data",
+      "where value is"
+    ],
+    "endpoint": "TRANSFORM: filter_data",
+    "description": "Slice dataframe based on condition provided.",
+    "example": "Filter the data to only include rows where Net_Profit is greater than 10.",
+    "params": [
+      {
+        "name": "column",
+        "type": "string",
+        "default": "Net_Profit",
+        "value": "Net_Profit"
+      },
+      {
+        "name": "operator",
+        "type": "string",
+        "default": "greater_than",
+        "value": "greater_than"
+      },
+      {
+        "name": "value",
+        "type": "any",
+        "default": 10,
+        "value": 10
+      }
+    ]
+  },
+  "melt_data": {
+    "keywords": [
+      "unpivot data",
+      "wide to long format",
+      "melt columns"
+    ],
+    "endpoint": "TRANSFORM: melt_data",
+    "description": "Unpivot data into one column.",
+    "example": "Melt data using 'ID' as ID variable and 'Q1', 'Q2' as value variables",
+    "params": [
+      {
+        "name": "id_vars",
+        "type": "list",
+        "default": [
+          "ID",
+          "Date"
+        ],
+        "value": [
+          "ID"
+        ]
+      },
+      {
+        "name": "value_vars",
+        "type": "list",
+        "default": [
+          "Q1",
+          "Q2"
+        ],
+        "value": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      {
+        "name": "var_name",
+        "type": "string",
+        "default": "Quarter",
+        "value": "Quarter"
+      },
+      {
+        "name": "value_name",
+        "type": "string",
+        "default": "Value",
+        "value": "Value"
+      }
+    ]
+  },
+  "normalize_json_column": {
+    "keywords": [
+      "normalize json",
+      "flatten nested json",
+      "expand column data",
+      "normalize column",
+      "flatten column",
+      "normalize"
+    ],
+    "endpoint": "TRANSFORM: normalize_json_column",
+    "description": "Flatten nested json data into own column.",
+    "example": "Normalize the 'Order_Details' JSON column",
+    "params": [
+      {
+        "name": "json_column",
+        "type": "string",
+        "default": "Delivery_Details",
+        "value": "Delivery_Details"
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "default": null,
+        "value": null
+      }
+    ]
+  },
+  "group_and_aggregate": {
+    "keywords": [
+      "group by",
+      "aggregate",
+      "sum",
+      "mean",
+      "median",
+      "count"
+    ],
+    "endpoint": "AGGREGATE: group_and_aggregate",
+    "description": "Group and aggregate data based on given condition.",
+    "example": "Group the data by Region and find the sum of Quantity.",
+    "params": [
+      {
+        "name": "group_columns",
+        "type": "list",
+        "default": [
+          "Region"
+        ],
+        "value": [
+          "Region"
+        ]
+      },
+      {
+        "name": "agg_column",
+        "type": "string",
+        "default": "Quantity",
+        "value": "Quantity"
+      },
+      {
+        "name": "agg_function",
+        "type": "string",
+        "default": "sum",
+        "value": "sum"
+      }
+    ]
+  },
+  "update_cache_db": {
+    "keywords": [
+      "store cleaned file",
+      "save result",
+      "save",
+      "store",
+      "commit changes"
+    ],
+    "endpoint": "SYSTEM: update_cache_db",
+    "description": "Update data in Cache Database.",
+    "example": "Store the cleaned file in the cache database.",
+    "params": []
+  }
+}

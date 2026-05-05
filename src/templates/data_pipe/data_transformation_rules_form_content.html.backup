@@ -1,0 +1,311 @@
+<div class="row">
+    <div class="col-lg-12">
+
+        {# --- CLEANING SECTION --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">Cleansing Rules</h4>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.drop_missing_values.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="form-check form-switch">
+                        {{ form.drop_missing_values.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_drop_missing") }}
+                        <label class="form-check-label text-light fw-bold">Drop Missing Values</label>
+                    </div>
+                    {% if form.drop_missing_values.selected.data %}<span class="badge bg-info text-dark">Suggested Action</span>{% endif %}
+                </div>
+                <div class="collapse {% if form.drop_missing_values.selected.data %}show{% endif %} mt-3" id="collapse_drop_missing">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label small text-info">Target Columns (e.g. col1, col2)</label>
+                            {{ form.drop_missing_values.subset_columns(class="form-control form-control-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Axis (0=Rows, 1=Cols)</label>
+                            {{ form.drop_missing_values.axis(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.fill_missing_values.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="form-check form-switch">
+                        {{ form.fill_missing_values.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_fill_missing") }}
+                        <label class="form-check-label text-light fw-bold">Fill Missing Values (Constant)</label>
+                    </div>
+                    {% if form.fill_missing_values.selected.data %}<span class="badge bg-info text-dark">Suggested Action</span>{% endif %}
+                </div>
+                <div class="collapse {% if form.fill_missing_values.selected.data %}show{% endif %} mt-3" id="collapse_fill_missing">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Target Column</label>
+                            {{ form.fill_missing_values.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Constant Value to Fill</label>
+                            {{ form.fill_missing_values.fill_value(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.fill_missing_with_agg.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.fill_missing_with_agg.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_fill_agg") }}
+                    <label class="form-check-label text-light fw-bold">Fill Missing w/ Aggregation</label>
+                </div>
+                <div class="collapse {% if form.fill_missing_with_agg.selected.data %}show{% endif %} mt-3" id="collapse_fill_agg">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.fill_missing_with_agg.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Agg Method (mean/median/mode)</label>
+                            {{ form.fill_missing_with_agg.agg_function(class="form-select form-select-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.clip_outliers.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.clip_outliers.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_clip") }}
+                    <label class="form-check-label text-light fw-bold">Clip Outliers</label>
+                </div>
+                <div class="collapse {% if form.clip_outliers.selected.data %}show{% endif %} mt-3" id="collapse_clip">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.clip_outliers.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Lower Quantile/Bound</label>
+                            {{ form.clip_outliers.lower_bound(class="form-control form-control-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Upper Quantile/Bound</label>
+                            {{ form.clip_outliers.upper_bound(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.strip_whitespace.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.strip_whitespace.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_strip") }}
+                    <label class="form-check-label text-light fw-bold">Strip Whitespace</label>
+                </div>
+                <div class="collapse {% if form.strip_whitespace.selected.data %}show{% endif %} mt-3" id="collapse_strip">
+                    <label class="form-label small text-info">Target String Column</label>
+                    {{ form.strip_whitespace.column(class="form-select form-select-sm") }}
+                </div>
+            </div>
+        </div>
+
+        {# --- TRANSFORMATION SECTION --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">Transformation Rules</h4>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.rename_column.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.rename_column.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_rename") }}
+                    <label class="form-check-label text-light fw-bold">Rename Column</label>
+                </div>
+                <div class="collapse {% if form.rename_column.selected.data %}show{% endif %} mt-3" id="collapse_rename">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Current Name</label>
+                            {{ form.rename_column.old_name(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">New Name</label>
+                            {{ form.rename_column.new_name(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4 {% if form.convert_to_datetime.selected.data %}border-info{% else %}border-dark{% endif %}">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.convert_to_datetime.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_dt") }}
+                    <label class="form-check-label text-light fw-bold">Convert to Datetime</label>
+                </div>
+                <div class="collapse {% if form.convert_to_datetime.selected.data %}show{% endif %} mt-3" id="collapse_dt">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.convert_to_datetime.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Format (e.g. %Y-%m-%d)</label>
+                            {{ form.convert_to_datetime.format(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.apply_string_case.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_case") }}
+                    <label class="form-check-label text-light fw-bold">Apply String Case</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_case">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.apply_string_case.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Case (Upper/Lower/Title)</label>
+                            {{ form.apply_string_case.case_type(class="form-select form-select-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.replace_value.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_replace") }}
+                    <label class="form-check-label text-light fw-bold">Replace Value</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_replace">
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.replace_value.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Old Value</label>
+                            {{ form.replace_value.old_value(class="form-control form-control-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">New Value</label>
+                            {{ form.replace_value.new_value(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        {{ form.replace_value.regex(class="form-check-input") }}
+                        <label class="form-check-label small">Use Regular Expression</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.create_new_column.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_new_col") }}
+                    <label class="form-check-label text-light fw-bold">Calculate New Column</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_new_col">
+                    <div class="mb-2">
+                        <label class="form-label small text-info">Result Column Name</label>
+                        {{ form.create_new_column.new_column_name(class="form-control form-control-sm") }}
+                    </div>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label small text-info">Col A</label>
+                            {{ form.create_new_column.column_a(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-2 text-center text-warning fs-5">
+                            {{ form.create_new_column.operation_type(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small text-info">Col B</label>
+                            {{ form.create_new_column.column_b(class="form-select form-select-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.filter_data.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_filter") }}
+                    <label class="form-check-label text-light fw-bold">Filter Data</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_filter">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Column</label>
+                            {{ form.filter_data.column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Operator</label>
+                            {{ form.filter_data.operator(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small text-info">Value</label>
+                            {{ form.filter_data.value(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.normalize_json_column.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_json") }}
+                    <label class="form-check-label text-light fw-bold">Normalize JSON</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_json">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">JSON Field</label>
+                            {{ form.normalize_json_column.json_column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Prefix for New Cols</label>
+                            {{ form.normalize_json_column.prefix(class="form-control form-control-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# --- AGGREGATION SECTION --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">Aggregation Rules</h4>
+
+        <div class="card bg-secondary text-light mb-3 border-start border-4">
+            <div class="card-body p-3">
+                <div class="form-check form-switch">
+                    {{ form.group_and_aggregate.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#collapse_agg") }}
+                    <label class="form-check-label text-light fw-bold">Group and Aggregate</label>
+                </div>
+                <div class="collapse mt-3" id="collapse_agg">
+                    <div class="mb-2">
+                        <label class="form-label small text-info">Group By Columns (List)</label>
+                        {{ form.group_and_aggregate.group_columns(class="form-control form-control-sm") }}
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Metric Column</label>
+                            {{ form.group_and_aggregate.agg_column(class="form-select form-select-sm") }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-info">Function (Sum/Mean/etc)</label>
+                            {{ form.group_and_aggregate.agg_function(class="form-select form-select-sm") }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

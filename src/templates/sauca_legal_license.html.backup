@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Legal & License - Śauca.AI{% endblock %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">Legal & License</h2>
+        <p class="text-secondary mt-1">Governance, Intellectual Property, and Usage Terms.</p>
+    </header>
+
+    <section class="p-4 rounded-3 bg-danger bg-opacity-10 border border-danger mb-4">
+        <h3 class="h5 fw-semibold mb-2 text-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Usage Disclaimer
+        </h3>
+        <p class="text-light small mb-0">
+            <strong>IMPORTANT:</strong> Śauca.AI is an analytical framework provided "AS IS."
+            Users are strictly responsible for data integrity and the interpretation of results.
+            The developer holds no liability for business decisions, data loss, or system errors
+            resulting from the use of this software. Final validation of all insights remains a manual business responsibility.
+        </p>
+    </section>
+
+    <section class="p-4 rounded-3 bg-secondary bg-opacity-10 border border-secondary mb-4">
+        <h3 class="h5 fw-semibold mb-3 text-white">MIT License</h3>
+        <div class="p-3 bg-dark rounded border border-secondary mb-3">
+            <pre class="text-info mb-0" style="font-size: 0.8rem; white-space: pre-wrap; font-family: 'Courier New', Courier, monospace;">
+Copyright (c) 2026 Tejash Panchal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+        </div>
+        <p class="text-secondary small">
+            The MIT License supports our mission of <strong>Democratizing Innovation</strong>,
+            allowing for seamless co-existence with existing tools while protecting the
+            contributions of our internal community.
+        </p>
+    </section>
+
+    <section class="p-4 rounded-3 bg-dark border border-secondary">
+        <h3 class="h5 fw-semibold mb-3 text-white">Contribution & IP</h3>
+        <p class="text-secondary small">
+            Śauca.AI is built with a professional, modular architecture. We invite power users and engineers to contribute to the framework's evolution. Whether adding a new ETL Rule to the Pipe or a specialized ML Drawer to the Lab, your contributions help turn fragmented intelligence into a permanent corporate asset.
+        </p>
+        <div class="mt-3">
+            <a href="#" class="btn btn-sm btn-outline-info">
+                <i class="bi bi-github me-2"></i>Contribute to Inner-Source Repo
+            </a>
+        </div>
+    </section>
+{% endblock content %}

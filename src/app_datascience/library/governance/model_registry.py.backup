@@ -1,0 +1,108 @@
+import json
+import os
+import pandas as pd
+from datetime import datetime
+
+from flask import current_app
+
+
+class ModelRegistry:
+    """
+    Centralized governance for all workbench models.
+    Tracks performance history and configurations using a JSON file-based registry.
+    """
+
+    def __init__(self):
+        # Dynamically retrieve the path from Flask config to maintain SSOT
+        data_science_dir = current_app.config.get("DATASCIENCE_DIR", "src/app_datascience")
+        self.registry_path = os.path.join(data_science_dir, "artifacts", "registry.json")
+        self._initialize_registry()
+
+    def _initialize_registry(self):
+        """Creates or repairs the registry JSON if it doesn't exist or is empty."""
+        if not os.path.exists(self.registry_path) or os.path.getsize(self.registry_path) == 0:
+            os.makedirs(os.path.dirname(self.registry_path), exist_ok=True)
+            with open(self.registry_path, 'w') as f:
+                json.dump({"models": []}, f)
+
+    def log_experiment(self, wrapper, metrics: dict):
+        """
+        Logs comprehensive metadata and results for reproducibility.
+        Captures task types, engine families, and partitioning settings.
+        """
+        print("Logging experiment in registry...")
+        entry = {
+            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "task": getattr(wrapper, 'task', 'general'),
+            "engine": getattr(wrapper, 'engine', 'unknown'),
+            "config": {
+                "scaler": type(wrapper.scaler).__name__ if getattr(wrapper, 'scaler', None) else 'none',
+                "random_seed": getattr(wrapper, 'random_seed', 42),
+                "split_settings": getattr(wrapper, 'split_settings', {})
+            },
+            "metrics": metrics,  # Contains full block from evaluate()
+            "feature_names": getattr(wrapper, 'feature_names', [])
+        }
+
+        if os.path.getsize(self.registry_path) == 0:
+            self._initialize_registry()
+
+        with open(self.registry_path, 'r+') as f:
+            try:
+                data = json.load(f)
+            except json.JSONDecodeError:
+                data = {"models": []}
+
+            data['models'].append(entry)
+            f.seek(0)
+            json.dump(data, f, indent=4)
+            f.truncate()
+
+    def get_leaderboard(self, task: str) -> pd.DataFrame:
+        """
+        Returns a sorted DataFrame for a specific task.
+        Fixes 'double print' by removing duplicate columns before concatenation.
+        """
+        if not os.path.exists(self.registry_path):
+            return pd.DataFrame()
+
+        with open(self.registry_path, 'r') as f:
+            data = json.load(f)
+
+        if not data.get('models'):
+            return pd.DataFrame()
+
+        df = pd.DataFrame(data['models'])
+        task_df = df[df['task'] == task].copy()
+
+        if task_df.empty:
+            return pd.DataFrame()
+
+        # 1. Flatten nested blocks
+        metrics_df = pd.json_normalize(task_df['metrics'])
+        config_df = pd.json_normalize(task_df['config'])
+
+        # 2. FIX: Identify and remove columns that already exist in the main task_df
+        # This prevents Pandas from creating 'engine' and 'engine.1' columns
+        cols_to_exclude = task_df.columns.tolist()
+        metrics_df = metrics_df.drop(columns=[c for c in metrics_df.columns if c in cols_to_exclude], errors='ignore')
+        config_df = config_df.drop(columns=[c for c in config_df.columns if c in cols_to_exclude], errors='ignore')
+
+        # 3. Combine into flat structure safely
+        task_df = task_df.drop(columns=['metrics', 'config'], errors='ignore').reset_index(drop=True)
+        leaderboard_df = pd.concat([task_df, metrics_df, config_df], axis=1)
+
+        # 4. Task-specific sorting
+        # Note: Using lowercase 'accuracy' to match registry standard
+        sort_col = 'accuracy'  # Default
+        if task == 'regression':
+            sort_col = 'r2'
+        elif task == 'clustering':
+            sort_col = 'silhouette_score'  # New Task Logic
+        elif task == 'time_series':
+            sort_col = 'mape'  # New Task Logic
+
+        if sort_col in leaderboard_df.columns:
+            leaderboard_df = leaderboard_df.sort_values(by=sort_col, ascending=False)
+
+        return leaderboard_df  # Keep numeric NaNs for template safety

@@ -1,0 +1,89 @@
+{% extends "data_pipe/pipe-create-workbench.html" %}
+
+{% block title %}Release Pipeline{% endblock %}
+
+{% block dynamic_content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-dashboard">Release Pipeline: {{ table_name }}</h2>
+        <p class="text-secondary mt-1">Review the final transformed dataset and set the pipeline's visibility.</p>
+    </header>
+
+    <div class="mt-5 p-4 rounded-3 main-content-placeholder">
+        <h3 class="h4 fw-semibold mb-3">Final Transformed Dataset Review</h3>
+
+        <div class="mt-4">
+            <h4 class="h5 mb-3">Final DataFrame Snapshot</h4>
+            <table id="resultDf" class="table table-dark table-striped table-hover nowrap" style="width:100%">
+                <thead></thead>
+            </table>
+        </div>
+        <div class="mt-5 pt-4 border-top border-secondary">
+            <h3 class="h4 fw-semibold mb-3">Pipeline Visibility Settings</h3>
+            <p class="text-secondary">Choose who can access and use this final data pipeline:</p>
+            <form method="POST">
+                {{ form.csrf_token }}
+                
+                <div class="my-4">
+                    <div class="form-check">
+                        <input type="radio" id="visibility-private" name="visibility" value="private" class="form-check-input" {% if form.visibility.data == 'private' %}checked{% endif %} required>
+                        <label class="form-check-label text-white" for="visibility-private">
+                            <strong>Keep Private</strong>: Only you (and specified collaborators) can view and use this pipeline.
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input type="radio" id="visibility-public" name="visibility" value="public" class="form-check-input" {% if form.visibility.data == 'public' %}checked{% endif %} required>
+                        <label class="form-check-label text-white" for="visibility-public">
+                            <strong>Share Public</strong>: The pipeline is discoverable and usable by all platform users.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    {{ form.confirm_release(class="btn btn-dashboard btn-lg shadow-sm") }}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- DataTables Initialization ---
+            const dfJson = '{{ current_df_json | default("[]") | safe }}';
+            const dynamicData = JSON.parse(dfJson);
+            const fallbackColumns = {{ column_names | default([]) | tojson | safe }};
+
+            let dynamicColumns = [];
+
+            if (dynamicData.length > 0) {
+                dynamicColumns = Object.keys(dynamicData[0]).map(key => {
+                    return { data: key, title: key };
+                });
+            } else if (fallbackColumns && fallbackColumns.length > 0) {
+                dynamicColumns = fallbackColumns.map(name => {
+                    return { data: name, title: name };
+                });
+            } else {
+                 dynamicColumns = [ { data: null, title: "No Data Loaded" } ];
+            }
+
+            $('#resultDf').DataTable({
+                data: dynamicData,
+                columns: dynamicColumns,
+                destroy: true,
+                autoWidth: false,
+                scrollX: true,
+                scrollY: "500px",
+                scrollCollapse: true,
+                fixedHeader: false, // Leave false; scrollY handles pinning
+                initComplete: function() {
+                    // This force-aligns the columns once the CSS/Data are both ready
+                    setTimeout(() => {
+                        this.api().columns.adjust().draw();
+                    }, 100);
+                }
+            });
+
+        });
+    </script>
+{% endblock dynamic_content %}

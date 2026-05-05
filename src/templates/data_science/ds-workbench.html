@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-success">Data Science Workbench</h2>
+        <p class="text-secondary mt-1">Manage and execute your data analysis and model building workflows.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-pipe">
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">Model Creation</h3>
+                    <p class="card-text text-secondary small mb-4">Create Data Science Model.</p>
+                    <a href="{{ url_for('data_science_bp.data_sc_creation') }}" class="btn btn-success shadow-sm">Start Model Creation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg border-info-subtle">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze"><i class="bi bi-kanban me-2"></i>Manage DS Model</h3>
+                    <p class="card-text text-secondary small mb-4">Inventory of all runs. View historical build results, re-run pipelines, or delete models.</p>
+                    <a href="{{ url_for('data_science_bp.manage_models') }}" class="btn btn-success shadow-sm">Open Inventory</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">Infer/Predict</h3>
+                    <p class="card-text text-secondary small mb-4">Deploy trained models and generate real-time predictions or batch inferences.</p>
+                    <a href="{{ url_for('data_science_bp.model_inference') }}" class="btn btn-success shadow-sm">Run Prediction/Inference</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze"><i class="bi bi-trophy me-2"></i>Model Leaderboard</h3>
+                    <p class="card-text text-secondary small mb-4">Compare model performance and accuracy across all saved training runs.</p>
+                    <a href="{{ url_for('data_science_bp.view_leaderboard') }}" class="btn btn-success shadow-sm">View Rankings</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">
+                        <i class="bi bi-calendar-event me-2"></i>Prediction Scheduler
+                    </h3>
+                    <p class="card-text text-secondary small mb-4">Schedule automated batch jobs and recurring prediction tasks.</p>
+                    <a href="{{ url_for('data_science_bp.add_scheduled_job') }}" class="btn btn-success shadow-sm">Schedule Job</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg border-success-subtle">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Model Release
+                    </h3>
+                    <p class="card-text text-secondary small mb-4">Promote vetted candidate models to the active production environment.</p>
+                    <a href="{{ url_for('data_science_bp.model_release_center') }}" class="btn btn-success shadow-sm fw-bold">Open Release Center</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

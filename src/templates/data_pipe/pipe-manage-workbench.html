@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-info">Data Pipeline Manage Workbench</h2>
+        <p class="text-secondary mt-1">Manage and select available data transformation pipes.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-pipe">
+        {% if pipelines %}
+            {% for pipe in pipelines %}
+                <div class="col-md-4">
+                    <div class="card h-100 workbench-card shadow-lg bg-dark border-secondary">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h5 mb-0 text-info text-truncate" title="{{ pipe.table_name }}">
+                                    {{ pipe.table_name }}
+                                </h3>
+                                <span class="badge {% if pipe.final_status == 'RELEASED' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                    {{ pipe.final_status }}
+                                </span>
+                            </div>
+
+                            <div class="mt-2 mb-4">
+                                <span class="badge bg-dark text-info border border-info py-2 px-3 w-100"
+                                      style="cursor: pointer; font-size: 0.85rem;"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#sharedRuleModal"
+                                      data-tablename="{{ pipe.table_name }}"
+                                      data-rules='{{ pipe.applied_rules | tojson }}'>
+                                    <i class="bi bi-magic me-1"></i>
+                                    {{ pipe.rule_count }} Rules Applied (View Details)
+                                </span>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-auto pt-3 border-top border-secondary">
+                                <a href="{{ url_for('data_pipe_bp.data_pipe_transform_data', tablename=pipe.table_name) }}"
+                                   class="btn btn-sm btn-outline-info flex-grow-1 fw-bold">
+                                    <i class="bi bi-pencil-square me-1"></i> Modify
+                                </a>
+
+                                <form action="{{ url_for('data_pipe_bp.data_pipe_delete', tablename=pipe.table_name) }}"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Permanently delete this pipeline?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Pipeline">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-folder-x text-secondary display-1"></i>
+                <p class="text-secondary mt-3">No data pipelines found. Start by ingesting a new data source.</p>
+                <a href="{{ url_for('data_pipe_bp.data_pipe_ingest_data') }}" class="btn btn-info">Create New Pipeline</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="modal fade" id="sharedRuleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark border-0 shadow-lg">
+                <div class="modal-header bg-info text-dark border-0">
+                    <h6 class="modal-title fw-bold">
+                        <i class="bi bi-journal-text me-2"></i>Transformation Recipe
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-0">
+                    <div class="p-3 bg-black bg-opacity-25 border-bottom border-secondary">
+                        <small class="text-muted text-uppercase fw-bold">Pipeline Target</small>
+                        <div id="modalPipeName" class="text-white fs-5"></div>
+                    </div>
+
+                    <ul id="modalRuleList" class="list-group list-group-flush">
+                        </ul>
+                </div>
+
+                <div class="modal-footer bg-dark border-top border-secondary">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('sharedRuleModal');
+
+            modal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const tableName = button.getAttribute('data-tablename');
+                const rules = JSON.parse(button.getAttribute('data-rules'));
+
+                // Update Modal UI
+                document.getElementById('modalPipeName').textContent = tableName;
+                const list = document.getElementById('modalRuleList');
+                list.innerHTML = '';
+
+                if (!rules || rules.length === 0) {
+                    list.innerHTML = `
+                        <li class="list-group-item bg-dark text-muted border-secondary py-4 text-center">
+                            No rules recorded for this pipeline.
+                        </li>`;
+                } else {
+                    rules.forEach((rule) => {
+                        const li = document.createElement('li');
+                        // Matching the 'd-flex align-items-start py-3' style from your snippet
+                        li.className = 'list-group-item bg-dark text-light border-secondary d-flex align-items-start py-3';
+
+                        // Parse the "Round X:" part for bolding
+                        const separatorIndex = rule.indexOf(':');
+                        const roundHeader = rule.substring(0, separatorIndex + 1);
+                        const ruleDescription = rule.substring(separatorIndex + 1);
+
+                        li.innerHTML = `
+                            <i class="bi bi-check2-circle text-info me-3 fs-5"></i>
+                            <div class="w-100">
+                                <span class="text-info fw-bold small">${roundHeader}</span>
+                                <span class="small ms-1">${ruleDescription}</span>
+                            </div>
+                        `;
+                        list.appendChild(li);
+                    });
+                }
+            });
+        });
+    </script>
+
+    <style>
+        /* Card Hover Effects */
+        .workbench-card {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .workbench-card:hover {
+            transform: translateY(-5px);
+            border-color: #0dcaf0 !important;
+        }
+
+        /* Modal List Refinement */
+        #modalRuleList .list-group-item {
+            border-left: none;
+            border-right: none;
+        }
+        #modalRuleList .list-group-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Ensure text-info matches Bootstrap info color */
+        .text-info { color: #0dcaf0 !important; }
+        .bg-info { background-color: #0dcaf0 !important; }
+    </style>
+{% endblock %}

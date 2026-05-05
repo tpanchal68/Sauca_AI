@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="pb-3 mb-4 border-bottom border-secondary">
+    <h2 class="h3 fw-semibold text-success">Data Science Workbench</h2>
+    <p class="text-secondary mt-1">Select a released pipeline to replay its multi-round transformation history.</p>
+</header>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h5 class="text-success fw-bold mb-4">Released Pipelines</h5>
+
+        <form action="{{ url_for('data_science_bp.data_sc_data_ingest') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+            <div class="list-group mb-4">
+                {% for pipe in projects %}
+                <label class="list-group-item d-flex gap-3 py-3 border-start-0 border-end-0 border-top-0">
+                    <input class="form-check-input flex-shrink-0" type="radio"
+                           name="job_id" value="{{ pipe.job_id }}"
+                           {% if pipe.job_id == selected_id %}checked{% endif %} required>
+
+                    <span class="pt-1 w-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <strong class="text-dark">{{ pipe.table_name }}</strong>
+                            <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{ pipe.updated_at.strftime('%Y-%m-%d') }}</small>
+                        </div>
+
+                        <div class="mt-2">
+                            <span class="badge bg-light text-success border"
+                                  style="cursor: pointer;"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#modal{{ pipe.job_id }}">
+                                <i class="bi bi-magic me-1"></i>
+                                {{ pipe.rule_count }} Rules Applied (View Details)
+                            </span>
+                        </div>
+                    </span>
+                </label>
+
+                <div class="modal fade" id="modal{{ pipe.job_id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow">
+                            <div class="modal-header bg-success text-white">
+                                <h6 class="modal-title"><i class="bi bi-journal-text me-2"></i>Transformation Recipe</h6>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    {% for rule in pipe.rule_details %}
+                                    <li class="list-group-item d-flex align-items-start py-3">
+                                        <i class="bi bi-check2-circle text-success me-3 fs-5"></i>
+                                        <span class="small fw-bold text-dark">{{ rule }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="modal-footer bg-light">
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-success px-5 py-2 shadow-sm fw-bold">
+                <i class="bi bi-play-fill me-2"></i>Execute Pipe & Preview Data
+            </button>
+        </form>
+
+        {% if preview_df %}
+        <div class="mt-5 animate__animated animate__fadeIn">
+            <h6 class="text-secondary fw-bold mb-3"><i class="bi bi-table me-2 text-success"></i>Reconstructed Result:</h6>
+            <div class="table-responsive border rounded bg-white shadow-sm" style="max-height: 400px;">
+                {{ preview_df|safe }}
+            </div>
+            <div class="mt-4 d-flex justify-content-end">
+                <a href="{{ url_for('data_science_bp.launch_analysis') }}" class="btn btn-primary px-4 shadow-sm fw-bold">
+                    Proceed to Step 2: Build Model <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    /* Professional "Old School" Styles */
+    .table { margin-bottom: 0; font-size: 0.85rem; width: 100%; }
+    .table thead th { background-color: #f8f9fa; border-bottom: 2px solid #dee2e6; color: #495057; text-transform: uppercase; }
+    .table-hover tbody tr:hover { background-color: rgba(25, 135, 84, 0.05); }
+    .list-group-item:hover { background-color: #fcfdfc; }
+    .bg-success-soft { background-color: #e8f5e9; }
+    .modal-header { border-bottom: none; }
+    .modal-footer { border-top: none; }
+</style>
+{% endblock %}

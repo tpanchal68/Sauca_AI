@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid bg-dark text-white p-4" style="min-height: 100vh;">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-success"><i class="fas fa-microchip me-2"></i>Inference Workbench</h2>
+            <p class="text-muted">Perform real-time predictions using your promoted 'Champion' models.</p>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="d-inline-block text-start me-3">
+                <label class="small text-muted d-block">Select Active Model</label>
+                <select id="modelSelector" class="form-select bg-black text-success border-secondary">
+                    {% for model in models %}
+                    <option value="{{ model.id }}">{{ model.display_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button id="runInferenceBtn" class="btn btn-success btn-lg px-4 shadow-sm">
+                <i class="fas fa-bolt me-2"></i>Run Inference
+            </button>
+        </div>
+    </div>
+
+    <hr class="border-secondary mb-4">
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card bg-black border-secondary shadow">
+                <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+                    <span class="text-info fw-bold"><i class="fas fa-list-ul me-2"></i>Detailed Batch Logs</span>
+                    <span id="batchStatus" class="badge bg-secondary">Idle</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 600px;">
+                        <table class="table table-dark table-hover mb-0 small">
+                            <thead class="sticky-top bg-dark shadow-sm">
+                                <tr>
+                                    <th>Row Index</th>
+                                    <th>Engine</th>
+                                    <th>Display Label</th>
+                                    <th>Raw Prediction</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inferenceTableBody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-5">
+                                        <i class="fas fa-database mb-3 d-block fa-2x"></i>
+                                        No inference data generated for this session yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-black border-secondary mb-3 shadow">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase small">Cumulative Delta Processed</h6>
+                    <h2 id="totalProcessedCount" class="text-success mb-0">0</h2>
+                </div>
+            </div>
+
+            <div id="alertBox" class="alert d-none mb-3" role="alert"></div>
+
+            <div class="card bg-black border-secondary shadow">
+                <div class="card-header border-secondary text-success">
+                    <i class="fas fa-info-circle me-2"></i>Model Intelligence
+                </div>
+                <div class="card-body small">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Task Type:</span>
+                        <span id="infoTask" class="text-white font-monospace">-</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Engine:</span>
+                        <span id="infoEngine" class="text-white font-monospace">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const csrfToken = "{{ csrf_token() }}";
+    // Using url_for to automatically handle the /data_science prefix
+    const inferenceEndpoint = "{{ url_for('data_science_bp.execute_inference') }}";
+
+    document.getElementById('runInferenceBtn').addEventListener('click', async function() {
+        const btn = this;
+        const modelId = document.getElementById('modelSelector').value;
+        const alertBox = document.getElementById('alertBox');
+        const batchStatus = document.getElementById('batchStatus');
+
+        // Reset UI State
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Processing...`;
+        batchStatus.innerText = "RUNNING";
+        batchStatus.className = "badge bg-warning text-dark";
+
+        try {
+            const response = await fetch(inferenceEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({ model_id: modelId })
+            });
+
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                processBatch(result);
+                if (result.rows_processed > 0) {
+                    showAlert(`Successfully processed ${result.rows_processed} new data points.`, 'success');
+                } else {
+                    showAlert("Data pipe is already up to date.", "info");
+                }
+            } else {
+                showAlert(result.message || 'Inference logic failed on server.', 'danger');
+            }
+        } catch (error) {
+            showAlert('Network error: Could not reach the inference gateway.', 'danger');
+            console.error(error);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-bolt me-2"></i>Run Inference`;
+            batchStatus.innerText = "COMPLETED";
+            batchStatus.className = "badge bg-success";
+        }
+    });
+
+    function processBatch(data) {
+        const tableBody = document.getElementById('inferenceTableBody');
+        const totalCountEl = document.getElementById('totalProcessedCount');
+
+        if (!data.batch || data.batch.length === 0) return;
+
+        // Clear placeholder row on first arrival of data
+        if (totalCountEl.innerText === "0") tableBody.innerHTML = '';
+
+        data.batch.forEach((item) => {
+            // Update Sidebar Info
+            document.getElementById('infoTask').innerText = item.task.toUpperCase();
+            document.getElementById('infoEngine').innerText = item.engine;
+
+            // Prepend new results to table
+            const row = `
+                <tr>
+                    <td class="text-muted font-monospace">#${item.row_index}</td>
+                    <td>${item.engine}</td>
+                    <td><span class="badge ${getBadgeClass(item.display_label)}">${item.display_label}</span></td>
+                    <td class="text-success fw-bold">${item.predicted_value}</td>
+                    <td><i class="fas fa-check-circle text-success me-1"></i> Recorded</td>
+                </tr>
+            `;
+            tableBody.insertAdjacentHTML('afterbegin', row);
+        });
+
+        totalCountEl.innerText = parseInt(totalCountEl.innerText) + data.rows_processed;
+    }
+
+    function getBadgeClass(label) {
+        label = label.toString().toLowerCase();
+        if (label.includes('outlier') || label.includes('error')) return 'bg-danger';
+        if (label.includes('inlier') || label.includes('normal')) return 'bg-success';
+        return 'bg-info';
+    }
+
+    function showAlert(msg, type) {
+        const alertBox = document.getElementById('alertBox');
+        alertBox.className = `alert alert-${type} d-block shadow-sm`;
+        alertBox.innerText = msg;
+    }
+</script>
+
+<style>
+    .bg-black { background-color: #000 !important; }
+    .table-dark { --bs-table-bg: #000; }
+    .sticky-top { top: -1px; z-index: 1020; }
+
+    /* Custom Scrollbar */
+    .table-responsive::-webkit-scrollbar { width: 6px; }
+    .table-responsive::-webkit-scrollbar-track { background: #000; }
+    .table-responsive::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    .table-responsive::-webkit-scrollbar-thumb:hover { background: #444; }
+</style>
+{% endblock %}

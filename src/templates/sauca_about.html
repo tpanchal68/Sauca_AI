@@ -1,0 +1,53 @@
+{% extends "base.html" % Holt %}
+
+{% block title %}About Śauca.AI{% endblock %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">About Śauca.AI</h2>
+        <p class="text-secondary mt-1">Pure Data. Proven Insights. The Journey from Noise to Truth.</p>
+    </header>
+
+    <section class="p-4 rounded-3 bg-secondary bg-opacity-10 mb-4 border border-secondary">
+        <h3 class="h5 fw-semibold mb-3 text-info"><i class="bi bi-brightness-high me-2"></i>The Philosophy</h3>
+        <p class="text-light">
+            In classical philosophy, <strong>Śauca (शौच)</strong> represents the pursuit of purity and clarity. 
+            Śauca.AI applies this discipline to the modern digital world, guiding raw, imperfect data 
+            through a deliberate process of purification until it reveals the truth.
+        </p>
+    </section>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="p-3 rounded bg-dark border border-secondary h-100">
+                <h4 class="h6 fw-bold text-info"><i class="bi bi-diagram-3-fill me-2"></i>Śauca Flow</h4>
+                <p class="small text-secondary">A rule-based ETL engine that replaces manual cleaning with persistent, database-stored logic.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded bg-dark border border-secondary h-100">
+                <h4 class="h6 fw-bold text-success"><i class="bi bi-graph-up-arrow me-2"></i>Śauca Lab</h4>
+                <p class="small text-secondary">A modular ML framework for building and comparing models while keeping proprietary IP secure.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded bg-dark border border-secondary h-100">
+                <h4 class="h6 fw-bold text-danger"><i class="bi bi-bar-chart-line-fill me-2"></i>Śauca Lens</h4>
+                <p class="small text-secondary">A no-code interface for "Click-to-Visualize" dashboards and unlimited internal insight sharing.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="p-4 rounded-3 bg-dark border border-secondary">
+        <h3 class="h5 fw-semibold mb-3 text-white">Our Strategic Vision</h3>
+        <p class="text-secondary small">
+            Śauca.AI bridges the "Access Gap" by providing a high-performance analytics ecosystem to the 
+            thousands of users currently gated out of expensive licensed platforms. By centralizing
+            "Shadow IT," we transform fragmented laptop-based workflows into permanent corporate assets.
+        </p>
+        <div class="mt-3">
+            <span class="badge bg-primary me-2">Inner-Source Ready</span>
+            <span class="badge bg-success">Data Sovereignty</span>
+        </div>
+    </section>
+{% endblock content %}

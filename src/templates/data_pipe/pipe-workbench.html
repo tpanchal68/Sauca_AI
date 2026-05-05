@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedcolumns/5.0.3/css/fixedColumns.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/4.0.1/css/fixedHeader.dataTables.min.css">
+
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-info">Data Pipeline Workbench</h2>
+        <p class="text-secondary mt-1">Design, monitor, and manage the flow of data from source to destination.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-pipe">
+        <div class="col-md-6">
+            <div class="card h-100 workbench-card card-pipe-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-pipe">Create Data Pipe</h3>
+                    <p class="card-text text-secondary small mb-4">Data pipe creation to be used with Data Science / Data Visualization projects.</p>
+                    <a href="{{ url_for('data_pipe_bp.data_pipe_creation') }}" class="btn btn-pipe shadow-sm">Start Data Pipe Creation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 workbench-card card-pipe-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-pipe">Manage Data Pipes</h3>
+                    <p class="card-text text-secondary small mb-4">Lists all available data pipes that can be used with Data Science / Data Visualization projects.</p>
+                    <a href="{{ url_for('data_pipe_bp.data_pipe_manage') }}" class="btn btn-pipe shadow-sm">Show Data Pipes</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+{% endblock content %}

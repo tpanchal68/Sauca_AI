@@ -1,0 +1,593 @@
+<div class="row">
+    <div class="col-lg-12">
+
+        {# --- SECTION 1: CLEANSING --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">1. Cleansing Rules</h4>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.drop_missing_values.selected(class="form-check-input", role="switch", data_bs_target="#col_01") }}
+                        <label class="form-check-label text-light fw-bold">01. Drop Missing Values</label>
+                    </div>
+                    {% if form.drop_missing_values.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_01">
+                    <label class="small text-info">Select Columns</label>
+                    {{ form.drop_missing_values.subset_columns(class="form-select select-multi-custom") }}
+                    <div class="mt-2">
+                        {{ form.drop_missing_values.how_condition(class="form-select form-select-sm") }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.fill_missing_values.selected(class="form-check-input", role="switch", data_bs_target="#col_02") }}
+                        <label class="form-check-label text-light fw-bold">02. Fill Missing Values (Logic)</label>
+                    </div>
+                    {% if form.fill_missing_values.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_02">
+                    <div id="fill-missing-values-list">
+                        {% for entry in form.fill_missing_values.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.action(class="form-select form-select-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('fill-missing-values-list', 'all')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.fill_missing_with_agg.selected(class="form-check-input", role="switch", data_bs_target="#col_03") }}
+                        <label class="form-check-label text-light fw-bold">03. Fill Missing with Aggregate</label>
+                    </div>
+                    {% if form.fill_missing_with_agg.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_03">
+                    <div id="fill-missing-with-agg-list">
+                        {% for entry in form.fill_missing_with_agg.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.agg_function(class="form-select form-select-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('fill-missing-with-agg-list', 'numeric')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.remove_noise.selected(class="form-check-input", role="switch", data_bs_target="#col_04") }}
+                        <label class="form-check-label text-light fw-bold">04. Remove Noise</label>
+                    </div>
+                    {% if form.remove_noise.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_04">
+                    <label class="small text-info">Columns</label>
+                    {{ form.remove_noise.subset_columns(class="form-select select-multi-custom") }}
+                    <label class="small text-info mt-2">Noise Types (Multiselect)</label>
+                    {{ form.remove_noise.noise_type(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.set_precision_point.selected(class="form-check-input", role="switch", data_bs_target="#col_05") }}
+                        <label class="form-check-label text-light fw-bold">05. Set Precision Point</label>
+                    </div>
+                    {% if form.set_precision_point.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_05">
+                    {{ form.set_precision_point.subset_columns(class="form-select select-multi-custom") }}
+                    <div class="mt-2">{{ form.set_precision_point.decimals(class="form-control form-control-sm", type="number") }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.delete_duplicates.selected(class="form-check-input", role="switch", data_bs_target="#col_06") }}
+                        <label class="form-check-label text-light fw-bold">06. Delete Duplicates</label>
+                    </div>
+                    {% if form.delete_duplicates.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_06">
+                    <label class="small text-info">Subset Columns (Empty for all)</label>
+                    {{ form.delete_duplicates.subset_columns(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.clip_outliers.selected(class="form-check-input", role="switch", data_bs_target="#col_07") }}
+                        <label class="form-check-label text-light fw-bold">07. Clip Outliers</label>
+                    </div>
+                    {% if form.clip_outliers.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_07">
+                    <div id="clip-outliers-list">
+                        {% for entry in form.clip_outliers.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-4">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-3">{{ entry.lower_percentile(class="form-control form-control-sm") }}</div>
+                            <div class="col-3">{{ entry.upper_percentile(class="form-control form-control-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('clip-outliers-list', 'numeric')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.strip_whitespace.selected(class="form-check-input", role="switch", data_bs_target="#col_08") }}
+                        <label class="form-check-label text-light fw-bold">08. Strip Whitespace</label>
+                    </div>
+                    {% if form.strip_whitespace.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_08">
+                    {{ form.strip_whitespace.subset_columns(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        {# --- SECTION 2: TRANSFORMATION --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">2. Transformation Rules</h4>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.rename_column_headers.selected(class="form-check-input", role="switch", data_bs_target="#col_09") }}
+                        <label class="form-check-label text-light fw-bold">09. Rename Column Header</label>
+                    </div>
+                    {% if form.rename_column_headers.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_09">
+                    <div id="rename-column-list">
+                        {% for entry in form.rename_column_headers.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.new_name(class="form-control form-control-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('rename-column-list', 'all')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.convert_column_dtype.selected(class="form-check-input", role="switch", data_bs_target="#col_10") }}
+                        <label class="form-check-label text-light fw-bold">10. Convert Column Dtype</label>
+                    </div>
+                    {% if form.convert_column_dtype.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_10">
+                    <div id="convert-column-dtype-list">
+                        {% for entry in form.convert_column_dtype.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.target_dtype(class="form-select form-select-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('convert-column-dtype-list', 'all')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.split_date_column.selected(class="form-check-input", role="switch", data_bs_target="#col_11") }}
+                        <label class="form-check-label text-light fw-bold">11. Split Date Column</label>
+                    </div>
+                    {% if form.split_date_column.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_11">
+                    <label class="small text-info">Target Date Column</label>
+                    {{ form.split_date_column.column(class="form-select form-select-sm") }}
+                    <div class="form-text text-muted small mt-2">
+                        This will create 3 new columns: <b>_year</b>, <b>_month</b>, and <b>_day</b>.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.drop_columns.selected(class="form-check-input", role="switch", data_bs_target="#col_12") }}
+                        <label class="form-check-label text-light fw-bold">12. Drop Columns</label>
+                    </div>
+                    {% if form.drop_columns.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_12">
+                    {{ form.drop_columns.subset_columns(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.extract_feature_columns.selected(class="form-check-input", role="switch", data_bs_target="#col_13") }}
+                        <label class="form-check-label text-light fw-bold">13. Extract Feature Columns</label>
+                    </div>
+                    {% if form.extract_feature_columns.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_13">
+                    {{ form.extract_feature_columns.subset_columns(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.convert_datetime_format.selected(class="form-check-input", role="switch", data_bs_target="#col_14") }}
+                        <label class="form-check-label text-light fw-bold">14. Convert Datetime Format</label>
+                    </div>
+                    {% if form.convert_datetime_format.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_14">
+                    <div id="convert-datetime-format-list">
+                        {% for mapping in form.convert_datetime_format.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-4">{{ mapping.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-6">
+                                {{ mapping.format(class="form-select form-select-sm datetime-format-select") }}
+                                {{ mapping.custom_format(class="form-control form-control-sm mt-1 " + ("" if mapping.format.data == 'custom' else "d-none"), placeholder="Format string") }}
+                            </div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('convert-datetime-format-list', 'datetime')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.apply_string_case.selected(class="form-check-input", role="switch", data_bs_target="#col_15") }}
+                        <label class="form-check-label text-light fw-bold">15. Apply String Case</label>
+                    </div>
+                    {% if form.apply_string_case.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_15">
+                    <div id="apply-string-case-list">
+                        {% for entry in form.apply_string_case.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.case_type(class="form-select form-select-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('apply-string-case-list', 'categorical')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.replace_cell_values.selected(class="form-check-input", role="switch", data_bs_target="#col_16") }}
+                        <label class="form-check-label text-light fw-bold">16. Replace Cell Value</label>
+                    </div>
+                    {% if form.replace_cell_values.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_16">
+                    <div id="replace-value-list">
+                        {% for entry in form.replace_cell_values.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-4">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-3">{{ entry.old_value(class="form-control form-control-sm") }}</div>
+                            <div class="col-3">{{ entry.new_value(class="form-control form-control-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('replace-value-list', 'all')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.create_new_column.selected(class="form-check-input", role="switch", data_bs_target="#col_17") }}
+                        <label class="form-check-label text-light fw-bold">17. Create New Column</label>
+                    </div>
+                    {% if form.create_new_column.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+
+                <div class="collapse" id="col_17">
+                    <label class="small text-secondary fw-bold mb-1">New Column Name</label>
+                    {{ form.create_new_column.new_column_name(class="form-control form-control-sm mb-3", placeholder="e.g. Total_Price") }}
+
+                    <label class="small text-secondary fw-bold mb-1">Formula / Expression</label>
+                    {{ form.create_new_column.expression(class="form-control form-control-sm", placeholder="e.g. Quantity * Price") }}
+
+                    <div class="mt-2 p-2 rounded bg-dark border border-secondary" style="font-size: 0.75rem;">
+                        <span class="text-info"><i class="bi bi-lightbulb me-1"></i> Tip:</span>
+                        Use existing column names in your formula. <br>
+                        Example: <code class="text-warning">Subtotal + Tax</code> or <code class="text-warning">0</code> for a blank column.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.filter_data.selected(class="form-check-input", role="switch", data_bs_target="#col_18") }}
+                        <label class="form-check-label text-light fw-bold">18. Filter Data</label>
+                    </div>
+                    {% if form.filter_data.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_18">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-4">{{ form.filter_data.column(class="form-select form-select-sm") }}</div>
+                        <div class="col-4">{{ form.filter_data.operator(class="form-select form-select-sm") }}</div>
+                        <div class="col-4">{{ form.filter_data.value(class="form-control form-control-sm") }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.normalize_json_column.selected(class="form-check-input", role="switch", data_bs_target="#col_19") }}
+                        <label class="form-check-label text-light fw-bold">19. Normalize JSON Column</label>
+                    </div>
+                    {% if form.normalize_json_column.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_19">
+                    <div id="normalize-json-column-list">
+                        {% for entry in form.normalize_json_column.mappings %}
+                        <div class="row g-2 mb-2 mapping-row align-items-center">
+                            <div class="col-5">{{ entry.column(class="form-select form-select-sm") }}</div>
+                            <div class="col-5">{{ entry.prefix(class="form-control form-control-sm") }}</div>
+                            <div class="col-2 text-end"><button type="button" class="btn btn-outline-danger btn-sm remove-row"><i class="bi bi-trash"></i></button></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('normalize-json-column-list', 'categorical')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.convert_dict_to_json.selected(class="form-check-input", role="switch", data_bs_target="#col_20") }}
+                        <label class="form-check-label text-light fw-bold">20. Convert Dict to JSON</label>
+                    </div>
+                    {% if form.convert_dict_to_json.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_20">
+                    {{ form.convert_dict_to_json.subset_columns(class="form-select select-multi-custom") }}
+                </div>
+            </div>
+        </div>
+
+        {# --- SECTION 3: RESHAPING & AGGREGATION --- #}
+        <h4 class="text-warning mb-3 mt-4 border-bottom border-secondary pb-1">3. Reshaping & Aggregation</h4>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.melt_data.selected(class="form-check-input", role="switch", data_bs_target="#col_21") }}
+                        <label class="form-check-label text-light fw-bold">21. Melt Data (Wide to Tall)</label>
+                    </div>
+                    {% if form.melt_data.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+                <div class="collapse" id="col_21">
+                    <div class="col-md-6">
+                        <label class="small text-info">ID Vars</label>
+                        {{ form.melt_data.id_vars(class="form-select form-select-sm", size="5") }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small text-info">Value Vars</label>
+                        {{ form.melt_data.value_vars(class="form-select form-select-sm", size="5") }}
+                    </div>
+                    <div class="row g-2 mt-2">
+                        <div class="col-md-6">{{ form.melt_data.var_name(class="form-control form-control-sm", placeholder="Header Column Name") }}</div>
+                        <div class="col-md-6">{{ form.melt_data.value_name(class="form-control form-control-sm", placeholder="Value Column Name") }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.pivot_data.selected(class="form-check-input", role="switch", data_bs_target="#col_22") }}
+                        <label class="form-check-label text-light fw-bold">22. Pivot Data (Tall to Wide)</label>
+                    </div>
+                    {% if form.pivot_data.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+
+                <div class="collapse" id="col_22">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="small text-secondary fw-bold">Rows (Index)</label>
+                            {{ form.pivot_data.index_cols(class="form-select form-select-sm", size="4") }}
+                            <small class="text-muted" style="font-size: 0.7rem;">Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small text-secondary fw-bold">Columns (Headers)</label>
+                            {{ form.pivot_data.columns_col(class="form-select form-select-sm") }}
+                        </div>
+                    </div>
+
+                    <label class="small text-secondary fw-bold mb-1">Values & Aggregations</label>
+                    <div id="pivot-data-list">
+                        {% for mapping in form.pivot_data.mappings %}
+                        <div class="row g-2 align-items-center mb-2 mapping-row">
+                            <div class="col-6">
+                                {{ mapping.column(class="form-select form-select-sm", placeholder="Column") }}
+                            </div>
+                            <div class="col-5">
+                                {{ mapping.function(class="form-select form-select-sm") }}
+                            </div>
+                            <div class="col-1 text-end">
+                                <button type="button" class="btn btn-outline-danger btn-sm remove-row">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <button type="button" class="btn btn-sm btn-outline-info mt-1" onclick="addRow('pivot-data-list', 'all')"><i class="bi bi-plus-circle me-1"></i> Add</button>
+                        <div class="form-check">
+                            {{ form.pivot_data.show_totals(class="form-check-input") }}
+                            <label class="form-check-label small text-secondary">Show Totals</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rule-card text-light mb-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check form-switch">
+                        {{ form.group_and_aggregate.selected(class="form-check-input", role="switch", data_bs_toggle="collapse", data_bs_target="#col_23") }}
+                        <label class="form-check-label text-light fw-bold">23. Group and Aggregate</label>
+                    </div>
+                    {% if form.group_and_aggregate.selected.data %}
+                        <span class="badge bg-info text-dark"><i class="bi bi-robot me-1"></i> AI Suggested</span>
+                    {% endif %}
+                </div>
+
+                <div class="collapse {% if form.group_and_aggregate.selected.data %}show{% endif %}" id="col_23">
+                    <label class="small text-secondary mb-1">Group By Columns</label>
+                        {{ form.group_and_aggregate.group_columns(class="form-select form-select-sm mb-3", size="4") }}
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="small text-secondary">Metrics & Functions</label>
+                        <button type="button" class="btn btn-sm btn-outline-info py-0 px-1" onclick="addAggMapping()">
+                            <i class="bi bi-plus-lg"></i> Add Metric
+                        </button>
+                    </div>
+
+                    <div id="agg-mappings-container">
+                        {% for mapping in form.group_and_aggregate.mappings %}
+                        <div class="row g-2 align-items-center mb-2 mapping-row">
+                            <div class="col-6">
+                                {{ mapping.column(class="form-select form-select-sm") }}
+                            </div>
+                            <div class="col-5">
+                                {{ mapping.function(class="form-select form-select-sm") }}
+                            </div>
+                            <div class="col-1 text-end">
+                                <button type="button" class="btn btn-outline-danger btn-sm remove-row">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

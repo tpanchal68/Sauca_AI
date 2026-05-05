@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold text-success">Data Science Workbench</h2>
+        <p class="text-secondary mt-1">Manage and execute your data analysis and model building workflows.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-ds">
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-analyze-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">Step 1: Ingest & Analyze Data</h3>
+                    <p class="card-text text-secondary small mb-4">Perform exploratory data analysis (EDA), visualize distributions, and clean datasets.</p>
+                    <a href="{{ url_for('data_science_bp.data_sc_data_ingest') }}" class="btn btn-success shadow-sm">Start Ingestion for Analysis</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-build-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">Step 2: Build Model</h3>
+                    <p class="card-text text-secondary small mb-4">Select algorithms, tune hyperparameters, and train new machine learning models.</p>
+                    <a href="#" class="btn btn-success shadow-sm">Train Model</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-build-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-analyze">Step 3: Release Model</h3>
+                    <p class="card-text text-secondary small mb-4">Release model to use with infer/predict process.</p>
+                    <a href="#" class="btn btn-success shadow-sm">Release</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div id="dynamic-content-container">
+        {% block dynamic_content %}
+        {% endblock dynamic_content %}
+    </div>
+{% endblock content %}

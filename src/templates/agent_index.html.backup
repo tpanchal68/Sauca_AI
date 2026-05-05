@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Śauca.AI - Data Pipe Agent</title>
+    <!-- Load Tailwind CSS from CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use a modern, readable font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Load custom styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agent_style.css') }}">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f7f9; }
+        .chat-container { height: 75vh; }
+        .chat-window { height: calc(100% - 150px); } /* Adjust height for input and review container */
+        .agent-bubble { line-height: 1.5; }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-10">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl chat-container flex flex-col">
+        <header class="p-6 border-b border-gray-100 bg-indigo-600 rounded-t-xl">
+            <h1 class="text-3xl font-bold text-white">Śauca.AI - Data Pipe Agent 🧹</h1>
+            <p class="text-indigo-200 mt-1">Chat to cleanse and transform your data using intelligent, reviewable rules.</p>
+        </header>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="flex-grow overflow-y-auto p-4 sm:p-6 chat-window">
+            <!-- Initial Message -->
+            <div class="agent-message">
+                <span class="agent-bubble">
+                    Welcome to Śauca.AI! To begin, please upload a CSV or Excel file using the button below. Once uploaded, tell me what you want to do (e.g., "show summary" or "rename SKU to Product_ID").
+                </span>
+            </div>
+        </div>
+
+        <!-- Review Container (Hidden until rules are proposed) -->
+        <div id="review-container" class="mx-6 p-4 rounded-lg shadow-inner bg-yellow-50 border border-yellow-300" style="display: none;">
+            <p class="font-semibold text-yellow-800 mb-2 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-8a1 1 0 112 0v1a1 1 0 11-2 0v-1zm1-5a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" />
+                </svg>
+                Agent Rule Review:
+            </p>
+            <p><strong>Analysis Type:</strong> <span id="review-analysis" class="badge bg-info text-dark"></span></p>
+            <p>Please review the structured rules below before starting the pipeline.</p>
+            <pre id="review-rules" class="text-sm p-3 rounded-md bg-white border border-yellow-200 overflow-auto"></pre>
+            <button id="execute-pipeline"
+                    class="mt-3 w-full px-4 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-150"
+                    title="Run the pipeline and commit changes to the data cache.">
+                Execute Pipeline
+            </button>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-6 border-t border-gray-100 flex items-center space-x-3">
+            <!-- File Upload Button -->
+            <label for="data-file" class="cursor-pointer">
+                <span class="inline-flex items-center justify-center p-3 text-white bg-blue-500 rounded-full shadow-lg hover:bg-blue-600 transition duration-150" title="Upload CSV or Excel file">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                </span>
+                <input type="file" id="data-file" accept=".csv, .xlsx, .xls" class="hidden">
+            </label>
+
+            <!-- Text Input -->
+            <input type="text" id="user-input" placeholder="Type your data cleansing request here..."
+                   class="flex-grow p-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+
+            <!-- Send Button -->
+            <button onclick="sendMessage()"
+                    class="inline-flex items-center justify-center p-3 text-white bg-indigo-600 rounded-full shadow-lg hover:bg-indigo-700 transition duration-150" title="Send Request">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <script type="text/javascript">
+        window.csrfToken = "{{ csrf_token() }}";
+    </script>
+    <!-- Include JavaScript -->
+    <script src="{{ url_for('static', filename='js/agent_script.js') }}"></script>
+</body>
+</html>

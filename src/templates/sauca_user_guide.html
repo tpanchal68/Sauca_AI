@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}User Guide - Śauca.AI{% endblock %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">Platform User Guide</h2>
+        <p class="text-secondary mt-1">Mastering the End-to-End Data Lifecycle in Śauca.AI.</p>
+    </header>
+
+    <!-- Section: Philosophy & Value Proposition -->
+    <section class="mb-5 p-4 rounded-3 bg-dark bg-opacity-50 border border-secondary">
+        <h3 class="h5 fw-semibold text-info mb-3">Our Philosophy: Bridging the "Access Gap"</h3>
+        <p class="text-secondary small">
+            Śauca.AI is designed to transform fragmented <strong>"Shadow IT"</strong> workflows into governed, modular corporate assets. By centralizing local scripts into a unified ecosystem, the platform ensures that data exploration and machine learning remain reproducible, scalable, and secure.
+        </p>
+        <div class="row g-3 mt-2">
+            <div class="col-md-4">
+                <div class="small text-light"><i class="bi bi-shield-check text-info me-2"></i><strong>Governed Workflows</strong></div>
+                <p class="text-secondary x-small mb-0">Replace local scripts with permanent, version-controlled pipelines.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-light"><i class="bi bi-diagram-3 text-info me-2"></i><strong>Modular Architecture</strong></div>
+                <p class="text-secondary x-small mb-0">Strict <code>src</code> directory standards for professional environment purity.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="small text-light"><i class="bi bi-cpu text-info me-2"></i><strong>MVP Status</strong></div>
+                <p class="text-secondary x-small mb-0">Initial release (v0.1.0-alpha) focusing on core end-to-end data lifecycles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 0: System Health & Environment -->
+    <section class="p-4 rounded-3 bg-dark border border-info mb-5">
+        <h3 class="h5 fw-semibold text-info mb-3"><i class="bi bi-cpu me-2"></i>System Health & Requirements</h3>
+        <p class="text-secondary small">
+            To ensure stability and prevent dependency conflicts, this platform is strictly validated for:
+        </p>
+        <ul class="text-light small">
+            <li><strong>Verified Runtime:</strong> Python 3.12.10.</li>
+            <li><strong>Critical Install Order:</strong> Core Requirements &rarr; SHAP &rarr; NumPy 1.26.4 (Downgrade).</li>
+            <li><strong>Architecture:</strong> Modular <code>src</code> directory standard (replacing standard <code>/app</code> patterns).</li>
+        </ul>
+    </section>
+
+    <!-- Section 1: DataPipe -->
+    <section class="mb-5">
+        <h3 class="h4 fw-semibold text-white mb-3">1. DataPipe (Purification Engine)</h3>
+        <p class="text-secondary small">
+            The intent of this module is to allow users to perform data cleansing and transformation without writing code.
+        </p>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Iterative Cleansing</h4>
+                    <p class="small text-secondary mb-0">Perform 1 to $n$ rounds of cleansing. The application provides initial analysis and suggests rules, allowing you to preview sample data after each round.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Persistent Pipelines</h4>
+                    <p class="small text-secondary mb-0">Save rules for subsequent use. When linked to ML or Visualization modules, all rules are applied automatically in real-time. Pipelines can be released as <strong>Private</strong> or <strong>Public</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Data Science -->
+    <section class="mb-5">
+        <h3 class="h4 fw-semibold text-white mb-3">2. Data Science (Model Lifecycle)</h3>
+        <p class="text-secondary small">Build, manage, and deploy machine learning models through a governed, no-code interface.</p>
+
+        <div class="accordion accordion-flush border border-secondary rounded" id="dsAccordion">
+            <!-- Step 1: Ingestion -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepIngest">
+                        Step 1: Ingestion & Real-Time Transformation
+                    </button>
+                </h2>
+                <div id="stepIngest" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Select "Start Ingestion" and choose a DataPipe. The system pulls raw data and applies all stored transformation rules instantly for a real-time preview.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Configuration -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepBuild">
+                        Step 2: Model Build & Intelligence
+                    </button>
+                </h2>
+                <div id="stepBuild" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <ul class="ps-3">
+                            <li><strong>Learning Types:</strong> Select from Supervised, Unsupervised, Time Series, Deep Learning, or Causal Inference.</li>
+                            <li><strong>Resource Advisor:</strong> Review <strong>Memory Intensity</strong> and <strong>Correlation Probability</strong> indicators to guide feature selection.</li>
+                            <li><strong>Partitioning:</strong> Define splits (Default: 70% Train, 15% Val, 15% Test).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Analysis -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepResult">
+                        Step 3: Training & Performance Scorecard
+                    </button>
+                </h2>
+                <div id="stepResult" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        Track progress via the live status bar. Upon completion, review the performance scorecard, model health drivers, and training time breakdown. Results can be exported as a formal report.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Governance & Release -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepRelease">
+                        Step 4: Leaderboard & Release Center
+                    </button>
+                </h2>
+                <div id="stepRelease" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <ul class="ps-3">
+                            <li><strong>Leaderboard:</strong> Compare classification and regression models side-by-side using key statistics to identify the "Champion" model.</li>
+                            <li><strong>Release Center:</strong> Click "Open Release Center" from the Model Release card. Select your <code>model_id</code> and click <strong>Apply Production Changes</strong> to enable inference.</li>
+                            <li><strong>Management:</strong> Review build-time details or <strong>delete</strong> obsolete experimental models to maintain environment purity.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Operations & Automated Scheduling -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#stepOps">
+                        Step 5: Manual & Scheduled Inference
+                    </button>
+                </h2>
+                <div id="stepOps" class="accordion-collapse collapse" data-bs-parent="#dsAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <p>Inference is strictly limited to <strong>Production-released</strong> models.</p>
+                        <ul class="ps-3">
+                            <li><strong>Manual Run:</strong> Select a released model and click <strong>Run Inference</strong>. Wait for the <code>PROCESSING</code> status to complete to view record-level predictions.</li>
+                            <li><strong>Prediction Scheduler:</strong> Configure automated jobs by defining a name, <strong>Cron schedule</strong>, alert threshold, and email address.</li>
+                            <li><strong>Auto-Notification:</strong> The system will automatically notify users via email if the specified alert threshold is crossed during a scheduled run.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Data Visualization -->
+    <section class="mb-5">
+        <h3 class="h4 fw-semibold text-white mb-3">3. Data Visualization (Unified Lens)</h3>
+        <p class="text-secondary small">
+            Transform complex datasets into actionable insights using a high-performance, interactive dashboarding engine designed for deep data exploration.
+        </p>
+
+        <!-- Subsection A: Layout Strategy -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Dynamic Exploration</h4>
+                    <p class="small text-secondary mb-0">Navigate through variables using <strong>RangeSliders</strong> and <strong>MultiSelect</strong> widgets. The client-side engine filters thousands of records instantly, allowing for real-time hypothesis testing.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary h-100">
+                    <h4 class="h6 fw-bold text-info">Intelligent Mapping</h4>
+                    <p class="small text-secondary mb-0">The platform automatically detects data types to apply the correct visual strategy—from continuous time-series trends to categorical distributions and statistical summaries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subsection B: Widget Guide -->
+        <div class="accordion accordion-flush border border-secondary rounded" id="vizAccordion">
+            <!-- Interactivity -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#vizInteractivity">
+                        Interactive Controls & Visual Feedback
+                    </button>
+                </h2>
+                <div id="vizInteractivity" class="accordion-collapse collapse" data-bs-parent="#vizAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <ul class="ps-3">
+                            <li><strong>Dynamic Color Mapping:</strong> Use the <em>Overlay Select</em> to re-color plots by different dimensions, instantly revealing hidden clusters or groupings.</li>
+                            <li><strong>Contextual Hover:</strong> Access precise data values and metadata by hovering over any visual element.</li>
+                            <li><strong>State Management:</strong> Use the built-in toolbar to zoom, pan, or reset the view to its original configuration.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="accordion-item bg-dark">
+                <h2 class="accordion-header">
+                    <button class="accordion-button bg-transparent text-white collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#vizTable">
+                        Linked Analysis & Summaries
+                    </button>
+                </h2>
+                <div id="vizTable" class="accordion-collapse collapse" data-bs-parent="#vizAccordion">
+                    <div class="accordion-body text-secondary small">
+                        <p>Visuals are deeply integrated with the underlying data structure via a two-way synchronization:</p>
+                        <ul class="ps-3">
+                            <li><strong>Interactive Synchronization:</strong> Highlighting rows in the data table automatically emphasizes the corresponding data points across all active plots.</li>
+                            <li><strong>Live Statistical Summary:</strong> A dedicated panel provides instant descriptive statistics (sums, averages, counts) based on your active filters.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="mt-5 pt-3 border-top border-secondary text-center">
+        <p class="text-secondary small">© 2026 Śauca.AI — Developed by Tejash Panchal.</p>
+    </footer>
+{% endblock content %}

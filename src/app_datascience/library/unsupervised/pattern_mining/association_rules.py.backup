@@ -1,0 +1,128 @@
+import pandas as pd
+import numpy as np
+from mlxtend.frequent_patterns import apriori, fpgrowth, association_rules
+
+from src.app_datascience.library.wrappers.base_uns_wrapper import BaseUnsupervisedWrapper
+
+metadata = {
+    'name': 'Market Basket Analysis',
+    'family': 'Pattern Mining',
+    'description': 'Frequent itemset generation and association rule discovery (Support, Confidence, Lift) using the Apriori algorithm.'
+}
+
+
+class AssociationRulesWrapper(BaseUnsupervisedWrapper):
+    """
+    Standardized Pattern Mining engine for Association Rules.
+    Inherits data loading and universal interface from BaseUnsupervisedWrapper.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.task = 'unsupervised'  # Ensures correct evaluation metrics
+        self.engine = 'frequent_itemsets'
+        self.results_df = None
+
+    def _get_registry(self, rs: int):
+        """
+        Define association rule algorithms (Apriori, FP-Growth).
+        """
+        return {
+            'apriori': apriori,
+            'fpgrowth': fpgrowth
+        }
+
+    def run(self, X, min_support=0.01, min_threshold=0.5, metric='lift', algorithm='apriori', **kwargs):
+        """
+        Executes the Market Basket Analysis pipeline.
+        Fixes errors related to dict payloads, numpy arrays (.dtypes), and empty results.
+        """
+        try:
+            # 1. Handle cases where X is a dictionary payload (Fixes 'dict' has no attribute 'shape')
+            if isinstance(X, dict):
+                if 'data' in X:
+                    X = X['data']
+                elif 'X' in X:
+                    X = X['X']
+                else:
+                    X = pd.DataFrame([X])
+
+            # 2. Restore DataFrame if X is a NumPy array to fix '.dtypes' error
+            if not isinstance(X, pd.DataFrame):
+                cols = getattr(self, 'feature_names', [f'item_{i}' for i in range(X.shape[1])])
+                X = pd.DataFrame(X, columns=cols)
+
+            # 3. Ensure data is boolean (required by mlxtend >= 0.17.0)
+            if not X.empty and not X.iloc[0].dtype == bool:
+                X = X.astype(bool)
+
+            if X.empty:
+                self.results_df = pd.DataFrame()
+                return self.results_df
+
+            # 4. Generate Frequent Itemsets
+            registry = self._get_registry(kwargs.get('random_state', 42))
+            algo_func = registry.get(algorithm, apriori)
+            frequent_itemsets = algo_func(X, min_support=min_support, use_colnames=True)
+
+            # SAFETY GATE: If no itemsets found, stop (Prevents index length mismatch)
+            if frequent_itemsets.empty:
+                self.results_df = pd.DataFrame()
+                return self.results_df
+
+            # 5. Generate Association Rules
+            rules = association_rules(frequent_itemsets, metric=metric, min_threshold=min_threshold)
+
+            # SAFETY GATE: If no rules found, stop
+            if rules.empty:
+                self.results_df = pd.DataFrame()
+                return self.results_df
+
+            self.results_df = rules
+            return self.results_df
+
+        except Exception as e:
+            print(f'Error in Market Basket run: {str(e)}')
+            self.results_df = None
+            raise e
+
+    def evaluate(self, X: pd.DataFrame, y: pd.Series = None) -> dict:
+        """
+        Custom evaluation for Association Rules to bypass the .predict() crash.
+        Handles empty rule sets to prevent UI errors.
+        """
+        results = {
+            'status': 'Success',
+            'engine': self.engine,
+            'task': self.task,
+            'n_rules': 0,
+            'accuracy': 0,
+        }
+
+        try:
+            if hasattr(self, 'results_df') and self.results_df is not None and not self.results_df.empty:
+                results['n_rules'] = len(self.results_df)
+
+                # Create a UI-friendly table of the TOP rules found
+                results['sample_results'] = self.results_df.head(10).to_html(
+                    classes='table table-dark table-sm table-hover table-borderless text-white small',
+                    index=False,
+                    border=0,
+                    justify='left'
+                )
+
+                if 'lift' in self.results_df.columns:
+                    results['accuracy'] = float(self.results_df['lift'].mean())
+            else:
+                results[
+                    'sample_results'] = "<p class='text-warning'>No association rules found with the current parameters.</p>"
+
+            results['explanation_plot'] = None
+            results['feature_importance'] = {}
+            results['audit_plots'] = {}
+
+        except Exception as e:
+            results['status'] = 'Error'
+            results['message'] = f'Evaluation failed: {str(e)}'
+
+        return results

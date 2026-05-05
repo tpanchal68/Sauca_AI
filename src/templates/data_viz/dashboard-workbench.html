@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold" style="color: var(--color-dashboard);">Dashboard & Visualization</h2>
+        <p class="text-secondary mt-1">Access, create, and share key performance indicator dashboards.</p>
+    </header>
+
+    <section class="row g-4 workbench-section p-4 rounded-3 workbench-dashboard">
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">Create Dashboard</h3>
+                    <p class="card-text text-secondary small mb-4">Create visualizations from data sources.</p>
+                    <a href="{{ url_for('data_viz_bp.app_viz_data_ingest') }}" class="btn btn-dashboard shadow-sm">Start Dashboard Creation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">Manage Dashboards</h3>
+                    <p class="card-text text-secondary small mb-4">Quickly access a list of all existing dashboards, reports, and team visualizations.</p>
+                    <a href="#" class="btn btn-dashboard shadow-sm">Browse Dashboards</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 workbench-card card-dashboard-hover shadow-lg">
+                <div class="card-body">
+                    <h3 class="card-title h5 mb-2 card-title-dashboard">Share & Export</h3>
+                    <p class="card-text text-secondary small mb-4">Share Dashboards and manage user access permissions.</p>
+                    <a href="#" class="btn btn-dashboard shadow-sm">Manage Sharing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

@@ -1,0 +1,603 @@
+/* Custom Variables for Color Palette */
+:root {
+    --color-vibrant-success: #10b981;   /* Tailwind Green-500, brighter than default Bootstrap green */
+    --color-analyze: #48bb78;           /* Green (Success) */
+    --color-build: #60a5fa;             /* Softer Light Blue/Cyan for Primary/Headers */
+    --color-infer: #f59e0b;             /* Amber (Warning) */
+    --color-pipe: #0ea5e9;              /* Sky Blue for Data Pipe */
+    --color-dashboard: #8b5cf6;         /* Violet/Purple for Dashboard */
+    --color-main-content-bg: #232a35;
+}
+
+/* Custom Styles for Dark Theme and Layout */
+body {
+    background-color: #1a202c; /* Dark background */
+    color: #f7fafc; /* Light text */
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* --- Global Header Styling --- */
+/* Targets the H2 for the Workbench title and H3 for the Main Content title */
+h2.fw-semibold, h3.fw-semibold {
+    font-weight: 900 !important;
+    color: var(--color-build) !important;
+}
+
+/* --- Sidebar Header Styling --- */
+/* Sidebar Main Title (Śauca.AI) */
+.sidebar-title {
+    color: var(--color-build) !important;
+    font-weight: 900 !important;
+}
+
+/* Custom Sidebar Styling */
+.sidebar {
+    width: 240px;
+    background-color: #2d3748;
+    position: fixed;
+    height: 100%;
+    z-index: 1030;
+    transition: all 0.3s;
+    transform: translateX(-100%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* FIX: Ensure Dropdown Menu is on Top of other navigation links AND wide enough */
+.dropdown {
+    z-index: 1040;
+}
+.dropdown-menu {
+    /* Ensures the menu itself is on top of other content */
+    z-index: 1045 !important;
+    /* *** NEW: Adjust width to cover the full padded sidebar content area *** */
+    width: calc(100% - 3rem) !important;
+    left: 1.5rem !important;
+}
+/* ----------------------------------------------------------------- */
+
+@media (min-width: 992px) { /* lg breakpoint */
+    .sidebar {
+        transform: translateX(0);
+    }
+    .content-area {
+        margin-left: 280px;
+    }
+}
+
+/* Active sidebar when shown on mobile */
+.sidebar.show {
+    transform: translateX(0);
+}
+
+/* Nav Item Styling: Make main links bold and vibrant blue by default */
+.nav-link.main-link {
+    color: var(--color-build); /* Vibrant Color */
+    font-weight: 700; /* Bold text */
+    border-radius: .5rem;
+    transition: background-color 0.15s ease-in-out;
+}
+.nav-link.main-link:hover,
+.nav-link.utility-link:hover { /* Added utility link hover */
+    background-color: #4a5568;
+    color: white;
+}
+.nav-link.main-link.active {
+    color: white !important;
+}
+
+/* Utility Links (Help, Login, Settings) Styling */
+.nav-link.utility-link {
+    color: #a0aec0; /* Subtler gray color */
+    font-weight: 500; /* Medium weight */
+    border-radius: .5rem;
+    transition: background-color 0.15s ease-in-out;
+    padding: 0.5rem 1rem; /* Added padding consistency */
+}
+.nav-link.utility-link i {
+    color: #a0aec0 !important;
+}
+.nav-link.utility-link:hover i {
+    color: white !important;
+}
+
+/* Icon Rotation for Open State */
+.nav-link.main-link[aria-expanded="true"] .collapse-icon {
+    transform: rotate(90deg);
+}
+.collapse-icon {
+    transition: transform 0.3s ease;
+}
+
+/* Sub-menu styling */
+.sub-menu a {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    color: #a0aec0;
+    border-radius: .5rem;
+}
+.sub-menu a:hover {
+    background-color: #4a5568;
+    color: white;
+}
+
+/* Workbench Card Styling */
+.workbench-card {
+    background-color: #232a35 !important;
+    border: 1px solid #4a5568 !important;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+/* Heading Enhancement (Dynamic based on section) */
+.workbench-card .card-title-analyze { color: var(--color-analyze) !important; font-weight: 700; }
+.workbench-card .card-title-pipe { color: var(--color-pipe) !important; font-weight: 700; }
+.workbench-card .card-title-dashboard { color: var(--color-dashboard) !important; font-weight: 700; }
+
+
+/* Button Enhancement (Vibrant Green) */
+.btn-success {
+    --bs-btn-bg: var(--color-vibrant-success);
+    --bs-btn-border-color: var(--color-vibrant-success);
+    --bs-btn-hover-bg: #059669;
+    --bs-btn-hover-border-color: #059669;
+    --bs-btn-active-bg: #047857;
+    --bs-btn-active-border-color: #047857;
+}
+
+/* Button Enhancement (Pipe Blue) */
+.btn-pipe {
+    --bs-btn-bg: var(--color-pipe);
+    --bs-btn-border-color: var(--color-pipe);
+    --bs-btn-hover-bg: #0c88c7;
+    --bs-btn-hover-border-color: #0c88c7;
+    --bs-btn-active-bg: #0a6ca3;
+    --bs-btn-active-border-color: #0a6ca3;
+}
+
+/* Button Enhancement (Dashboard Violet/Purple) */
+.btn-dashboard {
+    --bs-btn-bg: var(--color-dashboard);
+    --bs-btn-border-color: var(--color-dashboard);
+    --bs-btn-hover-bg: #7c3aed;
+    --bs-btn-hover-border-color: #7c3aed;
+    --bs-btn-active-bg: #6d28d9;
+    --bs-btn-active-border-color: #6d28d9;
+}
+
+
+/* --- Distinct Hover Effects for Each Card --- */
+
+.workbench-card:hover {
+    transform: translateY(-2px);
+}
+
+/* 1. Analyze Data (Green Border) */
+.card-analyze-hover:hover {
+    border: 3px solid var(--color-analyze) !important;
+    box-shadow: 0 0 18px rgba(72, 187, 120, 0.5);
+}
+
+/* 2. Build Model (Light Blue Border) */
+.card-build-hover:hover {
+    border: 3px solid var(--color-build) !important;
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.5);
+}
+
+/* 3. Infer/Predict (Amber Border) */
+.card-infer-hover:hover {
+    border: 3px solid var(--color-infer) !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+}
+
+/* 4. Data Pipe (Sky Blue Border) */
+.card-pipe-hover:hover {
+    border: 3px solid var(--color-pipe) !important;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.5);
+}
+
+/* 5. Dashboard (Violet Border) */
+.card-dashboard-hover:hover {
+    border: 3px solid var(--color-dashboard) !important;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.5);
+}
+
+.italic { font-style: italic; }
+.border-info { border-color: #0dcaf0 !important; }
+
+/* Unified Card Style for Rules */
+.rule-card {
+    background-color: #2d3748 !important; /* Standard Card Dark Gray */
+    border: 1px solid #4a5568 !important; /* Subtle border from your variables */
+    border-left: 4px solid var(--color-pipe) !important; /* Sky Blue accent */
+}
+
+/* Subtle mapping row style */
+.mapping-row {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 8px;
+}
+
+/* Initial Trash Icon Refinement */
+.btn-trash-initial {
+    color: #a0aec0 !important; /* Utility gray */
+    transition: color 0.2s ease-in-out;
+}
+
+.btn-trash-initial:hover {
+    color: #ef4444 !important; /* Standard destructive red on hover */
+}
+
+/* Clean Form Inputs to match your DataTables style */
+.rule-card .form-control-sm,
+.rule-card .form-select-sm {
+    background-color: #1a202c !important; /* Matching your body background */
+    color: #f7fafc !important;
+    border: 1px solid #4a5568 !important;
+}
+
+.rule-card .form-control-sm:focus {
+    border-color: var(--color-pipe) !important;
+    box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25) !important;
+}
+
+.rule-card .form-text {
+    color: #a0a0a0 !important; /* A light grey that stands out against dark cards */
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+/* Custom styling for the multiple select to make it readable */
+.select-multi-custom {
+    background-color: #1a202c !important;
+    color: #f7fafc !important;
+    border: 1px solid #4a5568 !important;
+    padding: 5px;
+}
+
+/* Styling the actual options inside the multiple select */
+.select-multi-custom option {
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+}
+
+/* High contrast for selected items using your --color-pipe blue */
+.select-multi-custom option:checked {
+    background-color: var(--color-pipe) !important;
+    color: white !important;
+    box-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+}
+
+.select-multi-custom option:hover {
+    background-color: #2d3748;
+}
+
+/* --- Main Content Area Styling --- */
+.main-content-placeholder {
+    background-color: var(--color-main-content-bg) !important;
+    transition: all 0.5s ease-in-out;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Customizing the main content area highlight based on the active module */
+.workbench-ds .workbench-section {
+    border: 3px solid var(--color-build) !important;
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.5);
+}
+.workbench-pipe .workbench-section {
+    border: 3px solid var(--color-pipe) !important;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.5);
+}
+.workbench-dashboard .workbench-section {
+    border: 3px solid var(--color-dashboard) !important;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.5);
+}
+
+.simulated-alert {
+    background-color: #4a5568 !important;
+    color: #a0aec0 !important; /* This is the color we are using for table data */
+    border-left: 5px solid #4299e1;
+}
+
+/* Dashboard Visualization Styling */
+.dashboard-viz-card {
+    background-color: #2d3748 !important;
+    border: 1px solid #4a5568 !important;
+    min-height: 200px;
+}
+
+/* --- Agentic Bubble Styling (NEW) --- */
+
+/* Container fixed to bottom right */
+#agentic-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1050; /* Above typical Bootstrap modals */
+}
+
+/* Toggle button styling - FOR PERFECT CIRCLE */
+#chat-toggle-button {
+    width: 80px; /* Increased for size */
+    height: 80px; /* Must match width for circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem; /* Adjusted for larger size */
+    cursor: pointer;
+    background-color: var(--color-build); /* Use your primary build color */
+    border-color: var(--color-build);
+    border-radius: 50%; /* This forces the circle shape */
+    transition: all 0.2s;
+    padding: 0; /* Remove default button padding */
+}
+
+#chat-toggle-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.3) !important;
+}
+
+/* Chat window styling */
+.chat-window {
+    width: 400px; /* Increased width */
+    height: 550px; /* Adjusted height */
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px; /* Space between window and toggle button */
+    border-radius: 12px;
+    background-color: #ffffff; /* Light background for chat content */
+    color: #2d3748; /* Dark text for chat content */
+    border: 1px solid #dee2e6;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.3) !important;
+}
+
+.chat-header {
+    background-color: var(--color-build);
+    color: white;
+    padding: 1rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Messages container - NOTE: Renamed to #messages in your HTML, not #helpbot-messages */
+#messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #ffffff;
+    padding: 10px;
+}
+
+.message-bubble {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 90%;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.user-message .message-bubble { /* Target the bubble inside the user message div */
+    margin-left: auto;
+    background-color: #d1e7dd; /* Light green/success for user */
+    color: #0f5132;
+    border-bottom-right-radius: 4px;
+}
+
+.agent-message .message-bubble { /* Target the bubble inside the agent message div */
+    margin-right: auto;
+    background-color: #e9ecef; /* Light gray for bot */
+    color: #495057;
+    border-bottom-left-radius: 4px;
+}
+
+/* Scrollbar for message container (Webkit only) */
+#messages::-webkit-scrollbar {
+    width: 6px;
+}
+#messages::-webkit-scrollbar-thumb {
+    background-color: #ced4da;
+    border-radius: 3px;
+}
+
+/* Input Area and Review Container Adjustments for Light Theme */
+.chat-input-area {
+    background-color: #f8f9fa; /* Very light gray */
+}
+
+#review-container {
+    /* Revert background to light for the review warning */
+    background-color: #fff3cd !important;
+}
+#review-container p {
+    color: #664d03 !important; /* Dark text for warning */
+}
+#review-rules {
+    /* Make rules text readable on light background */
+    background-color: #ffffff !important;
+    border: 1px solid #ffecb5 !important;
+    color: #212529 !important;
+}
+
+/* --- DataTables Styling for Dark Theme Integration --- */
+
+/* 1. Base Wrapper and Background */
+div.dataTables_wrapper {
+    color: #f7fafc;
+}
+
+/* 2. Header and Footer (Pagination/Info area) */
+.dataTables_wrapper .row:first-child,
+.dataTables_wrapper .row:last-child {
+    background-color: #2d3748;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    color: #a0aec0;
+    margin-bottom: 0.5rem;
+}
+
+/* 3. Table Header (thead) */
+#resultDf thead {
+    background-color: var(--color-pipe);
+}
+
+/* ADD THIS SPECIFIC RULE to hide the ghost header */
+.dataTables_scrollBody thead {
+    visibility: hidden !important;
+    height: 0 !important;
+}
+
+.dataTables_scrollBody thead th {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border: none !important;
+}
+
+/* 4. Table Body (tbody) - FIX: Explicitly set soft light color for cell contents */
+#resultDf.table-striped > tbody > tr > * {
+    color: #a0aec0 !important; /* ENFORCED SOFT LIGHT TEXT COLOR (from simulated-alert) */
+}
+
+/* Override default DataTables/Bootstrap striping */
+#resultDf.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #2d3748; /* Darker than main content for contrast */
+}
+#resultDf.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: var(--color-main-content-bg); /* Matches main content */
+}
+#resultDf tbody tr:hover > * {
+    background-color: #4a5568 !important; /* Matches sidebar/nav hover for interaction cue */
+    cursor: pointer;
+}
+
+/* 5. Fixed Columns/Fixed Header Integration - ENFORCED STYLING */
+
+/* Fixed Header (scrolling) */
+div.dt-scroll-head thead th {
+    background-color: var(--color-pipe) !important; /* ENFORCE ACCENT BACKGROUND */
+    color: white !important; /* ENFORCE WHITE TEXT */
+    font-weight: 700;
+}
+
+/* Fixed Columns Header (left and right) */
+.dtfc-fixed-left table.dataTable thead th,
+.dtfc-fixed-right table.dataTable thead th {
+    background-color: var(--color-pipe) !important; /* ENFORCE ACCENT BACKGROUND */
+    color: white !important; /* ENFORCE WHITE TEXT */
+}
+
+/* Fixed Columns Body cells - ensure they match the alternating body colors AND soft light text color */
+.dtfc-fixed-left table.dataTable tbody tr td,
+.dtfc-fixed-right table.dataTable tbody tr td {
+    color: #a0aec0 !important; /* ENFORCE SOFT LIGHT TEXT COLOR (from simulated-alert) */
+}
+.dtfc-fixed-left table.dataTable tbody tr:nth-of-type(odd) td,
+.dtfc-fixed-right table.dataTable tbody tr:nth-of-type(odd) td {
+    background-color: #2d3748 !important;
+}
+.dtfc-fixed-left table.dataTable tbody tr:nth-of-type(even) td,
+.dtfc-fixed-right table.dataTable tbody tr:nth-of-type(even) td {
+    background-color: var(--color-main-content-bg) !important;
+}
+
+
+/* 6. Buttons Styling */
+div.dt-buttons .dt-button {
+    /* Use the btn-pipe variable style */
+    background-color: var(--color-pipe);
+    border-color: var(--color-pipe);
+    color: white;
+    transition: all 0.2s;
+    margin-right: 0.25rem;
+    /* Match the btn-pipe hover effect */
+    --bs-btn-hover-bg: #0c88c7;
+    --bs-btn-hover-border-color: #0c88c7;
+}
+
+/* 7. Search/Filter Input Focus */
+.dataTables_filter input,
+.dataTables_length select {
+    background-color: #1a202c; /* Matches body background */
+    color: #f7fafc;
+    border: 1px solid #4a5568; /* Subtle border */
+}
+.dataTables_filter input:focus,
+.dataTables_length select:focus {
+    border-color: var(--color-pipe); /* Highlight focus with accent color */
+    box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.25); /* Pipe color with transparency */
+    background-color: #2d3748;
+}
+
+/* 8. Pagination Active/Hover State */
+.page-item .page-link {
+    background-color: #2d3748 !important;
+    color: #f7fafc !important;
+    border-color: #4a5568 !important;
+}
+.page-item.active .page-link {
+    background-color: var(--color-pipe) !important;
+    border-color: var(--color-pipe) !important;
+    color: white !important;
+}
+.page-item .page-link:hover {
+    color: var(--color-pipe) !important;
+}
+
+/* Ensure badges in the leaderboard have visible text */
+.table-dark .badge {
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+}
+
+/* Force high-visibility for badges inside dark tables */
+.table-dark span.badge.text-primary {
+    color: var(--color-build) !important; /* #60a5fa */
+    border-color: var(--color-build) !important;
+    background-color: transparent !important;
+}
+
+.table-dark span.badge.text-info {
+    color: var(--color-pipe) !important; /* #0ea5e9 */
+    border-color: var(--color-pipe) !important;
+    background-color: transparent !important;
+}
+
+/* Ensure the text is never black inside these badges */
+.badge.text-dark, .text-dark {
+    color: inherit !important;
+}
+
+/* Target all standard text inputs and select dropdowns for app-viz */
+.form-control,
+.form-select {
+    /* Reduce vertical padding for a thinner look (Bootstrap default is 0.375rem 0.75rem) */
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    /* Reduce font size slightly for a cleaner look */
+    font-size: 0.875rem; /* ~14px */
+    /* Ensure the height is small and consistent */
+    height: 1.8rem;
+}
+
+/* Specific styling for SelectMultipleField to keep it small but visible */
+select[multiple].form-select {
+    /* Override the fixed height for multi-selects to show multiple lines */
+    height: 60px !important; /* Condenses the field further than the previous 75px */
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+}
+
+/* Adjust label vertical spacing to align better with condensed inputs */
+.form-label {
+    margin-bottom: 0.1rem;
+    font-size: 0.875rem;
+}
+
+/* NEW: Reduce the size of the Step Navigation Pills */
+.nav-pills .nav-link {
+    padding: 0.3rem 0.5rem; /* Reduced padding from Bootstrap default (e.g., 0.5rem 1rem) */
+    font-size: 0.8rem; /* Reduced font size */
+}

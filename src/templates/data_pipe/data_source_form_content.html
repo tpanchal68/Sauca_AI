@@ -1,0 +1,54 @@
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card p-4 shadow-lg bg-dark border-secondary">
+            <form method="POST" enctype="multipart/form-data" action="" id="data-source-form">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+                    {{ form.data_source.label(class="form-label text-light") }}
+                    {{ form.data_source(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                </div>
+
+                <div id="file-fields" class="mb-4 p-3 border border-secondary rounded" style="display: none;">
+                    <h5 class="card-title mb-3 text-info">File Upload Details</h5>
+                    {{ form.data_file.label(class="form-label text-light") }}
+                    {{ form.data_file(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                </div>
+
+                <div id="db-fields" class="mb-4 p-3 border border-secondary rounded" style="display: none;">
+                    <h5 class="card-title mb-3 text-info">Database Connection Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.db_type.label(class="form-label text-light") }}
+                            {{ form.db_type(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.table_name.label(class="form-label text-light") }}
+                            {{ form.table_name(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            {{ form.host.label(class="form-label text-light") }}
+                            {{ form.host(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.port.label(class="form-label text-light") }}
+                            {{ form.port(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                        </div>
+                    </div>
+                    {{ form.user.label(class="form-label text-light") }}
+                    {{ form.user(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+
+                    {{ form.password.label(class="form-label text-light") }}
+                    {{ form.password(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+
+                    {{ form.database.label(class="form-label text-light") }}
+                    {{ form.database(class="form-control form-control-sm bg-secondary text-light border-secondary") }}
+                </div>
+
+                {{ form.submit(class="btn btn-primary w-100 shadow-sm") }}
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="{{ url_for('data_science_bp.process_model_release') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+    <header class="pb-3 mb-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h3 fw-semibold text-success">Model Release Center</h2>
+            <p class="text-secondary mt-1">Select the production champion from available model runs.</p>
+        </div>
+        <button type="submit" class="btn btn-success fw-bold px-4 rounded-pill shadow">
+            <i class="bi bi-rocket-takeoff me-2"></i>Apply Production Changes
+        </button>
+    </header>
+
+    <div class="card workbench-card shadow-lg border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0" style="background-color: var(--color-main-content-bg); color: #a0aec0;">
+                <thead style="background-color: var(--color-pipe); color: white;">
+                    <tr>
+                        <th class="ps-4" style="width: 80px; border: none;">Select</th>
+                        <th style="border: none;">Model Run ID</th>
+                        <th style="border: none;">Dataset / Drawer</th>
+                        <th style="border: none;">Performance</th>
+                        <th style="border: none;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for model, job in entries %}
+                    <tr style="border-bottom: 1px solid #4a5568;">
+                        <td class="text-center ps-4">
+                            <input type="radio" name="selected_record_id" value="{{ model.id }}"
+                                   class="form-check-input"
+                                   {% if model.is_active %}checked{% endif %}
+                                   style="background-color: #1a202c; border-color: #4a5568;">
+                        </td>
+                        <td>
+                            <div class="fw-bold text-black">{{ model.model_run_id }}</div>
+                            <small class="text-muted">v{{ model.version }}</small>
+                        </td>
+                        <td>
+                            <span class="text-info">{{ job.table_name if job else 'Unknown' }}</span>
+                            <div class="small italic text-muted">{{ model.task_type | upper }}</div>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-success">{{ "%.4f"|format(model.primary_metric_value) }}</div>
+                            <small class="text-muted" style="font-size: 0.7rem;">{{ model.primary_metric_name }}</small>
+                        </td>
+                        <td>
+                            {% if model.is_active %}
+                                <span class="badge bg-success rounded-pill px-3">ACTIVE CHAMPION</span>
+                            {% else %}
+                                <span class="badge bg-dark text-secondary border border-secondary rounded-pill px-3">CANDIDATE</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+
+<style>
+    /* Styling for the radio button focus to match your Sky Blue --color-pipe */
+    .form-check-input:checked {
+        background-color: var(--color-pipe) !important;
+        border-color: var(--color-pipe) !important;
+    }
+    /* Ensure table hover matches your CSS hover color #4a5568 */
+    tbody tr:hover {
+        background-color: #4a5568 !important;
+    }
+    /* Specific override to ensure text-black works inside the dark table */
+    .text-black {
+        color: #000000 !important;
+    }
+</style>
+{% endblock %}

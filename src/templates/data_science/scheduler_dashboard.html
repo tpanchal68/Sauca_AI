@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <header class="pb-3 mb-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h3 fw-semibold text-success"><i class="bi bi-alarm me-2"></i>Prediction Scheduler</h2>
+            <p class="text-secondary mt-1 mb-0">Monitor and manage automated background inference tasks.</p>
+        </div>
+        <a href="{{ url_for('data_science_bp.model_inventory') }}" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Schedule from Inventory
+        </a>
+    </header>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-secondary small text-uppercase">Active Jobs</h6>
+                    <h3 class="text-white mb-0">{{ schedules|selectattr('is_active', 'equalto', True)|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark border-secondary shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-secondary small text-uppercase">Alerts (Recent)</h6>
+                    <h3 class="text-warning mb-0">{{ recent_logs|selectattr('status', 'equalto', 'ALERT_TRIGGERED')|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-header bg-transparent border-secondary py-3">
+                    <h5 class="card-title mb-0 text-white">Configured Pipelines</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead class="small text-secondary text-uppercase bg-black bg-opacity-25">
+                                <tr>
+                                    <th class="ps-4 py-3">Schedule Name</th>
+                                    <th>Frequency</th>
+                                    <th>Last Run</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for sch in schedules %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-info">{{ sch.name }}</div>
+                                        <small class="text-muted">Model: {{ sch.model_run_id }}</small>
+                                    </td>
+                                    <td><span class="badge bg-dark border border-secondary">{{ sch.cron }}</span></td>
+                                    <td>
+                                        <small class="text-white">
+                                            {{ sch.last_run_at.strftime('%m-%d %H:%M') if sch.last_run_at else '---' }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        {% if sch.is_active %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">ACTIVE</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25">PAUSED</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="btn-group btn-group-sm">
+                                            <form action="{{ url_for('data_science_bp.force_run_schedule', id=sch.id) }}" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                                <button type="submit" class="btn btn-outline-info" title="Run Now">
+                                                    <i class="bi bi-lightning-fill"></i>
+                                                </button>
+                                            </form>
+
+                                            <form action="{{ url_for('data_science_bp.toggle_schedule', id=sch.id) }}" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                                <button type="submit" class="btn btn-outline-light" title="{{ 'Pause' if sch.is_active else 'Resume' }}">
+                                                    <i class="bi {{ 'bi-pause-fill' if sch.is_active else 'bi-play-fill' }}"></i>
+                                                </button>
+                                            </form>
+
+                                            <form action="{{ url_for('data_science_bp.delete_schedule', id=sch.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this schedule and all logs?')">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                                <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% if not schedules %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-secondary">No prediction tasks scheduled.</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-header bg-transparent border-secondary py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 text-white">Execution Logs</h5>
+                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">Live</span>
+                </div>
+                <div class="card-body p-0" style="max-height: 500px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        {% for log in recent_logs %}
+                        <li class="list-group-item bg-dark border-secondary py-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="small fw-bold text-white">{{ log.schedule.name }}</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+                                </div>
+                                {% if log.status == 'SUCCESS' %}
+                                    <i class="bi bi-check-circle-fill text-success" title="Success"></i>
+                                {% elif log.status == 'ALERT_TRIGGERED' %}
+                                    <i class="bi bi-exclamation-triangle-fill text-warning" title="Threshold Exceeded"></i>
+                                {% else %}
+                                    <i class="bi bi-x-circle-fill text-danger" title="Error"></i>
+                                {% endif %}
+                            </div>
+                            <p class="mb-0 mt-2 text-secondary" style="font-size: 0.8rem; font-family: monospace;">
+                                {{ log.summary or log.error_message }}
+                            </p>
+                        </li>
+                        {% endfor %}
+                        {% if not recent_logs %}
+                        <li class="list-group-item bg-dark text-center py-4 text-secondary small">Waiting for first execution...</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

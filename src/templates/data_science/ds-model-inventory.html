@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="pb-3 mb-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="h3 fw-semibold text-success">Manage Data Science Models</h2>
+        <p class="text-secondary mt-1 mb-0">Review historical build results, manage lifecycles, and re-run experiments.</p>
+    </div>
+    <div class="btn-group shadow-sm">
+        <a href="{{ url_for('data_science_bp.scheduler_dashboard') }}" class="btn btn-outline-success">
+            <i class="bi bi-speedometer2 me-1"></i> Scheduler Dashboard
+        </a>
+        <a href="{{ url_for('data_science_bp.data_sc_creation') }}" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i> New Model
+        </a>
+    </div>
+</header>
+
+<div class="card border-0 shadow-lg" style="background-color: var(--color-main-content-bg); border: 1px solid #1e293b !important;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-secondary small text-uppercase" style="background: rgba(255,255,255,0.02);">
+                    <tr>
+                        <th class="ps-4 py-3">Run ID & Date</th>
+                        <th class="py-3">Task Type</th>
+                        <th class="py-3">Performance</th>
+                        <th class="py-3">Status</th>
+                        <th class="pe-4 py-3 text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in models %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold text-info">{{ m.model_run_id }}</div>
+                            <small class="text-muted">v{{ m.version }} • {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-dark border border-secondary text-secondary">{{ m.task_type|upper }}</span>
+                        </td>
+                        <td>
+                            <div class="text-white fw-bold">{{ "%.4f"|format(m.primary_metric_value) if m.primary_metric_value else 'N/A' }}</div>
+                            <small class="text-muted">{{ m.primary_metric_name or 'Metric' }}</small>
+                        </td>
+                        <td>
+                            {% if m.status == 'champion' %}
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1">
+                                    <i class="bi bi-patch-check-fill me-1"></i>RELEASED
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 px-2 py-1">CANDIDATE</span>
+                            {% endif %}
+                        </td>
+                        <td class="pe-4 text-end">
+                            <div class="btn-group btn-group-sm gap-1">
+
+                                {% if m.status == 'champion' %}
+                                    <a href="{{ url_for('data_science_bp.add_scheduled_job',
+                                                job_id=m.job_id,
+                                                model_run_id=m.model_run_id,
+                                                suggested_name='INF_' ~ m.job_id ~ '_' ~ m.model_run_id) }}"
+                                       class="btn btn-outline-success rounded" title="Schedule Inference">
+                                        <i class="bi bi-alarm"></i>
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-outline-secondary rounded opacity-50" title="Only released models can be scheduled" disabled>
+                                        <i class="bi bi-alarm"></i>
+                                    </button>
+                                {% endif %}
+
+                                <a href="{{ url_for('data_science_bp.view_model_detail', model_run_id=m.model_run_id) }}"
+                                   class="btn btn-outline-info rounded" title="View Results">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+
+                                <form action="{{ url_for('data_science_bp.delete_model', model_id=m.id) }}" method="POST" style="display:inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <button type="submit" class="btn btn-outline-danger rounded" onclick="return confirm('Delete model?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="pb-3 mb-4 border-bottom border-secondary">
+        <h2 class="h3 fw-semibold">Login to Agentic Platform</h2>
+        <p class="text-secondary mt-1">Access your data pipelines and machine learning workflows.</p>
+    </header>
+
+    <section class="d-flex justify-content-center">
+        <div class="card bg-secondary bg-opacity-25 shadow-lg" style="width: 100%; max-width: 400px;">
+            <div class="card-body p-4">
+                <h4 class="card-title h5 fw-bold mb-4 text-white text-center">Sign In</h4>
+
+                <form>
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label small text-secondary">Email address</label>
+                        <input type="email" class="form-control bg-dark text-white border-secondary" id="inputEmail" placeholder="you@company.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="inputPassword" class="form-label small text-secondary">Password</label>
+                        <input type="password" class="form-control bg-dark text-white border-secondary" id="inputPassword" required>
+                    </div>
+
+                    <div class="d-grid gap-2 mb-3">
+                        <button type="submit" class="btn btn-primary fw-bold">Login</button>
+                    </div>
+
+                    <div class="text-center small">
+                        <a href="#" class="text-info text-decoration-none">Forgot Password?</a>
+                    </div>
+                </form>
+
+                <hr class="text-secondary">
+
+                <div class="text-center small mt-3 text-secondary">
+                    Don't have an account? <a href="#" class="text-success text-decoration-none fw-bold">Sign Up Here</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

@@ -1,0 +1,127 @@
+# src/app_datascience/library/diagnostics/performance/model_auditor.py
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.inspection import DecisionBoundaryDisplay
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, silhouette_samples
+from src.app_datascience.library.diagnostics.visual_utils import VisualUtils
+
+
+class ModelAuditor:
+    """
+    Diagnostic tool to audit model health with UI-optimized dark-theme plots.
+    """
+
+    def __init__(self, wrapper):
+        self.wrapper = wrapper
+
+    def check_residuals(self, X, y):
+        """Regression Diagnostic: Returns a base64 string residual plot."""
+        VisualUtils.apply_dark_theme()
+        preds = self.wrapper.predict(X)
+        residuals = y - preds
+
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.scatter(preds, residuals, alpha=0.6, color='#60a5fa')
+        ax.axhline(0, color='#ef4444', linestyle='--')
+        ax.set_title("Residual Plot: Heteroscedasticity Check")
+        ax.set_xlabel("Predicted Values")
+        ax.set_ylabel("Residuals")
+
+        return VisualUtils.save_to_base64()
+
+    def check_misclassifications(self, X, y):
+        """Classification Diagnostic: Returns a base64 confusion matrix."""
+        VisualUtils.apply_dark_theme()
+        preds = self.wrapper.predict(X)
+        cm = confusion_matrix(y, preds)
+
+        fig, ax = plt.subplots(figsize=(8, 6))
+        # FIX: Explicitly use the 'ax' in the plot method
+        disp = ConfusionMatrixDisplay(confusion_matrix=cm)
+        disp.plot(ax=ax, cmap='magma', colorbar=False)
+
+        ax.set_title("Confusion Matrix Audit")
+        return VisualUtils.save_to_base64()
+
+    def check_cluster_quality(self, X, labels):
+        """Unsupervised Diagnostic: Generates a Silhouette Plot."""
+        VisualUtils.apply_dark_theme()
+        try:
+            n_clusters = len(np.unique(labels))
+            silhouette_vals = silhouette_samples(X, labels)
+
+            fig, ax = plt.subplots(figsize=(10, 6))
+            y_lower = 10
+
+            for i in range(n_clusters):
+                cluster_vals = silhouette_vals[labels == i]
+                cluster_vals.sort()
+
+                size_cluster_i = cluster_vals.shape[0]
+                y_upper = y_lower + size_cluster_i
+
+                color = plt.cm.nipy_spectral(float(i) / n_clusters)
+                ax.fill_betweenx(np.arange(y_lower, y_upper), 0, cluster_vals,
+                                 facecolor=color, edgecolor=color, alpha=0.7)
+
+                ax.text(-0.05, y_lower + 0.5 * size_cluster_i, str(i))
+                y_lower = y_upper + 10
+
+            ax.set_title("Silhouette Analysis for Clustering Quality")
+            avg_score = np.mean(silhouette_vals)
+            ax.axvline(x=avg_score, color="red", linestyle="--")
+
+            return VisualUtils.save_to_base64()
+        except Exception:
+            return None
+
+    def check_anomaly_boundaries(self, X, model):
+        """Anomaly Diagnostic: Visualizes the decision frontier (Inlier vs Outlier)."""
+        VisualUtils.apply_dark_theme()
+        try:
+            fig, ax = plt.subplots(figsize=(8, 6))
+
+            # 1. Create the display object
+            disp = DecisionBoundaryDisplay.from_estimator(
+                model,
+                X,
+                response_method="predict",
+                alpha=0.3,
+                ax=ax,
+                cmap='RdBu'
+            )
+
+            # 2. Scatter the actual data points
+            scatter = ax.scatter(
+                X[:, 0],
+                X[:, 1],
+                c=model.predict(X),
+                cmap='coolwarm',
+                edgecolors='k',
+                s=20
+            )
+
+            # 3. Utilizing 'disp' and 'scatter' to sync legend and titles
+            handles, labels = scatter.legend_elements()
+            label_map = {"-1": "Outlier (Anomaly)", "1": "Inlier (Normal)"}
+            clean_labels = [label_map.get(l.strip('$\\mathdefault{}'), "Unknown") for l in labels]
+
+            disp.ax_.legend(handles, clean_labels, loc="upper right", title="Detections")
+            disp.ax_.set_title("Anomaly Decision Frontier")
+
+            # Ensure plot limits are tightly wrapped
+            ax.set_xlim(X[:, 0].min() - 0.5, X[:, 0].max() + 0.5)
+            ax.set_ylim(X[:, 1].min() - 0.5, X[:, 1].max() + 0.5)
+
+            plt.tight_layout()
+            return VisualUtils.save_to_base64()
+        except Exception as e:
+            print(f"Boundary Plot Error: {e}")
+            return None
+
+
+    def detect_leakage(self, train_df, test_df):
+        """Data Integrity: Checks for overlapping rows between splits."""
+        overlap = pd.merge(train_df, test_df, how='inner')
+        return len(overlap) > 0

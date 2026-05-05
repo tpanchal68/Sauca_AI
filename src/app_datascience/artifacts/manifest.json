@@ -1,0 +1,511 @@
+{
+    "last_updated": "2026-01-14",
+    "drawers": [
+        {
+            "id": "causal_inference",
+            "name": "Causal Inference",
+            "icon": "bi-node-plus",
+            "sub_drawers": [
+                {
+                    "id": "structural_models",
+                    "name": "Structural Models",
+                    "functional_groups": [
+                        {
+                            "group_name": "Heterogeneous Effects",
+                            "models": [
+                                {
+                                    "id": "meta_learners",
+                                    "name": "Causal Meta-Learners",
+                                    "class_name": "CausalMetaLearnerWrapper",
+                                    "description": "Estimates Conditional Average Treatment Effects (CATE) using S, T, and X-Learner frameworks via EconML.  What happens to Y if I change T (Treatment)? Algorithms included are TLearner, XLearner, SLearner. Both, T and Y numerical columns.",
+                                    "wrapper_module": "src.app_datascience.library.causal_inference.structural_models.meta_learners"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "deep_learning",
+            "name": "Deep Learning",
+            "icon": "bi-layers-half",
+            "sub_drawers": [
+                {
+                    "id": "classification",
+                    "name": "Classification",
+                    "functional_groups": [
+                        {
+                            "group_name": "Deep Learning",
+                            "models": [
+                                {
+                                    "id": "sequence_classifier",
+                                    "name": "Sequence Classifier (LSTM/GRU)",
+                                    "class_name": "SequenceModelWrapper",
+                                    "description": "Recurrent neural networks for categorical sequence classification.",
+                                    "wrapper_module": "src.app_datascience.library.deep_learning.classification.sequence_classifier"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "regression",
+                    "name": "Regression",
+                    "functional_groups": [
+                        {
+                            "group_name": "Deep Learning",
+                            "models": [
+                                {
+                                    "id": "sequence_regressor",
+                                    "name": "Sequence Regressor (LSTM/GRU)",
+                                    "class_name": "SequenceRegressorWrapper",
+                                    "description": "RNN for numeric time-series regression with automated lag and rolling feature engineering.",
+                                    "wrapper_module": "src.app_datascience.library.deep_learning.regression.sequence_regressor"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "nlp",
+            "name": "Natural Language (NLP)",
+            "icon": "bi-chat-quote",
+            "sub_drawers": [
+                {
+                    "id": "classification",
+                    "name": "Classification",
+                    "functional_groups": [
+                        {
+                            "group_name": "NLP Classification",
+                            "models": [
+                                {
+                                    "id": "standard_classifiers",
+                                    "name": "Text Classifiers",
+                                    "class_name": "NLPClassifierWrapper",
+                                    "description": "Specialized pipelines for text data, including TF-IDF vectorization with Naive Bayes or Linear models.",
+                                    "wrapper_module": "src.app_datascience.library.nlp.classification.standard_classifiers"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "discovery",
+                    "name": "Discovery",
+                    "functional_groups": [
+                        {
+                            "group_name": "NLP",
+                            "models": [
+                                {
+                                    "id": "topic_modeling",
+                                    "name": "Topic Modeling",
+                                    "class_name": "TopicModelingWrapper",
+                                    "description": "Extracting abstract topics from a collection of documents using LDA or NMF.",
+                                    "wrapper_module": "src.app_datascience.library.nlp.discovery.topic_modeling"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "extraction",
+                    "name": "Extraction",
+                    "functional_groups": [
+                        {
+                            "group_name": "Information Extraction",
+                            "models": [
+                                {
+                                    "id": "entity_recognition",
+                                    "name": "Named Entity Recognition (NER)",
+                                    "class_name": "NERWrapper",
+                                    "description": "Uses pre-trained spaCy models to identify and categorize entities like names, organizations, and locations in text.",
+                                    "wrapper_module": "src.app_datascience.library.nlp.extraction.entity_recognition"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "topic_modeling",
+                    "name": "Topic Modeling",
+                    "functional_groups": [
+                        {
+                            "group_name": "Natural Language Processing",
+                            "models": [
+                                {
+                                    "id": "topic_models",
+                                    "name": "Topic Modeling",
+                                    "class_name": "TopicModelingWrapper",
+                                    "description": "Unsupervised extraction of abstract topics from text corpora using LDA and Non-Negative Matrix Factorization (NMF).",
+                                    "wrapper_module": "src.app_datascience.library.nlp.topic_modeling.topic_models"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reinforcement_learning",
+            "name": "Reinforcement Learning",
+            "icon": "bi-controller",
+            "sub_drawers": [
+                {
+                    "id": "policy_based",
+                    "name": "Policy Based",
+                    "functional_groups": [
+                        {
+                            "group_name": "Policy-Based RL",
+                            "models": [
+                                {
+                                    "id": "pg_agent",
+                                    "name": "REINFORCE (Policy Gradient)",
+                                    "class_name": "ReinforceAgentWrapper",
+                                    "description": "Monte Carlo Policy Gradient agent that optimizes action probabilities directly.",
+                                    "wrapper_module": "src.app_datascience.library.reinforcement_learning.policy_based.pg_agent"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "value_based",
+                    "name": "Value Based",
+                    "functional_groups": [
+                        {
+                            "group_name": "Value-Based RL",
+                            "models": [
+                                {
+                                    "id": "dqn_agent",
+                                    "name": "Deep Q-Network (DQN)",
+                                    "class_name": "DQNAgentWrapper",
+                                    "description": "Deep Q-Network agent using Experience Replay and Target Networks to learn optimal action-value functions.",
+                                    "wrapper_module": "src.app_datascience.library.reinforcement_learning.value_based.dqn_agent"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "supervised",
+            "name": "Supervised Learning",
+            "icon": "bi-cpu",
+            "sub_drawers": [
+                {
+                    "id": "classification",
+                    "name": "Classification",
+                    "functional_groups": [
+                        {
+                            "group_name": "Gradient Boosting",
+                            "models": [
+                                {
+                                    "id": "boosting_models",
+                                    "name": "Boosting Classifiers",
+                                    "class_name": "BoostingClassifierWrapper",
+                                    "description": "High-performance boosting frameworks including XGBoost and LightGBM.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.boosting_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Deep Learning",
+                            "models": [
+                                {
+                                    "id": "deep_learning_classification",
+                                    "name": "Neural Network Classifiers",
+                                    "class_name": "DeepLearningClassifierWrapper",
+                                    "description": "Multi-layer Perceptron (MLP) architectures for complex non-linear classification.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.deep_learning_classification"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Linear & SGD",
+                            "models": [
+                                {
+                                    "id": "linear_models",
+                                    "name": "Linear Classifiers",
+                                    "class_name": "LinearClassifierWrapper",
+                                    "description": "Foundational parametric models including Logistic Regression and Stochastic Gradient Descent.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.linear_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Probabilistic",
+                            "models": [
+                                {
+                                    "id": "naive_bayes_models",
+                                    "name": "Naive Bayes Classifiers",
+                                    "class_name": "NaiveBayesClassifierWrapper",
+                                    "description": "Fast, baseline probabilistic classifiers based on Bayes' Theorem, ideal for high-dimensional data.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.naive_bayes_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Distance-Based",
+                            "models": [
+                                {
+                                    "id": "neighbors_models",
+                                    "name": "Neighbors Classifiers",
+                                    "class_name": "NeighborsClassifierWrapper",
+                                    "description": "Proximity-based models like K-Nearest Neighbors that classify points based on their local neighborhood.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.neighbors_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Decision Trees",
+                            "models": [
+                                {
+                                    "id": "tree_models",
+                                    "name": "Tree Classifiers",
+                                    "class_name": "TreeClassifierWrapper",
+                                    "description": "Tree-based ensembles including Random Forest, Extra Trees, and AdaBoost.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.classification.tree_models"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "regression",
+                    "name": "Regression",
+                    "functional_groups": [
+                        {
+                            "group_name": "Gradient Boosting",
+                            "models": [
+                                {
+                                    "id": "boosting_regression_models",
+                                    "name": "Boosting Regressors",
+                                    "class_name": "BoostingRegressorWrapper",
+                                    "description": "Sequential ensemble techniques including XGBoost and LightGBM optimized for continuous variable prediction.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.regression.boosting_regression_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Deep Learning",
+                            "models": [
+                                {
+                                    "id": "deep_learning_regression",
+                                    "name": "Neural Network Regressors",
+                                    "class_name": "DeepLearningRegressorWrapper",
+                                    "description": "Multi-layer Perceptron (MLP) models capable of learning complex non-linear mappings for continuous variable prediction.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.regression.deep_learning_regression"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Linear & Generalized",
+                            "models": [
+                                {
+                                    "id": "glm_models",
+                                    "name": "GLM Regressors",
+                                    "class_name": "GLMRegressionWrapper",
+                                    "description": "A suite of linear models ranging from standard OLS to Poisson and Gamma regressors for non-normal data distributions.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.regression.glm_models"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Linear Models",
+                            "models": [
+                                {
+                                    "id": "linear_regression",
+                                    "name": "Linear Regressors",
+                                    "class_name": "LinearRegressionWrapper",
+                                    "description": "Standard OLS, Regularized (Lasso/Ridge), and Generalized Linear Models for various data distributions.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.regression.linear_regression"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Decision Trees",
+                            "models": [
+                                {
+                                    "id": "tree_regression_models",
+                                    "name": "Tree Regressors",
+                                    "class_name": "TreeRegressorWrapper",
+                                    "description": "Non-linear regression models including Random Forest and Extra Trees that split data into hierarchical branches.",
+                                    "wrapper_module": "src.app_datascience.library.supervised.regression.tree_regression_models"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "timeseries",
+            "name": "Time Series",
+            "icon": "bi-graph-up-arrow",
+            "sub_drawers": [
+                {
+                    "id": "multi_var_forecasting",
+                    "name": "Multi Var Forecasting",
+                    "functional_groups": [
+                        {
+                            "group_name": "Deep Learning",
+                            "models": [
+                                {
+                                    "id": "cnn_vector_forecaster",
+                                    "name": "CNN Vector Forecaster",
+                                    "class_name": "CNNVectorWrapper",
+                                    "description": "High-speed 1D-Convolutional network for Delta-based vector prediction with Gradient Sensitivity importance.",
+                                    "wrapper_module": "src.app_datascience.library.timeseries.multi_var_forecasting.cnn_vector_forecaster"
+                                },
+                                {
+                                    "id": "lstm_vector_forecaster",
+                                    "name": "LSTM Vector Forecaster",
+                                    "class_name": "LSTMVectorWrapper",
+                                    "description": "Tuned Multivariate LSTM for Delta-based vector prediction with Gradient Sensitivity importance.",
+                                    "wrapper_module": "src.app_datascience.library.timeseries.multi_var_forecasting.lstm_vector_forecaster"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "General",
+                            "models": [
+                                {
+                                    "id": "multi_target_ensemble",
+                                    "name": "Multi Target Ensemble",
+                                    "class_name": "MLEnsembleVectorWrapper",
+                                    "description": "",
+                                    "wrapper_module": "src.app_datascience.library.timeseries.multi_var_forecasting.multi_target_ensemble"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "uni_var_forecasting",
+                    "name": "Uni Var Forecasting",
+                    "functional_groups": [
+                        {
+                            "group_name": "Machine Learning Forecasters",
+                            "models": [
+                                {
+                                    "id": "ml_ensembles",
+                                    "name": "ML Windowing Ensemble",
+                                    "class_name": "MLEnsembleTimeSeriesWrapper",
+                                    "description": "Ensemble forecasting using a Voting Regressor with individual member tuning.",
+                                    "wrapper_module": "src.app_datascience.library.timeseries.uni_var_forecasting.ml_ensembles"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "Statistical Models",
+                            "models": [
+                                {
+                                    "id": "statistical_models",
+                                    "name": "Auto-ARIMA Forecaster",
+                                    "class_name": "StatisticalForecasterWrapper",
+                                    "description": "Automated ARIMA/SARIMA model selection (Univariate).",
+                                    "wrapper_module": "src.app_datascience.library.timeseries.uni_var_forecasting.statistical_models"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "unsupervised",
+            "name": "Unsupervised Learning",
+            "icon": "bi-diagram-3-fill",
+            "sub_drawers": [
+                {
+                    "id": "anomaly",
+                    "name": "Anomaly",
+                    "functional_groups": [
+                        {
+                            "group_name": "Outlier Detection",
+                            "models": [
+                                {
+                                    "id": "anomaly_detection",
+                                    "name": "Classical Anomaly Detection",
+                                    "class_name": "AnomalyDetectionWrapper",
+                                    "description": "Proven statistical and tree-based outlier detection algorithms including Isolation Forest and Local Outlier Factor (LOF).",
+                                    "wrapper_module": "src.app_datascience.library.unsupervised.anomaly.anomaly_detection"
+                                }
+                            ]
+                        },
+                        {
+                            "group_name": "General",
+                            "models": [
+                                {
+                                    "id": "deep_autoencoders",
+                                    "name": "Deep Autoencoders",
+                                    "class_name": "DeepAutoencoderWrapper",
+                                    "description": "",
+                                    "wrapper_module": "src.app_datascience.library.unsupervised.anomaly.deep_autoencoders"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "clustering",
+                    "name": "Clustering",
+                    "functional_groups": [
+                        {
+                            "group_name": "Unsupervised",
+                            "models": [
+                                {
+                                    "id": "clustering_models",
+                                    "name": "Clustering Algorithms",
+                                    "class_name": "ClusteringWrapper",
+                                    "description": "Partitioning data into groups based on similarity, including K-Means, DBSCAN, and Agglomerative clustering.",
+                                    "wrapper_module": "src.app_datascience.library.unsupervised.clustering.clustering_models"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "dimensionality",
+                    "name": "Dimensionality",
+                    "functional_groups": [
+                        {
+                            "group_name": "Projection",
+                            "models": [
+                                {
+                                    "id": "dim_reduction",
+                                    "name": "Dimensionality Reduction",
+                                    "class_name": "DimensionalityWrapper",
+                                    "description": "Techniques like PCA and t-SNE for feature compression and data visualization.",
+                                    "wrapper_module": "src.app_datascience.library.unsupervised.dimensionality.dim_reduction"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "pattern_mining",
+                    "name": "Pattern Mining",
+                    "functional_groups": [
+                        {
+                            "group_name": "Pattern Mining",
+                            "models": [
+                                {
+                                    "id": "association_rules",
+                                    "name": "Market Basket Analysis",
+                                    "class_name": "AssociationRulesWrapper",
+                                    "description": "Frequent itemset generation and association rule discovery (Support, Confidence, Lift) using the Apriori algorithm.",
+                                    "wrapper_module": "src.app_datascience.library.unsupervised.pattern_mining.association_rules"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

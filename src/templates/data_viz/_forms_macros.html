@@ -1,0 +1,210 @@
+{% macro render_field(field) %}
+    {# Special case for SubmitField: Render only the button, no label, no wrapping div. Use btn-sm to match Prev button. #}
+    {% if field.type == 'SubmitField' %}
+        {{ field(class="btn btn-sm btn-primary") }}
+    {# Fix for CSRF Token: Render field only, skip label/container #}
+    {% elif field.type == 'CSRFTokenField' %}
+        {{ field() }}
+    {% else %}
+        {# TIGHTENED VERTICAL SPACING: mb-2 -> mb-1 #}
+        <div class="mb-1">
+            {# Only render label for actual form fields, not FieldList containers #}
+            {% if field.type != 'FieldList' %}
+                {{ field.label(class="form-label") }}
+            {% endif %}
+
+            {# CRITICAL FIX: TOOLTIP ICON IMPLEMENTATION using field.description #}
+            {# This section renders the 'i' icon and uses the field.description as the tooltip title. #}
+            {% if field.description %}
+                <span class="ms-1"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="right"
+                      title="{{ field.description }}"
+                      tabindex="0"
+                      role="button">
+                    {# We use the Bootstrap Icons class (bi-info-circle-fill) for the icon #}
+                    <i class="bi bi-info-circle-fill text-muted"></i>
+                </span>
+            {% endif %}
+            {# END TOOLTIP FIX #}
+
+            {% set required_attr = 'required' if field.flags.required else '' %}
+
+            {# 1. Define fields that need the custom/manual rendering loop (grouped choices or multi-select) #}
+            {% set requires_manual_render = (field.__class__.__name__ == 'GroupedSelectField' or
+                                             field.__class__.__name__ == 'GroupedSelectMultipleField' or
+                                             field.type == 'SelectMultipleField') %}
+
+            {# 2. FIX APPLIED: Define fields that MUST have the 'multiple' attribute. #}
+            {# We explicitly check for the multi-select class names. #}
+            {% set is_multiselect = (field.type == 'SelectMultipleField' or
+                                     field.__class__.__name__ == 'GroupedSelectMultipleField') %}
+
+            {# Use manual rendering for fields with grouped choices or those that are multi-select #}
+            {% if requires_manual_render %}
+                <select class="form-select {% if is_multiselect %}select-multiple-fixed-height{% endif %}"
+                        name="{{ field.name }}"
+                        id="{{ field.id }}"
+                        {# Explicitly add the multiple attribute if needed #}
+                        {% if is_multiselect %}multiple{% endif %}
+                        {{ required_attr }}>
+
+                    {# Logic to manually iterate over choices to support <optgroup> #}
+                    {% for value, label_or_group in field.choices %}
+                        {# Check if the second element is an iterable (and not a string), indicating an optgroup #}
+                        {% if label_or_group is iterable and label_or_group is not string %}
+                            {# This is a group, iterate through the inner choices. 'value' holds the group label. #}
+                            <optgroup label="{{ value }}">
+                                {% for inner_value, inner_label in label_or_group %}
+                                    {# CRITICAL FIX START: Explicitly ensure string comparison #}
+                                    {% set selected_condition = False %}
+                                    {% if is_multiselect %}
+                                        {# Use default([]) to ensure field.data is iterable for 'in' check, even if it's None #}
+                                        {# Convert inner_value to string for reliable containment check #}
+                                        {% if inner_value | string in (field.data | default([])) %}
+                                            {% set selected_condition = True %}
+                                        {% endif %}
+                                    {% else %}
+                                        {# For single-selects, compare string values #}
+                                        {% if inner_value | string == field.data | string %}
+                                            {% set selected_condition = True %}
+                                        {% endif %}
+                                    {% endif %}
+                                    {# CRITICAL FIX END #}
+                                    <option value="{{ inner_value }}"
+                                            {% if selected_condition %}selected{% endif %}>
+                                        {{ inner_label }}
+                                    </option>
+                                {% endfor %}
+                            </optgroup>
+                        {% else %}
+                            {# This is a flat option (like the placeholder 'Select Column' or 'none'). #}
+                            {# CRITICAL FIX START: Explicitly ensure string comparison #}
+                            {% set selected_condition = False %}
+                            {% if is_multiselect %}
+                                {# Convert value to string for reliable containment check #}
+                                {% if value | string in (field.data | default([])) %}
+                                    {% set selected_condition = True %}
+                                {% endif %}
+                            {% else %}
+                                {# For single-selects, compare string values #}
+                                {% if value | string == field.data | string %}
+                                    {% set selected_condition = True %}
+                                {% endif %}
+                            {% endif %}
+                            {# CRITICAL FIX END #}
+                            <option value="{{ value }}"
+                                    {% if selected_condition %}selected{% endif %}>
+                                {{ label_or_group }}
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            {% else %}
+                {# Handles StringField (Plot Title) and other basic inputs #}
+                {{ field(class="form-control", required=required_attr) }}
+            {% endif %}
+
+            {% if field.errors %}
+                {% for error in field.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro render_trace(trace, index) %}
+    {# trace is an instance of TraceSettingsForm #}
+    <div class="trace-fields p-2 border rounded mb-1 bg-light position-relative" data-form-index="{{ trace.y_metric.id.split('-')[-2] }}">
+        <h6 class="mb-2 text-primary">Trace Settings</h6>
+
+        {# Row 1: Y Metric and Plot Type #}
+        <div class="row">
+            <div class="col-md-5">
+                {{ render_field(trace.y_metric) }}
+            </div>
+            <div class="col-md-5">
+                {{ render_field(trace.plot_type) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-5">
+                {{ render_field(trace.trace_color) }}
+            </div>
+            <div class="col-md-5">
+                {{ render_field(trace.legend_location) }}
+            </div>
+        </div>
+
+        {# MODIFICATION: ONLY RENDER overlay_selections FOR THE FIRST TRACE (index == 0) #}
+        {% if index == 0 %}
+            {{ render_field(trace.overlay_selections) }}
+        {% endif %}
+
+        <button type="button" class="btn-close remove-trace position-absolute top-0 end-0 m-2" aria-label="Remove"></button>
+    </div>
+{% endmacro %}
+
+{% macro render_plot_canvas(plot_field, index) %}
+    {# plot_field is the FormField wrapper (from FieldList iteration), index is loop.index0 #}
+    {% set plot = plot_field.form %}
+    {% set plot_index = index | int %}
+
+    <div class="plot-canvas-fields p-3 border rounded mb-3 bg-light position-relative" data-form-index="{{ plot_index }}">
+        <h5 class="mb-3 text-success">Plot Configuration (ID: {{ plot_index | int + 1 }})</h5>
+        <button type="button" class="btn-close remove-plot position-absolute top-0 end-0 m-2" aria-label="Remove"></button>
+
+        {{ render_field(plot.plot_title) }}
+        {{ render_field(plot.x_metric) }}
+
+        {# NEW: Custom Hover Metrics at Canvas Level #}
+        {{ render_field(plot.custom_hover_metrics) }}
+
+        <h6 class="mt-3 mb-2 text-primary">Traces (Y-Metrics)</h6>
+        <div class="trace-list-container">
+            {% for trace in plot.traces %}
+                {{ render_trace(trace.form, loop.index0) }}
+            {% endfor %}
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary add-trace mt-2" data-plot-index="{{ plot_index }}">
+            + Add Trace
+        </button>
+    </div>
+{% endmacro %}
+
+{% macro render_widget(widget, column_type_map) %}
+    {# widget is a FormField(WidgetSettingsForm). We extract the index from one of its field IDs. #}
+    {% set widget_index = widget.widget_type.id.split('-')[-2] %}
+
+    {# Applied previous size reduction: p-3 -> p-2, mb-3 -> mb-2 #}
+    {# ADDED: position-relative to enable absolute positioning of the close button #}
+    <div class="widget-fields p-2 border rounded mb-2 bg-light position-relative" data-form-index="{{ widget_index }}">
+        <h6 class="mb-2 text-info">Filter Widget (ID: {{ widget_index | int + 1 }})</h6>
+
+        {# NEW: Close button in the top right corner #}
+        <button type="button" class="btn-close remove-widget position-absolute top-0 end-0 m-2" aria-label="Remove"></button>
+
+        {{ render_field(widget.widget_type) }}
+
+        {# Render the widget_column field with dynamic help text. TIGHTENED VERTICAL SPACING: mb-2 -> mb-1. #}
+        <div class="mb-1">
+            {{ widget.widget_column.label(class="form-label") }}
+            {{ widget.widget_column(class="form-select") }}
+            <small class="text-muted fst-italic mt-1 d-block" id="column-type-{{ widget.widget_column.id }}">
+                {% if widget.widget_column.data and widget.widget_column.data in column_type_map %}
+                    Type: {{ column_type_map[widget.widget_column.data] }}
+                {% endif %}
+            </small>
+        </div>
+
+        {% if widget.widget_column.errors %}
+            {% for error in widget.widget_column.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {# REMOVED: Old "Remove Widget" button #}
+    </div>
+{% endmacro %}

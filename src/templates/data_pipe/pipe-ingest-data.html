@@ -1,0 +1,11 @@
+{% extends "data_pipe/pipe-create-workbench.html" %}
+
+{% block dynamic_content %}
+
+    <div class="mt-5 p-4 rounded-3 dynamic-content-placeholder">
+        <h3 class="h4 fw-semibold">Ingest Data Source Configuration</h3>
+        <p class="text-secondary">Select your data source type to configure upload or database connection details.</p>
+
+        {% include 'data_pipe/data_source_form_content.html' %}
+    </div>
+{% endblock dynamic_content %}
